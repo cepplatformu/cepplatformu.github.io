@@ -1,0 +1,225 @@
+package com.cepplatformu.mobile;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Insets;
+import android.net.Uri;
+import android.net.http.SslError;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.webkit.CookieManager;
+import android.webkit.SslErrorHandler;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public final class MainActivity extends Activity {
+    static final String HOME = "https://cepplatformu.com/";
+    private WebView web;
+    private ProgressBar progress;
+    private LinearLayout error;
+    private TextView errorMessage;
+    private String retryUrl = HOME;
+    private boolean failed;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().setStatusBarColor(0xFFDCE8FA);
+        getWindow().setNavigationBarColor(0xFFDCE8FA);
+        getWindow().getDecorView().setSystemUiVisibility(
+            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Build.VERSION.SDK_INT >= 26
+                ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
+
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFFDCE8FA);
+        if (Build.VERSION.SDK_INT >= 35) {
+            root.setOnApplyWindowInsetsListener((v, insets) -> {
+                Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                Insets keyboard = insets.getInsets(WindowInsets.Type.ime());
+                v.setPadding(bars.left, bars.top, bars.right, Math.max(bars.bottom, keyboard.bottom));
+                return insets;
+            });
+        }
+        web = new WebView(this);
+        web.setBackgroundColor(0xFFDCE8FA);
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+
+        progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progress.setMax(100);
+        progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFF4564CC));
+        FrameLayout.LayoutParams line = new FrameLayout.LayoutParams(-1, dp(3), Gravity.TOP);
+        root.addView(progress, line);
+
+        error = new LinearLayout(this);
+        error.setGravity(Gravity.CENTER);
+        error.setOrientation(LinearLayout.VERTICAL);
+        error.setPadding(dp(28), dp(24), dp(28), dp(24));
+        error.setBackgroundColor(0xFFE7EEFC);
+        TextView title = new TextView(this);
+        title.setText("Cep Platformu");
+        title.setTextColor(0xFF243D85);
+        title.setTextSize(26);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        error.addView(title);
+        errorMessage = new TextView(this);
+        errorMessage.setTextColor(0xFF35466C);
+        errorMessage.setTextSize(16);
+        errorMessage.setGravity(Gravity.CENTER);
+        errorMessage.setPadding(0, dp(18), 0, dp(18));
+        error.addView(errorMessage);
+        Button retry = new Button(this);
+        retry.setText("Tekrar dene");
+        retry.setOnClickListener(v -> load(retryUrl));
+        error.addView(retry);
+        error.setVisibility(View.GONE);
+        root.addView(error, new FrameLayout.LayoutParams(-1, -1));
+
+        setContentView(root);
+        root.requestApplyInsets();
+
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true); // The live catalog uses JavaScript for search and dialogs.
+        settings.setDomStorageEnabled(true);
+        settings.setCacheMode(WebSettings.LOAD_DEFAULT); // Respect the origin's HTTP cache expiry.
+        settings.setAllowFileAccess(false);
+        settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setSupportMultipleWindows(false);
+        settings.setSupportZoom(true);
+        settings.setBuiltInZoomControls(true);
+        settings.setDisplayZoomControls(false);
+        if (Build.VERSION.SDK_INT >= 26) settings.setSafeBrowsingEnabled(true);
+        CookieManager.getInstance().setAcceptCookie(true);
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                if (!request.isForMainFrame()) return false;
+                return route(request.getUrl());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return route(Uri.parse(url));
+            }
+            @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+                if (allowed(Uri.parse(url))) retryUrl = url;
+                failed = false;
+                error.setVisibility(View.GONE);
+                progress.setVisibility(View.VISIBLE);
+            }
+            @Override public void onPageFinished(WebView view, String url) {
+                progress.setVisibility(View.GONE);
+                if (!failed) error.setVisibility(View.GONE);
+            }
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError problem) {
+                if (request.isForMainFrame()) showError("Siteye bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+            }
+            @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
+                if (request.isForMainFrame() && response.getStatusCode() >= 400) {
+                    showError("Site şu anda yanıt vermiyor. (" + response.getStatusCode() + ") Tekrar deneyebilirsiniz.");
+                }
+            }
+            @Override public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError problem) {
+                handler.cancel();
+                showError("Güvenli bağlantı kurulamadı. Lütfen daha sonra tekrar deneyin.");
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public void onProgressChanged(WebView view, int value) {
+                progress.setProgress(value);
+                progress.setVisibility(!failed && value < 100 ? View.VISIBLE : View.GONE);
+            }
+        });
+        web.setDownloadListener((url, userAgent, disposition, mime, length) -> {
+            Uri link = Uri.parse(url);
+            if ("https".equalsIgnoreCase(link.getScheme())) openExternal(link);
+        });
+
+        if (state == null || web.restoreState(state) == null) load(HOME);
+    }
+
+    private static boolean allowed(Uri url) {
+        String host = url.getHost();
+        return "https".equalsIgnoreCase(url.getScheme()) &&
+            ("cepplatformu.com".equalsIgnoreCase(host) || "www.cepplatformu.com".equalsIgnoreCase(host)) &&
+            (url.getPort() == -1 || url.getPort() == 443) && url.getUserInfo() == null;
+    }
+
+    private boolean route(Uri url) {
+        if (allowed(url)) return false;
+        String scheme = url.getScheme();
+        if ("https".equalsIgnoreCase(scheme) || "market".equalsIgnoreCase(scheme)
+            || "mailto".equalsIgnoreCase(scheme) || "tel".equalsIgnoreCase(scheme)) {
+            openExternal(url);
+        } else {
+            Toast.makeText(this, "Bu bağlantı güvenlik nedeniyle açılamıyor.", Toast.LENGTH_SHORT).show();
+        }
+        return true;
+    }
+
+    private void openExternal(Uri url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, url).addCategory(Intent.CATEGORY_BROWSABLE));
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, "Bu bağlantıyı açabilecek bir uygulama bulunamadı.", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void load(String url) {
+        retryUrl = allowed(Uri.parse(url)) ? url : HOME;
+        error.setVisibility(View.GONE);
+        failed = false;
+        progress.setVisibility(View.VISIBLE);
+        web.loadUrl(retryUrl);
+    }
+
+    private void showError(String message) {
+        failed = true;
+        progress.setVisibility(View.GONE);
+        errorMessage.setText(message);
+        error.setVisibility(View.VISIBLE);
+    }
+
+    private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
+
+    @Override public void onBackPressed() {
+        if (failed) {
+            if (web.canGoBack()) { failed = false; error.setVisibility(View.GONE); web.goBack(); }
+            else super.onBackPressed();
+        } else if (web.canGoBack()) {
+            web.goBack();
+        } else super.onBackPressed();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle state) {
+        if (web != null && !failed) web.saveState(state);
+        super.onSaveInstanceState(state);
+    }
+
+    @Override protected void onDestroy() {
+        if (web != null) {
+            web.stopLoading();
+            ((ViewGroup) web.getParent()).removeView(web);
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
+}
