@@ -42,11 +42,22 @@ jobs:
               image.resize((size,size), Image.Resampling.LANCZOS).save(folder / 'ic_launcher.png')
           PY
       - name: Build APK
-        run: gradle --no-daemon :app:assembleDebug
-      - name: Verify APK
+        run: gradle --no-daemon :app:assembleRelease
+      - name: Sign and verify APK
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk CepPlatformu-1.0.apk
+          set -eu
+          umask 077
+          KEYSTORE="$RUNNER_TEMP/cepplatformu.jks"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+          SDK="$ANDROID_HOME/build-tools/35.0.0"
+          "$SDK/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$SDK/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out CepPlatformu-1.0.apk "$RUNNER_TEMP/aligned.apk"
+          "$SDK/apksigner" verify --verbose --print-certs CepPlatformu-1.0.apk
       - uses: actions/upload-artifact@v6
         with:
           name: CepPlatformu-1.0
@@ -54,9 +65,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Publish installable test APK
+      - name: Publish signed APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum CepPlatformu-1.0.apk > SHA256SUMS.txt
-          gh release create "cep-platformu-android-1.0-${GITHUB_RUN_ID}" --target "$GITHUB_SHA" --prerelease --title "Cep Platformu Android 1.0 (test)" --notes "Test imzalı Android APK. Siteyi canlı açar. Google Play için kalıcı imza ve cihaz testleri gerekir." CepPlatformu-1.0.apk SHA256SUMS.txt
+          gh release create "cep-platformu-android-1.0-${GITHUB_RUN_ID}" --target "$GITHUB_SHA" --prerelease --title "Cep Platformu Android 1.0 (signed)" --notes "Kalıcı geliştirici imzalı Android APK. Siteyi canlı açar. Cihaz testi önerilir." CepPlatformu-1.0.apk SHA256SUMS.txt
