@@ -35,10 +35,10 @@ header,.app,.hero,input,section:not(.hero):not(#uygulamalar),.volunteer-card,.pl
 @media(max-width:500px){header{padding:14px;gap:12px}header>nav{gap:7px}header>nav a,#openSiteMenu{padding:9px 11px;font-size:12px;min-height:38px}#volunteerPopup{max-width:calc(100vw - 26px);padding:26px 18px 18px;max-height:calc(100dvh - 32px)}#volunteerPopup .popup-logo{width:58px;height:58px;margin-bottom:14px}#volunteerPopup .popup-links a{font-size:13px;padding:9px 7px}#volunteerPopup h2{font-size:23px}#volunteerPopup p{font-size:14px}}
 
 /* Rounded optical glass: clear center, refractive rim and edge highlights. */
-header,dialog,#volunteerPopup{--optical-filter:blur(9px) saturate(145%);background:linear-gradient(140deg,#ffffff30 0%,#ffffff13 44%,#ffffff04 74%,#d8eaff17 100%);border:1px solid #d9edff8c;box-shadow:inset 1px 1px 1px #ffffffd4,inset -1px -1px 1.5px #94d9ffba,inset 0 3px 6px #ffffff30,inset 0 -4px 9px #6ba9df24,0 12px 36px #243b6a20;-webkit-backdrop-filter:var(--optical-filter);backdrop-filter:var(--optical-filter)}
-dialog,#volunteerPopup{--optical-filter:blur(10px) saturate(145%);background:linear-gradient(145deg,#ffffff46 0%,#ffffff24 38%,#e9f1ff13 70%,#d5edff29 100%);box-shadow:inset 1.5px 1.5px 2px #ffffffec,inset -1.5px -1.5px 2px #83d8ffb8,inset 0 3px 8px #ffffff38,inset 0 -5px 10px #679ad827,0 26px 68px #172b5b38}
-header::after,dialog::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;background:linear-gradient(135deg,#fffffffa 0%,#d5f1ff7a 13%,#ffffff19 30%,#7cb8e543 48%,#f1d8fa80 63%,#a9e7ffdf 86%,#ffffffca 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-header::before,dialog::before{content:"";position:absolute;inset:2px;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(113deg,#ffffff2a 0%,#ffffff0b 13%,transparent 27%,transparent 79%,#bdeeff13 91%,#e5f8ff25 100%);box-shadow:inset 0 0 9px 1px #ffffff16}
+header,dialog,#volunteerPopup{--optical-filter:blur(9px) saturate(145%);background:linear-gradient(140deg,#ffffff30 0%,#ffffff13 44%,#ffffff04 74%,#d8eaff17 100%);border:1px solid #d9edff8c;box-shadow:inset 1.5px 1.5px 2px #fffffff0,inset -2px -2px 3px #94d9ffd0,inset 0 6px 11px #ffffff45,inset 0 -7px 13px #6ba9df36,0 12px 36px #243b6a20;-webkit-backdrop-filter:var(--optical-filter);backdrop-filter:var(--optical-filter)}
+dialog,#volunteerPopup{--optical-filter:blur(10px) saturate(145%);background:linear-gradient(145deg,#ffffff46 0%,#ffffff24 38%,#e9f1ff13 70%,#d5edff29 100%);box-shadow:inset 2px 2px 3px #fffffff2,inset -2px -2px 4px #83d8ffd8,inset 0 6px 13px #ffffff50,inset 0 -8px 15px #679ad841,0 26px 68px #172b5b38}
+header::after,dialog::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;z-index:2;background:linear-gradient(135deg,#fffffffa 0%,#e7f9ffda 8%,#a3dbff87 19%,#ffffff28 30%,#619fdf66 48%,#f5dafa9c 63%,#9ae8fff2 86%,#ffffffdc 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+header::before,dialog::before{content:"";position:absolute;inset:3px;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(113deg,#ffffff38 0%,#ffffff10 13%,transparent 27%,transparent 79%,#bdeeff19 91%,#e5f8ff30 100%);box-shadow:inset 0 0 0 1px #e7f8ff45,inset 0 0 15px 2px #ffffff2c,inset 0 -3px 9px #8ecfff3a}
 dialog::backdrop,#volunteerPopup::backdrop{background:#25385a14;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 /* Keep the contents above the transparent optical layers. */
 header>*,dialog>*{position:relative;z-index:3}
@@ -56,14 +56,14 @@ function update(el){
 const w=el.offsetWidth,h=el.offsetHeight;if(w<10||h<10)return;
 const radius=Math.max(4,Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||24,w/2,h/2));
 let rec=entries.get(el);if(rec&&rec.w===w&&rec.h===h&&rec.radius===radius)return;
-const id='cep-optical-'+targets.indexOf(el),scale=44,rim=Math.min(27,radius+7),mapW=Math.max(2,Math.min(540,Math.round(w))),mapH=Math.max(2,Math.min(540,Math.round(h)));
+const id='cep-optical-'+targets.indexOf(el),scale=84,rim=Math.min(43,radius+17,Math.max(14,Math.min(w,h)/2-2)),mapW=Math.max(2,Math.min(540,Math.round(w))),mapH=Math.max(2,Math.min(540,Math.round(h)));
 const canvas=document.createElement('canvas');canvas.width=mapW;canvas.height=mapH;const ctx=canvas.getContext('2d');if(!ctx)return;
 const pixels=ctx.createImageData(mapW,mapH);
 for(let iy=0;iy<mapH;iy++)for(let ix=0;ix<mapW;ix++){
  const x=(ix+.5)*w/mapW-w/2,y=(iy+.5)*h/mapH-h/2,ax=Math.abs(x)-(w/2-radius),ay=Math.abs(y)-(h/2-radius);
  const ox=Math.max(ax,0),oy=Math.max(ay,0),length=Math.hypot(ox,oy),d=Math.min(Math.max(ax,ay),0)+length-radius;
  let nx=0,ny=0;if(length>.001){nx=Math.sign(x)*ox/length;ny=Math.sign(y)*oy/length}else if(ax>ay){nx=Math.sign(x)}else{ny=Math.sign(y)}
- const t=Math.max(0,Math.min(1,1+Math.min(0,d)/rim)),edge=Math.pow(t,.85)*15;
+ const t=Math.max(0,Math.min(1,1+Math.min(0,d)/rim)),edge=Math.pow(t,1.08)*(29+((ox>0&&oy>0)?5:0));
  const dx=-nx*edge-x*.007,dy=-ny*edge-y*.007;
  const off=(iy*mapW+ix)*4;
  pixels.data[off]=Math.max(0,Math.min(255,128+dx*255/scale));pixels.data[off+1]=Math.max(0,Math.min(255,128+dy*255/scale));pixels.data[off+2]=128;pixels.data[off+3]=255;
