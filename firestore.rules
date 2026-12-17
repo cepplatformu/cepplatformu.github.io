@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function verified() { return signed() && (request.auth.token.get('email_verified',false) == true || request.auth.token.get('phone_number','') != ''); }
+  function admin() { return signed() && request.auth.token.get('email_verified',false) == true && request.auth.token.get('email','') == 'cepplatformu@hotmail.com'; }
+  function owner(uid) { return signed() && request.auth.uid == uid; }
+  function txt(x,n) { return x is string && x.size() <= n; }
+  match /profiles/{uid} {
+   allow get: if (verified() && owner(uid)) || admin();
+   allow list: if admin();
+   allow create: if verified() && owner(uid) && request.resource.data.keys().hasOnly(['name','email','phone','createdAt','updatedAt']) && txt(request.resource.data.name,60) && request.resource.data.name.size()>0 && request.resource.data.email == request.auth.token.get('email','') && request.resource.data.phone == request.auth.token.get('phone_number','') && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+   allow update: if verified() && owner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','updatedAt']) && txt(request.resource.data.name,60) && request.resource.data.name.size()>0 && request.resource.data.updatedAt == request.time;
+  }
+  match /avatars/{uid} {
+   allow get, delete: if verified() && owner(uid);
+   allow create, update: if verified() && owner(uid) && request.resource.data.keys().hasOnly(['image','updatedAt']) && txt(request.resource.data.image,115000) && request.resource.data.image.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$') && request.resource.data.updatedAt == request.time;
+  }
+  match /orders/{id} {
+   allow read: if admin() || (verified() && resource.data.uid == request.auth.uid);
+   allow create: if verified() && request.resource.data.keys().hasOnly(['uid','appId','type','reference','cents','currency','status','createdAt','updatedAt']) && request.resource.data.uid == request.auth.uid && txt(request.resource.data.appId,60) && request.resource.data.appId.matches('^[a-z0-9-]{2,60}$') && request.resource.data.type in ['purchase','subscription'] && txt(request.resource.data.reference,100) && request.resource.data.reference.matches('^GPA\\.[0-9-]{12,70}(\\.\\.[0-9]{1,10})?$') && request.resource.data.cents is int && request.resource.data.cents >= 0 && request.resource.data.cents <= 100000000 && request.resource.data.currency == 'TRY' && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time;
+   allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt','verifiedAt']) && request.resource.data.status in ['verified','rejected','pending'] && request.resource.data.updatedAt == request.time && ((request.resource.data.status=='verified' && request.resource.data.verifiedAt == request.time) || (request.resource.data.status!='verified' && request.resource.data.verifiedAt == null));
+  }
+  match /sessions/{sid} {
+   allow read: if admin() || (signed() && resource.data.uid == request.auth.uid);
+   allow create: if signed() && request.resource.data.keys().hasOnly(['uid','member','startedAt','lastSeen','page','views','ended']) && request.resource.data.uid == request.auth.uid && request.resource.data.member == verified() && request.resource.data.startedAt == request.time && request.resource.data.lastSeen == request.time && request.resource.data.page in ['home','account','admin'] && request.resource.data.views is list && request.resource.data.views.size() <= 50 && request.resource.data.ended == false;
+   allow update: if signed() && resource.data.uid == request.auth.uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastSeen','page','views','ended']) && request.resource.data.lastSeen == request.time && request.resource.data.page in ['home','account','admin'] && request.resource.data.views is list && request.resource.data.views.size() <= 50 && request.resource.data.ended is bool;
+   allow delete: if signed() && resource.data.uid == request.auth.uid;
+  }
+  match /public_content/{id} {
+   allow read: if id == 'site';
+   allow create, update: if admin() && id == 'site' && request.resource.data.keys().hasOnly(['headline','description','announcement','updatedAt']) && txt(request.resource.data.headline,95) && txt(request.resource.data.description,500) && txt(request.resource.data.announcement,300) && request.resource.data.updatedAt==request.time;
+  }
+  match /catalog/{id} {
+   allow read: if true;
+   allow create, update: if admin() && id.matches('^[a-z0-9-]{2,60}$') && request.resource.data.keys().hasOnly(['name','compact','description','status','store','icon','updatedAt']) && txt(request.resource.data.name,80) && txt(request.resource.data.compact,100) && txt(request.resource.data.description,800) && request.resource.data.status in ['project','play'] && txt(request.resource.data.store,300) && txt(request.resource.data.icon,350) && request.resource.data.updatedAt==request.time;
+  }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
