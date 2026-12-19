@@ -168,12 +168,58 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:buildMessage(message),token}),
-      signal:AbortSignal.timeout(45000)
+      body:JSON.stringify({message:buildMessage(message),token,stream:true}),
+      signal:AbortSignal.timeout(60000)
     });
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||'Bağlantı hatası');
-    pending.textContent=data.reply||'Yanıt alınamadı.';
+    if(!response.ok){
+      const data=await response.json();
+      throw new Error(data.error||'Bağlantı hatası');
+    }
+
+    if(response.headers.get('content-type')?.includes('text/event-stream')){
+      const reader=response.body.getReader();
+      const decoder=new TextDecoder();
+      let buffer='';
+      let reply='';
+      pending.dataset.streaming='1';
+
+      function processLine(line){
+        if(!line.startsWith('data:'))return;
+        const raw=line.slice(5).trim();
+        if(!raw||raw==='[DONE]')return;
+        const data=JSON.parse(raw);
+        if(data.error)throw new Error('Yapay zeka akisi kesildi.');
+        const chunk=data.candidates?.[0]?.content?.parts
+          ?.filter(p=>!p.thought)
+          .map(p=>p.text||'').join('')||'';
+        if(chunk){
+          reply+=chunk;
+          pending.textContent=reply;
+          messages.scrollTop=messages.scrollHeight;
+        }
+      }
+
+      try{
+        while(true){
+          const {done,value}=await reader.read();
+          if(done)break;
+          buffer+=decoder.decode(value,{stream:true});
+          const lines=buffer.split('\n');
+          buffer=lines.pop()||'';
+          for(const line of lines)processLine(line.trim());
+        }
+        buffer+=decoder.decode();
+        if(buffer.trim())processLine(buffer.trim());
+      }finally{
+        delete pending.dataset.streaming;
+        reader.cancel().catch(()=>{});
+      }
+
+      pending.textContent=reply||'Yanıt alınamadı.';
+    }else{
+      const data=await response.json();
+      pending.textContent=data.reply||'Yanıt alınamadı.';
+    }
     conversation.push('Musteri: '+message);
     conversation.push('Asistan: '+pending.textContent);
     if(conversation.length>12)conversation.splice(0,2);
@@ -253,7 +299,7 @@ const voiceObserver=new MutationObserver(records=>{
   if(!voiceEnabled)return;
   for(const record of records){
     const node=record.target;
-    if(node.nodeType!==1||!node.classList.contains('bot'))continue;
+    if(node.nodeType!==1||!node.classList.contains('bot')||node.dataset.streaming||!drawer.open)continue;
     const text=node.textContent.trim();
     if(!text||(text.startsWith('Bağlantı kuruluyor')||text.startsWith('Yanıt hazırlanıyor'))||text.startsWith('Şu anda yanıt alınamadı'))continue;
     const speech=new SpeechSynthesisUtterance(text);
