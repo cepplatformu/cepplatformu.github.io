@@ -305,8 +305,77 @@ padding-left:4px;
 }
 </style>
 
+
+<style id="liquid-optics">
+.site-header.crystal-header{
+background:
+linear-gradient(
+115deg,
+#e7f4ff30,
+#a7bed925 48%,
+#dceaff30
+) padding-box,
+conic-gradient(
+from 25deg,
+#fff9,
+#80cfff70,
+#e8f8ff70,
+#fff4d280,
+#d9b8ed70,
+#fff9,
+#65caff80,
+#fff9
+) border-box!important;
+
+backdrop-filter:blur(2px) saturate(150%);
+-webkit-backdrop-filter:blur(2px) saturate(150%);
+}
+
+.crystal-header::before{
+opacity:.55;
+}
+
+@supports (backdrop-filter:url(#glassRefraction)){
+.site-header.crystal-header{
+backdrop-filter:
+url(#glassRefraction)
+blur(.6px)
+saturate(150%);
+}
+}
+
+.crystal-header .cep-top-actions button,
+.crystal-header #openSiteMenu{
+backdrop-filter:blur(2px);
+-webkit-backdrop-filter:blur(2px);
+}
+</style>
 </head>
 <body>
+<svg id="liquid-optics-filter"
+width="0" height="0"
+style="position:absolute;pointer-events:none"
+aria-hidden="true">
+<defs>
+<filter id="glassRefraction"
+x="-10%" y="-30%" width="120%" height="160%"
+color-interpolation-filters="sRGB">
+<feTurbulence
+type="fractalNoise"
+baseFrequency="0.009 0.035"
+numOctaves="1"
+seed="8"
+result="lens"/>
+<feDisplacementMap
+in="SourceGraphic"
+in2="lens"
+scale="16"
+xChannelSelector="R"
+yChannelSelector="G"/>
+</filter>
+</defs>
+</svg>
+
 <header class="site-header shell crystal-header">
 <a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><svg class="brand-logo crystal-emblem" viewBox="0 0 100 100" aria-hidden="true">
 <defs>
