@@ -84,6 +84,11 @@ function buildMessage(message){
 }
 
 let loader;
+document.addEventListener('click',event=>{
+  if(event.target.closest('[data-open="cepSupportDrawer"]')){
+    loadTurnstile().catch(()=>{});
+  }
+});
 function loadTurnstile(){
   if(window.turnstile) return Promise.resolve();
   if(!loader) loader = new Promise((resolve,reject)=>{
@@ -97,7 +102,10 @@ function loadTurnstile(){
 }
 
 async function getToken(){
-  await loadTurnstile();
+  await Promise.race([
+    loadTurnstile(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Güvenlik sistemi yüklenemedi.')),15000))
+  ]);
   return new Promise((resolve,reject)=>{
     let widget;
     let finished=false;
@@ -129,14 +137,39 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
   send.disabled=true;
   input.value='';
   addMessage(message,'user');
-  const pending=addMessage('Yanıt hazırlanıyor…','bot');
+  const greeting=message.toLocaleLowerCase('tr').replace(/[.!?]/g,'').trim();
+  const greetings={
+    'merhaba':'Merhaba! Cep Platformu AI hizmetinizde. Size nasıl yardımcı olabilirim?',
+    'selam':'Selam! Size nasıl yardımcı olabilirim?',
+    'selamün aleyküm':'Aleyküm selam! Size nasıl yardımcı olabilirim?',
+    'hello':'Hello! How can I help you?',
+    'hi':'Hello! How can I help you?',
+    'slav':'Slav! Ez çawa dikarim alîkariya we bikim?',
+    'مرحبا':'مرحباً! كيف يمكنني مساعدتك؟'
+  };
+  if(Object.hasOwn(greetings,greeting)){
+    const reply=greetings[greeting];
+    addMessage(reply,'bot');
+    conversation.push('Musteri: '+message,'Asistan: '+reply);
+    if(conversation.length>12)conversation.splice(0,2);
+    send.disabled=false;
+    if(voiceEnabled&&window.speechSynthesis){
+      const speech=new SpeechSynthesisUtterance(reply);
+      speech.lang=language.value;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(speech);
+    }
+    return;
+  }
+  const pending=addMessage('Bağlantı kuruluyor…','bot');
   try{
     const token=await getToken();
+    pending.textContent='Yanıt hazırlanıyor…';
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:buildMessage(message),token}),
-      signal:AbortSignal.timeout(90000)
+      signal:AbortSignal.timeout(45000)
     });
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Bağlantı hatası');
@@ -222,7 +255,7 @@ const voiceObserver=new MutationObserver(records=>{
     const node=record.target;
     if(node.nodeType!==1||!node.classList.contains('bot'))continue;
     const text=node.textContent.trim();
-    if(!text||text.startsWith('Yanıt hazırlanıyor')||text.startsWith('Şu anda yanıt alınamadı'))continue;
+    if(!text||(text.startsWith('Bağlantı kuruluyor')||text.startsWith('Yanıt hazırlanıyor'))||text.startsWith('Şu anda yanıt alınamadı'))continue;
     const speech=new SpeechSynthesisUtterance(text);
     speech.lang=language.value;
     speech.rate=0.95;
