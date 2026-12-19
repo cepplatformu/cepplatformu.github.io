@@ -139,6 +139,11 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
   addMessage(message,'user');
   const greeting=message.toLocaleLowerCase('tr').replace(/[.!?]/g,'').trim();
   const greetings={
+    'nasılsın':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
+    'nasilsin':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
+    'teşekkür ederim':'Rica ederim! Her zaman hizmetinizdeyim.',
+    'iyi geceler':'İyi geceler! Size nasıl yardımcı olabilirim?',
+    'günaydın':'Günaydın! Cep Platformu AI hizmetinizde.',
     'merhaba':'Merhaba! Cep Platformu AI hizmetinizde. Size nasıl yardımcı olabilirim?',
     'slm':'Selam! Size nasıl yardımcı olabilirim?',
     'sa':'Aleyküm selam! Size nasıl yardımcı olabilirim?',
@@ -170,7 +175,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:buildMessage(message),token,stream:false}),
+      body:JSON.stringify({message:buildMessage(message),token,stream:true}),
       signal:AbortSignal.timeout(150000)
     });
     if(!response.ok){
