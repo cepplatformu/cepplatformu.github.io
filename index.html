@@ -118,20 +118,196 @@ width:min(440px,calc(100vw - 16px))}
 .header-nav .menu-button{font-size:0;gap:0;padding:8px}
 }
 </style>
+
+<style id="crystal-header-design">
+.site-header.crystal-header{
+position:sticky;
+top:8px;
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:12px;
+border-radius:24px;
+border:1.5px solid #a8e8ff;
+background:
+radial-gradient(ellipse at 12% 0%,#d5efff88,transparent 35%),
+radial-gradient(ellipse at 80% 100%,#008dff55,transparent 45%),
+linear-gradient(145deg,#244d70,#071c35 48%,#123b60);
+box-shadow:
+inset 0 2px 3px #ffffffdc,
+inset 0 -2px 5px #18caff,
+0 0 12px #009dff70,
+0 9px 22px #00152e50;
+backdrop-filter:blur(22px);
+}
+.crystal-header .brand{
+display:flex;
+align-items:center;
+gap:10px;
+flex:1;
+min-width:0;
+}
+.crystal-header .brand-logo{
+width:49px;
+height:49px;
+border-radius:13px;
+border:1px solid #ffd992;
+box-shadow:0 0 12px #ffc75d50;
+}
+.crystal-header .brand-text{
+display:block;
+font-size:12px;
+font-weight:850;
+color:#ffdda0;
+text-shadow:0 1px 2px #000;
+}
+.crystal-header .brand-sub{
+display:block;
+font-size:11px;
+color:#f1f8ff;
+}
+.crystal-header .header-nav{
+order:3;
+display:flex;
+gap:0;
+}
+.crystal-header .header-link{
+display:none!important;
+}
+.crystal-header .cep-top-actions{
+display:flex;
+order:2;
+gap:7px;
+align-items:center;
+}
+.crystal-header .cep-top-actions button,
+.crystal-header .crystal-home,
+.crystal-header #openSiteMenu{
+position:relative;
+display:flex!important;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:4px;
+width:60px;
+height:59px;
+min-height:59px;
+padding:5px 2px;
+border-radius:16px;
+border:1px solid #9bdcff;
+color:#fff;
+font-size:9px;
+font-weight:650;
+line-height:1.1;
+text-decoration:none;
+background:
+radial-gradient(ellipse at 20% 0%,#fff9,transparent 45%),
+linear-gradient(155deg,#6999b9aa,#102c4a 65%,#196496);
+box-shadow:
+inset 0 2px 2px #ffffffaa,
+inset 0 -2px 4px #22bfff88,
+0 3px 8px #0006;
+transition:transform .18s,box-shadow .18s;
+}
+.crystal-header .cep-top-actions svg{
+width:25px;
+height:25px;
+filter:drop-shadow(0 1px 3px #a9e6ff88);
+}
+.crystal-header #openSiteMenu{
+font-size:9px;
+}
+.crystal-header .menu-lines{
+display:flex;
+flex-direction:column;
+gap:5px;
+width:23px;
+}
+.crystal-header .menu-lines i{
+display:block;
+width:23px;
+height:2.5px;
+border-radius:5px;
+background:#fff;
+}
+.crystal-header .crystal-online{
+position:absolute;
+top:6px;
+right:6px;
+width:8px;
+height:8px;
+border-radius:50%;
+background:#22ed79;
+border:1px solid #bcffda;
+box-shadow:0 0 7px #22ed79;
+}
+.crystal-header button:active,
+.crystal-header .crystal-home:active{
+transform:scale(.94);
+box-shadow:inset 0 0 14px #68d9ff;
+}
+@media(max-width:650px){
+.site-header.crystal-header{
+display:grid;
+grid-template-columns:minmax(0,1fr) 1fr 1fr 1fr 1fr;
+gap:7px;
+padding:10px;
+}
+.crystal-header .brand{
+grid-column:1/-1;
+justify-content:center;
+padding-bottom:6px;
+}
+.crystal-header .brand-text{
+font-size:13px;
+}
+.crystal-header .brand-sub{
+font-size:11px;
+}
+.crystal-header .brand-logo{
+width:42px;
+height:42px;
+}
+.crystal-header .cep-top-actions{
+display:contents;
+}
+.crystal-header .header-nav{
+display:contents;
+}
+.crystal-header .cep-top-actions button,
+.crystal-header .crystal-home,
+.crystal-header #openSiteMenu{
+width:100%;
+height:54px;
+min-height:54px;
+font-size:9px;
+}
+.site-header.crystal-header{
+grid-template-columns:repeat(4,minmax(0,1fr));
+}
+}
+</style>
+
 </head>
 <body>
-<header class="site-header shell">
+<header class="site-header shell crystal-header">
 <a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><img src="file_0000000015e082109133315a9b829206.png" alt="" class="brand-logo" width="44" height="44"><span><span class="brand-text">ALTUNKAYNAK TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
 <nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button></nav>
 
 <div class="cep-top-actions">
+<a class="crystal-home" href="#" aria-label="Ana sayfa">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10L12 3l9 7M5 9v12h5v-7h4v7h5V9"/></svg>
+<span>Ana sayfa</span>
+</a>
 <button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
-<span id="homeAccountLabel" class="cep-sr">Giriş yap</span>
+<span id="homeAccountLabel">Giriş yap</span>
 </button>
 <button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
-<span class="cep-sr">Müşteri hizmetleri</span>
+<span>Destek</span><i class="crystal-online"></i>
 </button>
 </div>
 </header>
