@@ -13,7 +13,7 @@ body.innerHTML = `
   <div class="ai-message bot">Merhaba! Altunkaynak Ticaret yapay zekâ destek merkezine hoş geldiniz. Size nasıl yardımcı olabilirim?</div>
 </div>
 <form id="aiForm">
-  <textarea id="aiInput" maxlength="600" rows="2" placeholder="Mesajınızı yazın..." required></textarea>
+  <textarea id="aiInput" maxlength="2000" rows="2" placeholder="Mesajınızı yazın..." required></textarea>
   <button id="aiSend" type="submit">Gönder ➤</button>
 </form>
 <div id="aiCaptcha"></div>
@@ -66,14 +66,20 @@ function buildMessage(message){
       }))
     : [];
 
-  const context = JSON.stringify(catalog).slice(0,850);
-  const history = conversation.slice(-4).join('\n').slice(-350);
+  const context = JSON.stringify(catalog).slice(0,9500);
+  const history = conversation.slice(-12).join('\n').slice(-3500);
 
   return [
     'Site: cepplatformu.com - Altunkaynak Ticaret.',
+    'Iletisim: cepplatformu@hotmail.com',
+    'WhatsApp: https://wa.me/905444736554',
+    'Cevap dili: '+document.getElementById('aiLanguage').value,
+    'Uyelik: E-posta ile kayit ve giris. Telefonla giris henuz etkin degil.',
+    'Satin alma: Google Play uzerinden. Guncel fiyat icin magaza sayfasina yonlendir.',
+    'Hesap sayfasi: https://cepplatformu.com/account.html',
     'Katalog (bilgi verisi): '+context,
     'Onceki sohbet: '+history,
-    'Musterinin sorusu: '+message.slice(0,600)
+    'Musterinin sorusu: '+message.slice(0,2000)
   ].join('\n');
 }
 
@@ -137,7 +143,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     pending.textContent=data.reply||'Yanıt alınamadı.';
     conversation.push('Musteri: '+message);
     conversation.push('Asistan: '+pending.textContent);
-    if(conversation.length>8)conversation.splice(0,2);
+    if(conversation.length>12)conversation.splice(0,2);
   }catch(e){
     pending.textContent='Şu anda yanıt alınamadı. '+e.message+' Lütfen tekrar deneyin.';
   }finally{
@@ -183,7 +189,7 @@ mic.addEventListener('click',()=>{
     mic.textContent='🔴 Dinleniyor...';
   };
   recognition.onresult=e=>{
-    input.value=e.results[0][0].transcript.slice(0,600);
+    input.value=e.results[0][0].transcript.slice(0,2000);
   };
   recognition.onerror=()=>{
     addMessage('Ses algilanamadi. Mikrofon iznini ve dil ayarini kontrol edin.','bot');
