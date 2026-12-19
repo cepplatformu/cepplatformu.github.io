@@ -140,6 +140,8 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
   const greeting=message.toLocaleLowerCase('tr').replace(/[.!?]/g,'').trim();
   const greetings={
     'merhaba':'Merhaba! Cep Platformu AI hizmetinizde. Size nasıl yardımcı olabilirim?',
+    'slm':'Selam! Size nasıl yardımcı olabilirim?',
+    'sa':'Aleyküm selam! Size nasıl yardımcı olabilirim?',
     'selam':'Selam! Size nasıl yardımcı olabilirim?',
     'selamün aleyküm':'Aleyküm selam! Size nasıl yardımcı olabilirim?',
     'hello':'Hello! How can I help you?',
@@ -224,6 +226,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     conversation.push('Asistan: '+pending.textContent);
     if(conversation.length>12)conversation.splice(0,2);
   }catch(e){
+    console.error('Cep AI:',e);
     pending.textContent='Şu anda yanıt alınamadı. '+e.message+' Lütfen tekrar deneyin.';
   }finally{
     send.disabled=false;
@@ -315,3 +318,97 @@ drawer.addEventListener('close',()=>{
   if(recognition)recognition.abort();
   window.speechSynthesis?.cancel();
 });
+
+const icons={
+ send:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/>',
+ volume:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 010 8M19 5a10 10 0 010 14"/>',
+ mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6M22 9l-6 6"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'
+};
+function aiIcon(name){
+ return '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
+}
+function paintControls(){
+ const listening=mic.textContent.includes('Dinleniyor')||mic.dataset.listening==='1';
+ mic.dataset.listening=listening?'1':'0';
+ const micIcon=aiIcon('mic');
+ if(mic.innerHTML!==micIcon)mic.innerHTML=micIcon;
+ mic.title=listening?'Dinlemeyi durdur':'Konuş';
+ mic.setAttribute('aria-label',mic.title);
+ const v=aiIcon(voiceEnabled?'volume':'mute');
+ if(voice.innerHTML!==v)voice.innerHTML=v;
+ voice.title=voiceEnabled?'Sesli cevap açık':'Sesli cevap kapalı';
+ voice.setAttribute('aria-label',voice.title);
+}
+send.innerHTML=aiIcon('send');
+send.title='Gönder';
+send.setAttribute('aria-label','Gönder');
+voiceBar.id='aiToolbar';
+const langBox=document.createElement('div');
+langBox.id='aiLangBox';
+langBox.innerHTML=aiIcon('globe');
+language.before(langBox);
+langBox.append(language);
+voiceBar.append(send);
+document.getElementById('aiForm').append(voiceBar);
+paintControls();
+new MutationObserver(()=>{
+ if(mic.textContent.includes('Konuş'))mic.dataset.listening='0';
+ paintControls();
+}).observe(voiceBar,{childList:true,subtree:true});
+
+const info=document.createElement('details');
+info.id='aiInfo';
+info.innerHTML='<summary>Gizlilik ve iletişim</summary>';
+body.querySelectorAll('.ai-notice, a').forEach(el=>info.append(el));
+body.append(info);
+drawer.querySelector('h2').textContent='Destek Merkezi';
+
+const modern=document.createElement('style');
+modern.textContent=`
+#cepSupportDrawer .drawer-body{
+display:flex;flex-direction:column;
+min-height:0;overflow:hidden;padding:12px;gap:8px}
+#cepSupportDrawer .drawer-head{padding:12px 16px}
+#cepSupportDrawer .drawer-head h2{font-size:18px}
+#cepSupportDrawer .ai-header{
+flex-shrink:0;padding:10px;margin:0;
+border-radius:18px;gap:10px}
+#cepSupportDrawer .ai-orb{width:38px;height:38px}
+#aiMessages{flex:1;min-height:0;height:auto;
+overflow-y:auto;background:#ffffff30;padding:8px}
+#aiMessages .ai-message{
+flex-shrink:0;font-size:14px;
+padding:10px 13px;line-height:1.5}
+#aiForm{display:flex;flex-direction:column;
+align-items:stretch;gap:5px;margin:0;
+padding:8px;border:1px solid white;
+border-radius:22px;background:#ffffffe0;
+flex-shrink:0}
+#aiInput{width:100%;box-sizing:border-box;
+min-height:42px;max-height:100px;
+resize:none;border:0;background:transparent;
+font:inherit;font-size:16px;padding:8px;outline:none}
+#aiToolbar{display:flex!important;
+flex-wrap:nowrap!important;align-items:center;
+gap:7px!important;margin:0!important}
+#aiToolbar button,#aiLangBox{
+width:40px;height:40px;min-height:40px;
+padding:0;border-radius:50%;
+display:grid;place-items:center;
+border:0;background:#e4edf8;color:#17345e;
+flex-shrink:0}
+#aiToolbar #aiSend{
+margin-left:auto;background:#245fc1;color:white}
+#aiMic[data-listening="1"]{color:#d71939}
+#aiVoice[aria-pressed="true"]{color:#16804b}
+#aiLangBox{position:relative}
+#aiLangBox select{position:absolute;inset:0;
+width:100%;height:100%;opacity:0;cursor:pointer}
+#aiInfo{font-size:11px;color:#526780;
+max-height:110px;overflow:auto;flex-shrink:0}
+#aiInfo summary{text-align:center;cursor:pointer}
+#aiInfo .cep-support-link{font-size:12px;padding:6px}
+`;
+document.head.append(modern);
