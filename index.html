@@ -37,12 +37,71 @@ main{padding:27px 0 20px}
 @media(max-width:350px){.brand-text{font-size:10px}.brand-sub{display:none}.menu-button{padding:8px}.app-open{min-height:137px}.app-status{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="cep-portal-upgrade">
+.cep-member-bar{
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:8px;
+ padding:12px;margin:12px auto;
+}
+.cep-member-bar a,.cep-member-bar button{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;
+ padding:12px 18px;border-radius:22px;
+ background:rgba(255,255,255,.65);
+ border:1px solid rgba(255,255,255,.85);
+ backdrop-filter:blur(20px);
+ box-shadow:0 5px 20px #182c5018;
+ color:#173354;font-size:14px;
+ font-weight:700;text-decoration:none;
+ cursor:pointer;
+}
+.cep-whatsapp{
+ position:fixed;bottom:24px;right:18px;
+ z-index:999;width:58px;height:58px;
+ border-radius:50%;background:#25D366;
+ color:white;display:grid;place-items:center;
+ box-shadow:0 5px 24px #25d36666;
+}
+.cep-vision{
+ margin:20px auto;padding:25px;
+ border-radius:25px;text-align:center;
+ background:rgba(255,255,255,.48);
+ backdrop-filter:blur(20px);
+}
+.cep-vision h2{font-size:25px;margin:10px 0}
+.cep-vision p{line-height:1.7}
+.cep-support-link{
+ display:block;padding:14px;margin:8px 0;
+ border-radius:15px;background:#ffffff99;
+ text-decoration:none;color:#173354;
+}
+</style>
 </head>
 <body>
 <header class="site-header shell">
 <a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><img src="file_0000000015e082109133315a9b829206.png" alt="" class="brand-logo" width="44" height="44"><span><span class="brand-text">ALTUNKAYNAK TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
 <nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button></nav>
 </header>
+<div class="cep-member-bar shell">
+ <a href="account.html">Giriş yap</a>
+ <a href="account.html#kayit">Kayıt ol</a>
+ <button type="button" data-open="cepSupportDrawer">
+ <svg width="22" height="22" viewBox="0 0 24 24"
+ fill="none" stroke="currentColor" stroke-width="2">
+ <path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/>
+ </svg> Destek merkezi</button>
+</div>
+<section class="cep-vision shell">
+ <small>ALTUNKAYNAK TİCARET</small>
+ <h2>Geleceği takip etmiyoruz,
+ geleceği geliştiriyoruz.</h2>
+ <p>Yapay zekâ, mobil uygulamalar,
+ akıllı sistemler ve yeni nesil teknolojiler.
+ Teknolojinin her alanında yenilikçi
+ çözümler geliştiriyoruz.</p>
+</section>
+
 <main class="shell">
 <section class="hero glass" aria-label="Altunkaynak Technologies">
 <div class="hero-copy"><h1>Teknolojiye <span>yeni bir bakış.</span></h1><p>Görmek, duymak, keşfetmek ve bağlantıda kalmak. Altunkaynak Technologies, yapay zekâ ve mobil teknolojileri günlük hayatın ihtiyaçlarıyla buluşturan bağımsız bir yazılım girişimidir.</p><div class="hero-actions"><a class="btn btn-primary" href="#uygulamalar">Uygulamaları keşfet <span aria-hidden="true">↓</span></a><button type="button" class="btn" data-open="aboutDrawer">Bizi tanıyın <span class="chevron" aria-hidden="true"></span></button></div></div>
@@ -69,9 +128,40 @@ main{padding:27px 0 20px}
 <dialog class="drawer" id="volunteerDrawer" aria-labelledby="volunteerTitle"><div class="drawer-head"><h2 id="volunteerTitle">Gönüllü test programı</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><div class="drawer-brand"><img src="file_0000000015e082109133315a9b829206.png" alt=""><div><strong>Yeni teknolojileri ilk deneyenlerden olun.</strong></div></div><p>Android uygulamalarımızı deneyerek geliştirme sürecine katkıda bulunabilirsiniz. Başvuru için yalnızca kullandığınız Google Play hesabının e-posta adresi gereklidir.</p><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform">Ücretsiz test için başvur</a><h3>Nasıl katılırım?</h3><ol><li>Gönüllü test formunu doldurun.</li><li>Uygun test için e-posta davetini bekleyin.</li><li>Google Play bağlantısından teste katılın; varsa size iletilen promosyon kodunu kullanın.</li><li>Uygulamayı yükleyin, deneyimlerinizi ve geri bildirimlerinizi paylaşın.</li></ol><button type="button" class="btn" data-open="promoDrawer">Promosyon kodu rehberi</button><p class="muted" style="margin-top:13px">Test ve ücretsiz promosyon kodu uygunluğuna göre davet gönderilir. Başvuru tek başına ücretsiz erişimi garanti etmez.</p></div></dialog>
 <dialog class="drawer" id="aboutDrawer" aria-labelledby="aboutTitle"><div class="drawer-head"><h2 id="aboutTitle">Hakkımızda</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><div class="drawer-brand"><img src="file_0000000015e082109133315a9b829206.png" alt=""><div><strong>Altunkaynak Technologies</strong><small>Bağımsız yazılım geliştirme</small></div></div><h3>Fikirden gerçek dünyaya.</h3><p>Altunkaynak Technologies, bağımsız geliştirici Mahmut Altunkaynak tarafından yürütülen mobil yazılım projelerinin markasıdır. Merakla başlayan fikirleri, insanların günlük hayatında karşılık bulabilecek mobil deneyimlere dönüştürmeyi amaçlıyoruz.</p><h3>Vizyonumuz</h3><p>Bir telefonun yalnızca bir iletişim aracı olmadığını düşünüyoruz. Kamera, ses, konum ve yapay zekâ gibi teknolojileri bir araya getirerek telefonların yeni yeteneklerini keşfetmek; kullanımı kolay, özgün ve erişilebilir yazılımlar geliştirmek istiyoruz.</p><h3>Geliştirme yaklaşımımız</h3><p>Her proje bir deneme ve öğrenme sürecidir. Kullanıcı geri bildirimi, anlaşılır tasarım, cihaz uyumluluğu ve gizlilik geliştirme kararlarımızın önemli parçalarıdır.</p><button class="btn" type="button" data-open="techDrawer">Teknoloji yaklaşımımızı keşfedin</button><button class="btn" type="button" data-open="contactDrawer">İletişime geçin</button></div></dialog>
 <dialog class="drawer" id="techDrawer" aria-labelledby="techTitle"><div class="drawer-head"><h2 id="techTitle">Teknoloji ve inovasyon</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><p>Amacımız, gelişen mobil teknolojilerin sunduğu olanakları pratik ve anlaşılır uygulamalara dönüştürmek. Araştırma ve geliştirme çalışmalarımız dört ana alanda şekilleniyor.</p><h3 class="tech-heading">Yapay zekâ ve algılama</h3><p>Nesne tanıma, görüntü analizi ve sesli etkileşim ile cihazın çevresini daha anlamlı biçimde yorumlayabilmesini hedefliyoruz.</p><h3 class="tech-heading">Kamera ve görüntü işleme</h3><p>Düşük ışık görüntüleme, kamera yakınlaştırma, detay iyileştirme ve uyumlu termal sensörlerle görüntüleme alanlarını araştırıyoruz.</p><h3 class="tech-heading">Ses ve mobil deneyim</h3><p>Ses filtreleme, anlaşılır arayüzler, navigasyon ve günlük ihtiyaçlara yönelik mobil çözümler geliştiriyoruz.</p><h3 class="tech-heading">Bağlantı ve veri</h3><p>Bulut depolama ve dosya erişimi gibi işlemlerin daha düzenli ve kolay yönetilebilmesini hedefliyoruz.</p><div class="status-note">Kamera, yapay zekâ ve sensör özellikleri cihazın donanımına, izinlere ve uygulamanın geliştirme aşamasına bağlıdır.</div><a class="btn btn-primary" href="#uygulamalar" data-scroll>Projelerimizi keşfedin</a></div></dialog>
-<dialog class="drawer" id="contactDrawer" aria-labelledby="contactTitle"><div class="drawer-head"><h2 id="contactTitle">İletişim</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Bir fikriniz mi var?</h3><p>Uygulamalarımızla ilgili görüşlerinizi, hata bildirimlerinizi, önerilerinizi ve iş birliği taleplerinizi bize iletebilirsiniz.</p><a class="btn btn-primary" href="mailto:cepplatformu@gmail.com">cepplatformu@gmail.com</a><a class="btn" href="https://github.com/cepplatformu">GitHub geliştirici profili</a><button class="btn" type="button" data-open="volunteerDrawer">Gönüllü test başvurusu</button></div></dialog>
+<dialog class="drawer" id="contactDrawer" aria-labelledby="contactTitle"><div class="drawer-head"><h2 id="contactTitle">İletişim</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Bir fikriniz mi var?</h3><p>Uygulamalarımızla ilgili görüşlerinizi, hata bildirimlerinizi, önerilerinizi ve iş birliği taleplerinizi bize iletebilirsiniz.</p><a class="btn btn-primary" href="mailto:cepplatformu@hotmail.com">cepplatformu@hotmail.com</a><a class="btn" href="https://github.com/cepplatformu">GitHub geliştirici profili</a><button class="btn" type="button" data-open="volunteerDrawer">Gönüllü test başvurusu</button></div></dialog>
 <dialog class="drawer" id="promoDrawer" aria-labelledby="promoTitle"><div class="drawer-head"><h2 id="promoTitle">Promosyon kodu</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><p>Gece Görüşü ve Süper Kulak ücretli Android uygulamalarıdır ve kapalı test kanalındadır. Süper Tarayıcı da kapalı test kapsamındadır; promosyon kodu henüz duyurulmadı.</p><ol><li>Gönüllü test başvuru formunu doldurun ve e-posta adresinizin test listesine eklenmesini bekleyin.</li><li>İlgili uygulamanın kapalı test bağlantısından teste kaydolun.</li><li>Size verilen tek kullanımlık kodu Google Play'de aynı Google hesabıyla kullanın.</li><li>Google Play üzerinden uygulamayı yükleyin ve test edin.</li></ol><a class="btn btn-primary" href="https://play.google.com/redeem">Google Play kodunu kullan</a><button type="button" class="btn" data-open="volunteerDrawer">Gönüllü test başvurusu</button><p class="muted" style="margin-top:16px">Mevcut kodlar 16 Ocak 2027'ye kadar geçerlidir. Kullanılabilirlik Google Play tarafından belirlenir. Kodunuz yoksa mağaza sayfasında görünen ücret geçerlidir.</p></div></dialog>
 <dialog class="drawer" id="privacyDrawer" aria-labelledby="privacyTitle"><div class="drawer-head"><h2 id="privacyTitle">Gizlilik ve ödeme</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Ödeme güvenliği</h3><p>Satın alma ve promosyon kodu işlemleri Google Play üzerinden gerçekleştirilir. Bu site ödeme bilgisi veya promosyon kodu toplamaz.</p><h3>Gönüllü test başvuruları</h3><p>Gönüllü test başvurularında e-posta adresi Google Formlar üzerinden yalnızca test daveti, kod iletimi ve test iletişimi amacıyla toplanır; yanıtlar herkese açık değildir.</p><h3>Uygulama gizliliği</h3><p>Uygulamaların kendi gizlilik koşulları ilgili uygulama sayfasında ayrı olarak yayımlanır.</p><a class="btn" href="supertarayici-gizlilik.html">Süper Tarayıcı gizlilik politikası</a><a class="btn" href="altunkaynak-ailesi-gizlilik.html">Altunkaynak Ailesi gizlilik ve veri silme</a></div></dialog>
+
+<dialog class="drawer" id="cepSupportDrawer">
+ <div class="drawer-head">
+ <h2>Altunkaynak Destek Merkezi</h2>
+ <button class="icon-btn close-drawer"
+ data-close aria-label="Kapat">×</button>
+ </div>
+ <div class="drawer-body">
+ <h3>Size nasıl yardımcı olabiliriz?</h3>
+ <p>Teknoloji yolculuğunuzda yanınızdayız.</p>
+ <p>Yapay zekâ asistanımız hazırlanıyor.
+ Şimdilik doğrudan bize ulaşabilirsiniz.</p>
+ <a class="cep-support-link"
+ href="mailto:cepplatformu@hotmail.com">
+ E-posta ile iletişim</a>
+ <a class="cep-support-link"
+ href="https://wa.me/905444736554"
+ target="_blank" rel="noopener">
+ WhatsApp ile iletişim</a>
+ </div>
+</dialog>
+<a class="cep-whatsapp"
+ href="https://wa.me/905444736554"
+ target="_blank" rel="noopener"
+ aria-label="WhatsApp destek">
+ <svg width="33" height="33" viewBox="0 0 24 24"
+ fill="none" stroke="white" stroke-width="1.7">
+ <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/>
+ <path d="M8 7c-3 3 4 10 7 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/>
+ </svg>
+</a>
 <script>
 const apps=[{"name":"Navigasyon","desc":"Harita ve navigasyon araçları","tag":"Proje tanıtımı","icon":"file_00000000c458820aad5d0e740c1909f7.png","links":[],"id":"navigasyon","compact":"Harita ve rota planlama","features":["Harita ve navigasyon araçları","Gönüllü geliştirici desteği (ödeme onayı bekleniyor)"]},{"name":"Gece Görüşü","desc":"Düşük ışıkta kamera görüntüleme","tag":"Ücretli · Kapalı test","icon":"file_00000000a5d8820ab973e0b9b65d740d.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=com.altunkaynak.gecegorus","Google Play'de satın al"],["play-join","join","https://play.google.com/apps/testing/com.altunkaynak.gecegorus","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"],["play-code","code","https://play.google.com/redeem","Promosyon koduyla al"]],"id":"gece-gorusu","compact":"Düşük ışık kamerası","features":["Uyumlu cihazlarda kızılötesi kamera","Yeşil ve gri gece görüş modları","Hassasiyet ayarı","Fotoğraf ve video","Yavaş yakınlaştırma, ses ve titreşim","Çevrimdışı yapay zekâ ile görüntü iyileştirme hedefi"]},{"name":"Süper Kulak","desc":"Ses dinleme ve filtreleme","tag":"Ücretli · Kapalı test","icon":"file_00000000f288820a939b2b05ea4e6328.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=com.altunkaynak.superkulak","Google Play'de satın al"],["play-join","join","https://play.google.com/apps/testing/com.altunkaynak.superkulak","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"],["play-code","code","https://play.google.com/redeem","Promosyon koduyla al"]],"id":"super-kulak","compact":"Ses dinleme ve filtreleme","features":["Mikrofon üzerinden ses dinleme","İnsan sesi ve tüm sesler filtreleri","Kulaklık ve hoparlör seçenekleri"]},{"id":"super-tarayici","name":"Süper Tarayıcı","desc":"Yapay zekâ destekli kamera, nesne tanıma ve sesli etkileşim","tag":"Ücretli · Kapalı test (sınırlı erişim)","icon":"supertarayici-icon.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=tr.altunkaynak.tarayici","Google Play'de görüntüle"],["play-join","join","https://play.google.com/apps/testing/tr.altunkaynak.tarayici","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"]],"privacy":"supertarayici-gizlilik.html","compact":"Yapay zekâ ile nesne tanıma","features":["Kameradan nesne tanıma ve renk algılama","Sesli komutlar ve sesli etkileşim","Kameradan yazı tanıma (OCR)","Yapay zekâ destekli çevre tarama"]},{"name":"Teleskop","desc":"Kamera yakınlaştırma","tag":"Proje tanıtımı","icon":"file_00000000b6fc820a9a9324c0b0a69036.png","links":[],"id":"teleskop","compact":"Kamera yakınlaştırma","features":["100×–1000× dijital yakınlaştırma hedefi","İki parmakla yakınlaştırma","Dokunarak odaklama","Fotoğraf ve video","Basılı tutarak yumuşak zoom","Yapay zekâ ile görüntü iyileştirme geliştirmeleri"]},{"name":"Termal Kamera","desc":"Termal görüntüleme projesi","tag":"Proje tanıtımı","icon":"file_0000000093d48210ac5a796b192c9309.png","links":[],"id":"termal-kamera","compact":"Termal görüntüleme","features":["Uyumlu termal sensörden görüntü alma hedefi","Tam ekran kamera önizlemesi","Rootsuz Android entegrasyonu geliştirmeleri"]},{"name":"Süper Bulut","desc":"Bulut depolama projesi","tag":"Proje tanıtımı","icon":"file_00000000027882108d6bd79e9d33aa92.png","links":[],"id":"super-bulut","compact":"Bulut depolama","features":["Birden fazla bulut hesabını tek ekranda toplama hedefi","Google Drive, OneDrive ve diğer servisler","Klasör ve fotoğraf kataloğu","Çevrimdışı fotoğraf erişimi hedefi"]},{"name":"Altunkaynak Ailesi","desc":"Altunkaynak Ailesi üyelerine özel fotoğraf ve video albümleri, profiller ve aile içi iletişim. Gerçek aile arşivine yalnızca yetkilendirilmiş aile üyeleri erişebilir. Aile üyesi olmayan kullanıcılar için bağımsız örnek alanı hazırlanıyor; satın almak gerçek aile arşivine giriş hakkı sağlamaz.","tag":"Ücretli · Google Play hazırlığında","icon":"altunkaynak-ailesi-icon.png","links":[["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test başvurusu"]],"privacy":"altunkaynak-ailesi-gizlilik.html","id":"altunkaynak-ailesi","compact":"Aile albümü ve iletişim","features":["Aileye özel fotoğraf ve video albümleri","Üye profilleri ve aile arşivi","Aile içi mesajlaşma ve iletişim özellikleri","İzinli ve kilitli albüm erişimi","Cihazda önbellekleme ve çevrimdışı erişim özellikleri"]}];
 const drawers=[...document.querySelectorAll('.drawer')],menuBtn=document.getElementById('openSiteMenu');
@@ -119,4 +209,4 @@ const refresh=()=>targets.forEach(update);refresh();
 if('ResizeObserver'in window){const resize=new ResizeObserver(list=>list.forEach(entry=>update(entry.target)));targets.forEach(el=>resize.observe(el))}else window.addEventListener('resize',refresh,{passive:true});
 })();
 </script>
-</body></html>
+<script type="module" src="portal-tracking.js"></script><script type="module" src="portal-home.js"></script></body></html>
