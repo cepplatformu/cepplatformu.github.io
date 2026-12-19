@@ -411,7 +411,49 @@ info.id='aiInfo';
 info.innerHTML='<summary>Gizlilik ve iletişim</summary>';
 body.querySelectorAll('.ai-notice, a').forEach(el=>info.append(el));
 body.append(info);
-drawer.querySelector('h2').textContent='Destek Merkezi';
+
+const supportTitle = drawer.querySelector('h2');
+supportTitle.innerHTML = `
+<span>Destek Merkezi</span>
+<img src="2de4aa93a16bf7fddea0a7cce3118b20.jpg" class="support-avatar" alt="Destek">
+<span class="support-online">
+<i></i>Online
+</span>`;
+const avatarStyle = document.createElement('style');
+avatarStyle.textContent = `
+#cepSupportDrawer .drawer-head h2{
+display:flex;
+align-items:center;
+gap:7px;
+white-space:nowrap;
+font-size:17px;
+}
+.support-avatar{
+width:25px;
+height:25px;
+object-fit:cover;
+border-radius:50%;
+border:1px solid #ffffff;
+box-shadow:0 2px 8px #00000020;
+}
+.support-online{
+display:inline-flex;
+align-items:center;
+gap:4px;
+color:#16a34a;
+font-size:11px;
+font-weight:600;
+}
+.support-online i{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#16a34a;
+box-shadow:0 0 6px #16a34a80;
+}
+`;
+document.head.append(avatarStyle);
+
 
 const modern=document.createElement('style');
 modern.textContent=`
