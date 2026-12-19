@@ -98,6 +98,26 @@ color:#17345e;font-weight:750;font-size:13px;
 #homeAdminLink{grid-column:1/-1}
 }
 </style>
+
+<style>
+.cep-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.site-header{flex-wrap:nowrap;gap:6px}
+.cep-top-actions{display:flex;width:auto;gap:6px}
+.cep-top-actions button{width:42px;height:42px;padding:0;border-radius:15px}
+.cep-top-actions svg{width:23px;height:23px}
+.header-nav{margin-left:auto}
+#cepAccountDrawer.member-panel{
+inset:8px 8px 8px auto;margin:0;
+height:calc(100dvh - 16px);
+width:min(440px,calc(100vw - 16px))}
+@media(max-width:650px){
+.site-header .brand-text{font-size:9px}
+.site-header .brand-sub{font-size:8px}
+.site-header .brand-logo{width:32px;height:32px}
+.cep-top-actions button{width:36px;height:36px;min-height:36px}
+.header-nav .menu-button{font-size:0;gap:0;padding:8px}
+}
+</style>
 </head>
 <body>
 <header class="site-header shell">
@@ -107,11 +127,11 @@ color:#17345e;font-weight:750;font-size:13px;
 <div class="cep-top-actions">
 <button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
-<span id="homeAccountLabel">Giriş yap</span>
+<span id="homeAccountLabel" class="cep-sr">Giriş yap</span>
 </button>
 <button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
-Müşteri hizmetleri
+<span class="cep-sr">Müşteri hizmetleri</span>
 </button>
 </div>
 </header>
@@ -163,7 +183,7 @@ Müşteri hizmetleri
 <button class="icon-btn close-drawer" type="button" data-close aria-label="Kapat">×</button>
 </div>
 <div class="drawer-body">
-<iframe id="cepAccountFrame" title="Giriş ve üyelik" src="account.html?v=42"></iframe>
+<iframe id="cepAccountFrame" title="Giriş ve üyelik" src="account.html?v=43"></iframe>
 </div>
 </dialog>
 <dialog class="drawer" id="cepSupportDrawer">

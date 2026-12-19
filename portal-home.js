@@ -8,6 +8,11 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 onAuthStateChanged(auth,async user=>{
+ const signedIn=!!user&&!user.isAnonymous;
+ document.getElementById('cepAccountDrawer')?.classList.toggle('member-panel',signedIn);
+ const button=document.getElementById('homeAccountButton');
+ if(button)button.title=signedIn?'Hesabım':'Giriş yap';
+
  const link=document.getElementById('homeAccountButton');
  if(link)document.getElementById('homeAccountLabel').textContent=user&&!user.isAnonymous?'Hesabım':'Giriş yap';
 
