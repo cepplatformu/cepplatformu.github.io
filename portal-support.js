@@ -171,7 +171,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({message:buildMessage(message),token,stream:false}),
-      signal:AbortSignal.timeout(60000)
+      signal:AbortSignal.timeout(150000)
     });
     if(!response.ok){
       const data=await response.json();
