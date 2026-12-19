@@ -46,13 +46,8 @@ const drawer = document.getElementById('cepSupportDrawer');
 const body = drawer.querySelector('.drawer-body');
 
 body.innerHTML = `
-<div class="ai-header">
-  <div class="ai-orb">AI</div>
-  <div><strong>Cep Platformu AI</strong>
-  <small>● Yapay zekâ destek merkezi</small></div>
-</div>
 <div id="aiMessages" role="log" aria-live="polite">
-  <div class="ai-message bot">Merhaba! Altunkaynak Ticaret yapay zekâ destek merkezine hoş geldiniz. Size nasıl yardımcı olabilirim?</div>
+  
 </div>
 <form id="aiForm">
   <textarea id="aiInput" maxlength="2000" rows="2" placeholder="Mesajınızı yazın..." required></textarea>
@@ -184,12 +179,12 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     'ismin ne':'Benim adım Cep Platformu AI. Size nasıl yardımcı olabilirim?',
     'adın ne':'Benim adım Cep Platformu AI. Size nasıl yardımcı olabilirim?',
     'kimsin sen':'Ben Cep Platformu AI, Altunkaynak Ticaret resmi destek asistanıyım.',
-    'nasılsın':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
-    'nasilsin':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
-    'teşekkür ederim':'Rica ederim! Her zaman hizmetinizdeyim.',
+    'nasılsın':'Çok iyiyim, teşekkür ederim. 🌸 Siz nasılsınız?',
+    'nasilsin':'Çok iyiyim, teşekkür ederim. 🌸 Siz nasılsınız?',
+    'teşekkür ederim':'Ne demek, rica ederim. 😊',
     'iyi geceler':'İyi geceler! Size nasıl yardımcı olabilirim?',
     'günaydın':'Günaydın! Cep Platformu AI hizmetinizde.',
-    'merhaba':'Merhaba! Cep Platformu AI hizmetinizde. Size nasıl yardımcı olabilirim?',
+    'merhaba':'Merhaba! 😊 Hoş geldiniz, nasılsınız?',
     'slm':'Selam! Size nasıl yardımcı olabilirim?',
     'sa':'Aleyküm selam! Size nasıl yardımcı olabilirim?',
     'selam':'Selam! Size nasıl yardımcı olabilirim?',
@@ -201,7 +196,10 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
   };
   if(Object.hasOwn(greetings,greeting)){
     const reply=greetings[greeting];
-    addMessage(reply,'bot');
+    const typing=addMessage('Yazıyor…','bot');
+    await new Promise(resolve=>setTimeout(resolve,1000));
+    renderAIMessage(typing,reply);
+    messages.scrollTop=messages.scrollHeight;
     conversation.push('Musteri: '+message,'Asistan: '+reply);
     if(conversation.length>12)conversation.splice(0,2);
     send.disabled=false;
