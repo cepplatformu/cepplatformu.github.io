@@ -170,7 +170,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message:buildMessage(message),token,stream:true}),
+      body:JSON.stringify({message:buildMessage(message),token,stream:false}),
       signal:AbortSignal.timeout(60000)
     });
     if(!response.ok){
