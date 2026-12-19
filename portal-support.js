@@ -1,3 +1,45 @@
+
+function renderAIMessage(node, value) {
+    const text = String(value || '');
+    node.replaceChildren();
+
+    const pattern = /(\*\*[^*\n]+\*\*|https?:\/\/[^\s<>"\])]+|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\))/g;
+
+    for (const line of text.split('\n')) {
+        const row = document.createElement('div');
+        row.style.minHeight = '0.4em';
+
+        const clean = line
+            .replace(/^\s*[-*]\s+/, '• ')
+            .replace(/^#{1,6}\s+/, '');
+
+        for (const part of clean.split(pattern)) {
+            if (!part) continue;
+
+            const md = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+
+            if (part.startsWith('**') && part.endsWith('**')) {
+                const strong = document.createElement('strong');
+                strong.textContent = part.slice(2,-2);
+                row.append(strong);
+            } else if (md || /^https?:\/\//.test(part)) {
+                const a = document.createElement('a');
+                a.href = md ? md[2] : part;
+                a.textContent = md ? md[1] : part;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.style.color = '#1764bd';
+                a.style.textDecoration = 'underline';
+                a.style.overflowWrap = 'anywhere';
+                row.append(a);
+            } else {
+                row.append(document.createTextNode(part));
+            }
+        }
+        node.append(row);
+    }
+}
+
 import {siteConfig} from './portal-config.js';
 
 const drawer = document.getElementById('cepSupportDrawer');
@@ -201,7 +243,7 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
           .map(p=>p.text||'').join('')||'';
         if(chunk){
           reply+=chunk;
-          pending.textContent=reply;
+          renderAIMessage(pending,reply);
           messages.scrollTop=messages.scrollHeight;
         }
       }
@@ -222,13 +264,13 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
         reader.cancel().catch(()=>{});
       }
 
-      pending.textContent=reply||'Yanıt alınamadı.';
+      renderAIMessage(pending,reply||'Yanıt alınamadı.');
     }else{
       const data=await response.json();
-      pending.textContent=data.reply||'Yanıt alınamadı.';
+      renderAIMessage(pending,data.reply||'Yanıt alınamadı.');
     }
     conversation.push('Musteri: '+message);
-    conversation.push('Asistan: '+pending.textContent);
+    conversation.push('Asistan: '+pending.innerText);
     if(conversation.length>12)conversation.splice(0,2);
   }catch(e){
     console.error('Cep AI:',e);
