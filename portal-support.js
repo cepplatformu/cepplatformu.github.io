@@ -181,6 +181,9 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
   addMessage(message,'user');
   const greeting=message.toLocaleLowerCase('tr').replace(/[.!?]/g,'').trim();
   const greetings={
+    'ismin ne':'Benim adım Cep Platformu AI. Size nasıl yardımcı olabilirim?',
+    'adın ne':'Benim adım Cep Platformu AI. Size nasıl yardımcı olabilirim?',
+    'kimsin sen':'Ben Cep Platformu AI, Altunkaynak Ticaret resmi destek asistanıyım.',
     'nasılsın':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
     'nasilsin':'Çok iyiyim, teşekkür ederim! Size nasıl yardımcı olabilirim?',
     'teşekkür ederim':'Rica ederim! Her zaman hizmetinizdeyim.',
@@ -210,10 +213,10 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     }
     return;
   }
-  const pending=addMessage('Bağlantı kuruluyor…','bot');
+  const pending=addMessage('Yazıyor…','bot');
   try{
     const token=await getToken();
-    pending.textContent='Yanıt hazırlanıyor…';
+    pending.textContent='Yazıyor…';
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
