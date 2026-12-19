@@ -77,21 +77,45 @@ main{padding:27px 0 20px}
  text-decoration:none;color:#173354;
 }
 </style>
+
+<style id="cep-top-panel">
+.site-header{flex-wrap:wrap}
+.cep-top-actions{display:flex;gap:8px;align-items:center}
+.cep-top-actions button,.cep-top-actions a{
+display:flex;align-items:center;justify-content:center;gap:7px;
+min-height:42px;padding:9px 14px;border-radius:16px;
+border:1px solid #ffffffce;
+background:linear-gradient(145deg,#ffffff90,#ffffff25);
+box-shadow:inset 1px 1px 3px #fff,0 4px 12px #25487520;
+color:#17345e;font-weight:750;font-size:13px;
+}
+#cepAccountDrawer{inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:min(740px,90dvh)}
+#cepAccountDrawer .drawer-body{padding:0;overflow:hidden}
+#cepAccountFrame{width:100%;height:100%;border:0;background:transparent}
+@media(max-width:850px){
+.cep-top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.cep-top-actions button{padding:9px 5px;font-size:12px}
+#homeAdminLink{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <header class="site-header shell">
 <a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><img src="file_0000000015e082109133315a9b829206.png" alt="" class="brand-logo" width="44" height="44"><span><span class="brand-text">ALTUNKAYNAK TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
 <nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button></nav>
-</header>
-<div class="cep-member-bar shell">
- <a href="account.html">Giriş yap</a>
- <a href="account.html#kayit">Kayıt ol</a>
- <button type="button" data-open="cepSupportDrawer">
- <svg width="22" height="22" viewBox="0 0 24 24"
- fill="none" stroke="currentColor" stroke-width="2">
- <path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/>
- </svg> Destek merkezi</button>
+
+<div class="cep-top-actions">
+<button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
+<span id="homeAccountLabel">Giriş yap</span>
+</button>
+<button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
+Müşteri hizmetleri
+</button>
 </div>
+</header>
+
 <section class="cep-vision shell">
  <small>ALTUNKAYNAK TİCARET</small>
  <h2>Geleceği takip etmiyoruz,
@@ -132,6 +156,16 @@ main{padding:27px 0 20px}
 <dialog class="drawer" id="promoDrawer" aria-labelledby="promoTitle"><div class="drawer-head"><h2 id="promoTitle">Promosyon kodu</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><p>Gece Görüşü ve Süper Kulak ücretli Android uygulamalarıdır ve kapalı test kanalındadır. Süper Tarayıcı da kapalı test kapsamındadır; promosyon kodu henüz duyurulmadı.</p><ol><li>Gönüllü test başvuru formunu doldurun ve e-posta adresinizin test listesine eklenmesini bekleyin.</li><li>İlgili uygulamanın kapalı test bağlantısından teste kaydolun.</li><li>Size verilen tek kullanımlık kodu Google Play'de aynı Google hesabıyla kullanın.</li><li>Google Play üzerinden uygulamayı yükleyin ve test edin.</li></ol><a class="btn btn-primary" href="https://play.google.com/redeem">Google Play kodunu kullan</a><button type="button" class="btn" data-open="volunteerDrawer">Gönüllü test başvurusu</button><p class="muted" style="margin-top:16px">Mevcut kodlar 16 Ocak 2027'ye kadar geçerlidir. Kullanılabilirlik Google Play tarafından belirlenir. Kodunuz yoksa mağaza sayfasında görünen ücret geçerlidir.</p></div></dialog>
 <dialog class="drawer" id="privacyDrawer" aria-labelledby="privacyTitle"><div class="drawer-head"><h2 id="privacyTitle">Gizlilik ve ödeme</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Ödeme güvenliği</h3><p>Satın alma ve promosyon kodu işlemleri Google Play üzerinden gerçekleştirilir. Bu site ödeme bilgisi veya promosyon kodu toplamaz.</p><h3>Gönüllü test başvuruları</h3><p>Gönüllü test başvurularında e-posta adresi Google Formlar üzerinden yalnızca test daveti, kod iletimi ve test iletişimi amacıyla toplanır; yanıtlar herkese açık değildir.</p><h3>Uygulama gizliliği</h3><p>Uygulamaların kendi gizlilik koşulları ilgili uygulama sayfasında ayrı olarak yayımlanır.</p><a class="btn" href="supertarayici-gizlilik.html">Süper Tarayıcı gizlilik politikası</a><a class="btn" href="altunkaynak-ailesi-gizlilik.html">Altunkaynak Ailesi gizlilik ve veri silme</a></div></dialog>
 
+
+<dialog class="drawer" id="cepAccountDrawer" aria-labelledby="cepAccountTitle">
+<div class="drawer-head">
+<h2 id="cepAccountTitle">Cep Platformu hesabı</h2>
+<button class="icon-btn close-drawer" type="button" data-close aria-label="Kapat">×</button>
+</div>
+<div class="drawer-body">
+<iframe id="cepAccountFrame" title="Giriş ve üyelik" src="about:blank"></iframe>
+</div>
+</dialog>
 <dialog class="drawer" id="cepSupportDrawer">
  <div class="drawer-head">
  <h2>Altunkaynak Destek Merkezi</h2>

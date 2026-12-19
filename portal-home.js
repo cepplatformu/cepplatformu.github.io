@@ -8,8 +8,8 @@ const auth=getAuth(app);
 const db=getFirestore(app);
 
 onAuthStateChanged(auth,async user=>{
- const link=document.querySelector('a[href="account.html"]');
- if(link)link.textContent=user&&!user.isAnonymous?'Hesabım':'Giriş yap';
+ const link=document.getElementById('homeAccountButton');
+ if(link)document.getElementById('homeAccountLabel').textContent=user&&!user.isAnonymous?'Hesabım':'Giriş yap';
 
  if(user?.emailVerified&&user.email==='cepplatformu@hotmail.com'){
   if(!document.getElementById('homeAdminLink')){
@@ -85,3 +85,11 @@ onSnapshot(collection(db,'catalog'),snap=>{
   section.append(card);
  });
 },e=>console.warn(e.code));
+
+
+document.getElementById('homeAccountButton').addEventListener('click',()=>{
+ const frame=document.getElementById('cepAccountFrame');
+ if(frame.getAttribute('src')==='about:blank'){
+  frame.src='account.html';
+ }
+});
