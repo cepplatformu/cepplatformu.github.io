@@ -124,158 +124,183 @@ width:min(440px,calc(100vw - 16px))}
 .site-header.crystal-header{
 position:sticky;
 top:8px;
-display:flex;
+display:flex!important;
+flex-wrap:nowrap!important;
 align-items:center;
 justify-content:space-between;
-flex-wrap:wrap;
-gap:10px;
-padding:12px;
-border-radius:25px;
-border:1.5px solid #ffffff;
+gap:8px;
+padding:9px 10px;
+border-radius:999px;
+border:2px solid transparent;
 background:
-radial-gradient(ellipse at 10% 0%,#ffffff,transparent 55%),
-linear-gradient(135deg,#ffffffb8,#c6d9ed66,#ffffffa8);
-backdrop-filter:blur(25px) saturate(160%);
--webkit-backdrop-filter:blur(25px) saturate(160%);
+linear-gradient(115deg,#e7f4ffb0,#a7bed9a0 48%,#dceaffb8) padding-box,
+conic-gradient(from 25deg,#fff,#80cfff,#e8f8ff,#fff4d2,#d9b8ed,#fff,#65caff,#fff) border-box;
 box-shadow:
 inset 0 2px 3px #fff,
-inset 0 -3px 5px #9bb7d477,
-0 8px 24px #587b9e30;
+inset 0 -3px 5px #9cdfff,
+inset 3px 0 6px #fff9,
+0 0 5px #fff,
+0 0 13px #7acbff99,
+0 7px 16px #577c9c30;
+backdrop-filter:blur(20px) saturate(150%);
+-webkit-backdrop-filter:blur(20px) saturate(150%);
+isolation:isolate;
+}
+.crystal-header::before{
+content:"";
+position:absolute;
+inset:0;
+border-radius:inherit;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 18% 0%,#fff 0%,transparent 24%),
+radial-gradient(ellipse at 67% 0%,#fff 0%,transparent 17%),
+radial-gradient(ellipse at 45% 100%,#fff3cf 0%,transparent 20%),
+radial-gradient(ellipse at 85% 100%,#ffccf288 0%,transparent 20%);
+z-index:-1;
 }
 .crystal-header .brand{
-display:flex;
+display:flex!important;
 align-items:center;
-gap:9px;
-flex:1;
+gap:7px;
+flex:1 1 auto;
 min-width:0;
+padding:0!important;
 }
 .crystal-header .brand-logo{
-width:48px;
-height:48px;
-border-radius:15px;
-border:1px solid white;
-box-shadow:0 4px 10px #71859c44;
+width:clamp(38px,12vw,86px);
+height:clamp(38px,12vw,86px);
+flex:none;
+border-radius:50%;
+border:1px solid #fff;
+box-shadow:
+0 0 4px #fff,
+0 0 8px #67caff,
+inset 0 0 5px #fff,
+0 3px 6px #536e8855;
 }
 .crystal-header .brand-text{
 display:block;
-font-size:12px;
+font-size:clamp(8px,2.2vw,19px);
 font-weight:850;
-color:#263d57;
+letter-spacing:0;
+line-height:1.15;
+color:#101f35;
 }
 .crystal-header .brand-sub{
 display:block;
-font-size:11px;
-color:#627c99;
+font-size:clamp(8px,2.1vw,16px);
+font-weight:650;
+line-height:1.3;
+color:#172b45;
+margin-top:3px;
+}
+.crystal-header .cep-top-actions{
+display:flex!important;
+flex-direction:row-reverse;
+align-items:center;
+order:2;
+gap:5px;
+flex:none;
+padding-left:6px;
+border-left:1px solid #ffffffbb;
 }
 .crystal-header .header-nav{
-display:flex;
+display:flex!important;
 order:3;
+flex:none;
+gap:0!important;
 }
 .crystal-header .header-link{
 display:none!important;
 }
-.crystal-header .cep-top-actions{
-display:flex;
-order:2;
-gap:8px;
-}
 .crystal-header .cep-top-actions button,
-.crystal-header .crystal-home,
 .crystal-header #openSiteMenu{
 position:relative;
 display:flex!important;
 flex-direction:column;
 align-items:center;
 justify-content:center;
-gap:5px;
-width:65px;
-height:60px;
-min-height:60px;
-padding:5px 2px;
-border-radius:19px;
-border:1.5px solid #fff;
-color:#294966;
-font-size:10px;
-font-weight:700;
-line-height:1.1;
-text-decoration:none;
+gap:3px;
+width:clamp(43px,13vw,94px);
+height:clamp(43px,13vw,94px);
+min-height:0!important;
+aspect-ratio:1;
+padding:0!important;
+border-radius:50%!important;
+border:1.5px solid transparent;
 background:
-radial-gradient(ellipse at 25% 0%,#fff,transparent 65%),
-linear-gradient(145deg,#ffffffb8,#a9c3dc55);
+radial-gradient(ellipse at 27% 10%,#fff 0%,#ffffff88 15%,transparent 40%),
+radial-gradient(ellipse at 50% 100%,#fff8df 0%,transparent 32%),
+radial-gradient(circle at 50% 48%,#c8d9ec55,#a6c7e477 72%,#fff9) padding-box,
+conic-gradient(from 35deg,#fff,#94c9ef,#fff,#ffe8bc,#fff,#a2d9ff,#fff) border-box;
+background-clip:padding-box,padding-box,padding-box,border-box;
+background-origin:padding-box,padding-box,padding-box,border-box;
 box-shadow:
 inset 0 2px 3px #fff,
-inset 0 -3px 5px #9ab4ce66,
-3px 5px 10px #647f9d33;
-transition:transform .2s,box-shadow .2s;
+inset 2px 0 5px #fff9,
+inset 0 -4px 6px #ffffffc9,
+inset -3px -1px 5px #9fc9eb88,
+0 0 4px #fff,
+0 4px 8px #6489ae44;
+color:#10243d;
+font-size:clamp(7px,1.9vw,14px);
+font-weight:650;
+line-height:1.1;
+white-space:nowrap;
+transition:transform .15s;
 }
 .crystal-header .cep-top-actions svg{
-width:26px;
-height:26px;
-stroke:#345775;
-stroke-width:1.9;
-filter:drop-shadow(0 1px 0 white)
-drop-shadow(0 3px 2px #718eaa55);
+width:46%;
+height:46%;
+stroke:#10243d;
+stroke-width:1.8;
+filter:drop-shadow(0 1px 0 #fff9);
+}
+.crystal-header #openSiteMenu{
+width:clamp(35px,10vw,68px);
+height:clamp(35px,10vw,68px);
 }
 .crystal-header .menu-lines{
 display:flex;
 flex-direction:column;
-gap:5px;
-width:23px;
+align-items:center;
+gap:4px;
+width:48%;
 }
 .crystal-header .menu-lines i{
 display:block;
-width:23px;
-height:3px;
-border-radius:5px;
-background:linear-gradient(#7896b3,#294966);
-box-shadow:0 1px 1px white;
+width:100%;
+height:2px;
+border-radius:4px;
+background:#10243d;
 }
 .crystal-header .crystal-online{
 position:absolute;
-top:7px;
-right:7px;
+top:9%;
+right:12%;
 width:8px;
 height:8px;
 border-radius:50%;
-background:#20ce73;
-border:1px solid white;
-box-shadow:0 0 6px #20ce7388;
+background:radial-gradient(circle at 30% 20%,#baffda,#13ce65 55%,#009f43);
+border:1px solid #caffdc;
+box-shadow:0 0 5px #27ed83;
 }
-.crystal-header button:active,
-.crystal-header .crystal-home:active{
-transform:scale(.94);
-box-shadow:inset 0 0 12px #7eafdb88;
+.crystal-header button:active{
+transform:scale(.93);
 }
 @media(max-width:650px){
 .site-header.crystal-header{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:7px;
-padding:10px;
+width:calc(100% - 12px);
+gap:4px;
+padding:7px 6px;
 }
 .crystal-header .brand{
-grid-column:1/-1;
-justify-content:center;
-padding-bottom:5px;
+gap:5px;
 }
-.crystal-header .brand-text{
-font-size:13px;
-}
-.crystal-header .brand-logo{
-width:43px;
-height:43px;
-}
-.crystal-header .cep-top-actions,
-.crystal-header .header-nav{
-display:contents;
-}
-.crystal-header .cep-top-actions button,
-.crystal-header .crystal-home,
-.crystal-header #openSiteMenu{
-width:100%;
-height:56px;
-min-height:56px;
-font-size:10px;
+.crystal-header .cep-top-actions{
+gap:4px;
+padding-left:4px;
 }
 }
 </style>
@@ -283,21 +308,37 @@ font-size:10px;
 </head>
 <body>
 <header class="site-header shell crystal-header">
-<a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><img src="file_0000000015e082109133315a9b829206.png" alt="" class="brand-logo" width="44" height="44"><span><span class="brand-text">ALTUNKAYNAK TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
-<nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button></nav>
+<a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><svg class="brand-logo crystal-emblem" viewBox="0 0 100 100" aria-hidden="true">
+<defs>
+<linearGradient id="goldA" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff9db"/>
+<stop offset=".25" stop-color="#f8d88b"/>
+<stop offset=".48" stop-color="#a66b18"/>
+<stop offset=".65" stop-color="#fff0b0"/>
+<stop offset="1" stop-color="#b47b23"/>
+</linearGradient>
+<radialGradient id="logoBg" cx=".25" cy=".15" r=".9">
+<stop stop-color="#7898b6"/>
+<stop offset=".5" stop-color="#193b55"/>
+<stop offset="1" stop-color="#061522"/>
+</radialGradient>
+</defs>
+<circle cx="50" cy="50" r="47" fill="url(#logoBg)" stroke="url(#goldA)" stroke-width="2"/>
+<path d="M17 77 L48 15 L56 15 L85 78 L68 78 L46 30 L24 78 Z" fill="url(#goldA)"/>
+<path d="M8 73 Q43 40 92 49 Q48 49 16 86 Z" fill="url(#goldA)"/>
+<path d="M24 72 L48 21" stroke="#fff6d0" stroke-width="1.5" opacity=".8"/>
+</svg><span><span class="brand-text">ALTUNKAYNAK<br>TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
+<nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span></button></nav>
 
 <div class="cep-top-actions">
-<a class="crystal-home" href="#" aria-label="Ana sayfa">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10L12 3l9 7M5 9v12h5v-7h4v7h5V9"/></svg>
-<span>Ana sayfa</span>
-</a>
+
 <button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
 <span id="homeAccountLabel">Giriş yap</span>
 </button>
 <button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
-<span>Destek</span><i class="crystal-online"></i>
+<span>Canlı Destek</span><i class="crystal-online"></i>
 </button>
 </div>
 </header>
