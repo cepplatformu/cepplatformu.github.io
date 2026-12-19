@@ -8,5 +8,6 @@ export const siteConfig = {
     appId: "1:268968005172:web:cf6a21b9434da60822c461"
   },
   phoneEnabled: false,
-  supportEndpoint: null
+  supportEndpoint: "https://cepplatformu-ai.cepplatformu.workers.dev",
+  turnstileSiteKey: "0x4AAAAAAG25MbxWc7fCV4XA"
 };
