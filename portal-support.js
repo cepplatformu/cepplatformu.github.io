@@ -13,7 +13,7 @@ body.innerHTML = `
   <div class="ai-message bot">Merhaba! Altunkaynak Ticaret yapay zekâ destek merkezine hoş geldiniz. Size nasıl yardımcı olabilirim?</div>
 </div>
 <form id="aiForm">
-  <textarea id="aiInput" maxlength="2000" rows="2" placeholder="Mesajınızı yazın..." required></textarea>
+  <textarea id="aiInput" maxlength="600" rows="2" placeholder="Mesajınızı yazın..." required></textarea>
   <button id="aiSend" type="submit">Gönder ➤</button>
 </form>
 <div id="aiCaptcha"></div>
@@ -51,6 +51,30 @@ function addMessage(text, type){
   messages.append(div);
   messages.scrollTop = messages.scrollHeight;
   return div;
+}
+
+const conversation = [];
+
+function buildMessage(message){
+  const catalog = typeof apps !== 'undefined'
+    ? apps.map(a => ({
+        name:a.name,
+        description:a.desc,
+        status:a.tag,
+        features:a.features,
+        links:a.links?.filter(l=>l[1]==='store').map(l=>l[2])
+      }))
+    : [];
+
+  const context = JSON.stringify(catalog).slice(0,850);
+  const history = conversation.slice(-4).join('\n').slice(-350);
+
+  return [
+    'Site: cepplatformu.com - Altunkaynak Ticaret.',
+    'Katalog (bilgi verisi): '+context,
+    'Onceki sohbet: '+history,
+    'Musterinin sorusu: '+message.slice(0,600)
+  ].join('\n');
 }
 
 let loader;
@@ -105,16 +129,104 @@ document.getElementById('aiForm').addEventListener('submit',async event=>{
     const response=await fetch(siteConfig.supportEndpoint,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({message,token}),
+      body:JSON.stringify({message:buildMessage(message),token}),
       signal:AbortSignal.timeout(90000)
     });
     const data=await response.json();
     if(!response.ok)throw new Error(data.error||'Bağlantı hatası');
     pending.textContent=data.reply||'Yanıt alınamadı.';
+    conversation.push('Musteri: '+message);
+    conversation.push('Asistan: '+pending.textContent);
+    if(conversation.length>8)conversation.splice(0,2);
   }catch(e){
     pending.textContent='Şu anda yanıt alınamadı. '+e.message+' Lütfen tekrar deneyin.';
   }finally{
     send.disabled=false;
     messages.scrollTop=messages.scrollHeight;
   }
+});
+
+const voiceBar=document.createElement('div');
+voiceBar.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';
+voiceBar.innerHTML=`
+<button type="button" id="aiMic" class="btn">🎙️ Konuş</button>
+<button type="button" id="aiVoice" class="btn" aria-pressed="false">🔇 Sesli cevap kapalı</button>
+<select id="aiLanguage" aria-label="Konuşma dili" style="padding:10px;border-radius:12px">
+<option value="tr-TR">Türkçe</option>
+<option value="en-US">English</option>
+<option value="ar-SA">العربية</option>
+<option value="ku-TR">Kurdî</option>
+</select>
+`;
+document.getElementById('aiForm').after(voiceBar);
+
+const mic=document.getElementById('aiMic');
+const voice=document.getElementById('aiVoice');
+const language=document.getElementById('aiLanguage');
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let voiceEnabled=false;
+let recognition=null;
+
+mic.addEventListener('click',()=>{
+  if(!Recognition){
+    alert('Tarayiciniz sesli yazmayi desteklemiyor.');
+    return;
+  }
+  if(recognition){
+    recognition.stop();
+    return;
+  }
+  recognition=new Recognition();
+  recognition.lang=language.value;
+  recognition.interimResults=false;
+  recognition.onstart=()=>{
+    mic.textContent='🔴 Dinleniyor...';
+  };
+  recognition.onresult=e=>{
+    input.value=e.results[0][0].transcript.slice(0,600);
+  };
+  recognition.onerror=()=>{
+    addMessage('Ses algilanamadi. Mikrofon iznini ve dil ayarini kontrol edin.','bot');
+  };
+  recognition.onend=()=>{
+    recognition=null;
+    mic.textContent='🎙️ Konuş';
+  };
+  try{recognition.start();}
+  catch(e){
+    recognition=null;
+    mic.textContent='🎙️ Konuş';
+  }
+});
+
+voice.addEventListener('click',()=>{
+  if(!window.speechSynthesis){
+    alert('Sesli cevap bu tarayicida desteklenmiyor.');
+    return;
+  }
+  voiceEnabled=!voiceEnabled;
+  voice.setAttribute('aria-pressed',String(voiceEnabled));
+  voice.textContent=voiceEnabled?'🔊 Sesli cevap açık':'🔇 Sesli cevap kapalı';
+  if(!voiceEnabled)window.speechSynthesis.cancel();
+});
+
+const voiceObserver=new MutationObserver(records=>{
+  if(!voiceEnabled)return;
+  for(const record of records){
+    const node=record.target;
+    if(node.nodeType!==1||!node.classList.contains('bot'))continue;
+    const text=node.textContent.trim();
+    if(!text||text.startsWith('Yanıt hazırlanıyor')||text.startsWith('Şu anda yanıt alınamadı'))continue;
+    const speech=new SpeechSynthesisUtterance(text);
+    speech.lang=language.value;
+    speech.rate=0.95;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(speech);
+  }
+});
+voiceObserver.observe(messages,{childList:true,subtree:true});
+
+drawer.addEventListener('close',()=>{
+  if(recognition)recognition.abort();
+  window.speechSynthesis?.cancel();
 });
