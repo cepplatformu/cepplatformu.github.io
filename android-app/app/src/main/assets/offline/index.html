@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dbe7f5">
+<meta name="description" content="Altunkaynak Technologies: Android uygulamaları, yapay zekâ, kamera teknolojileri ve mobil yazılım projeleri.">
+<title>Altunkaynak Technologies | Cep Platformu</title>
+<link rel="icon" type="image/png" href="file_0000000015e082109133315a9b829206.png">
+<style>
+:root{color-scheme:light;--ink:#12263c;--muted:#3d556e;--blue:#1d4a93;--green:#146552;--glass:linear-gradient(145deg,#ffffff3d,#ffffff10 65%,#e7f1ff20);--edge:#f3faffba;--shadow:0 9px 24px #253a6c13,inset 1px 1px 2px #ffffffeb,inset -1px -1px 3px #9bd8f878;--radius:23px;--optical-filter:blur(10px) saturate(145%)}
+*{box-sizing:border-box}html{min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--ink);background:radial-gradient(ellipse at 12% 8%,#fff 0,transparent 42%),radial-gradient(ellipse at 92% 12%,#b2bdfd 0,transparent 50%),radial-gradient(ellipse at 8% 72%,#89dce7 0,transparent 50%),radial-gradient(ellipse at 96% 89%,#edcef9 0,transparent 42%),linear-gradient(138deg,#e8f3fd,#d8e2f4 55%,#e8e7fc);background-attachment:fixed;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer;color:inherit}a{color:var(--blue);text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3868c9;outline-offset:3px}img{display:block;object-fit:contain}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.17;letter-spacing:-.028em}p{color:var(--muted);line-height:1.65}
+.shell{width:min(100% - 36px,1160px);margin-inline:auto}
+.glass,.app,.mini-link,.filter-option{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(11px) saturate(145%);backdrop-filter:blur(11px) saturate(145%)}
+.site-header{position:sticky;top:10px;z-index:10;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:12px auto 0;border-radius:22px}
+.site-header,.drawer{background:linear-gradient(142deg,#fff5 0%,#fff2 45%,#d8ecff1c 100%);border:1px solid #eaf7ffba;box-shadow:inset 2px 2px 3px #fff,inset -2px -2px 4px #8ed9ffa5,inset 0 5px 12px #ffffff45,inset 0 -6px 12px #83b6e433,0 12px 32px #243b6a21;-webkit-backdrop-filter:var(--optical-filter);backdrop-filter:var(--optical-filter)}
+.site-header::after,.drawer::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;z-index:2;background:linear-gradient(135deg,#fff 2%,#bce7ffa8 18%,#fff2 36%,#6cace45e 48%,#e5c7f6a0 66%,#a7e8ffd8 87%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.site-header>*{position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;color:var(--ink)}.brand-logo{height:44px;width:44px;border-radius:13px;box-shadow:0 4px 10px #263b592e;flex:none}.brand-text{display:block;font-size:15px;letter-spacing:.035em;font-weight:850;line-height:1.13}.brand-sub{display:block;margin-top:3px;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.05em}
+.header-nav{display:flex;align-items:center;gap:8px}.header-link{font-size:13px;font-weight:750;color:var(--blue);padding:10px 12px;white-space:nowrap}.menu-button,.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:10px 15px;border-radius:13px;min-height:42px;border:1px solid #fff9;background:linear-gradient(145deg,#fff5,#fff1);box-shadow:inset 0 1px 2px #fff,0 4px 10px #243b6a14;font-weight:780;color:#193e74}.menu-lines{width:16px;display:grid;gap:4px}.menu-lines i{height:2px;border-radius:4px;background:currentColor}
+main{padding:27px 0 20px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.5fr 1fr;gap:35px;align-items:center;min-height:290px;background:linear-gradient(120deg,#ffffff62,#f2f6ff32 50%,#bed5ff35)}
+.hero-copy{position:relative;z-index:2}.hero h1{font-size:clamp(35px,4.5vw,60px);font-weight:850;letter-spacing:-.055em;max-width:15ch}.hero h1 span{color:#245395}.hero p{max-width:57ch;font-size:clamp(14px,1.6vw,16px);margin:14px 0 23px}.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #ffffffad;min-height:44px;border-radius:13px;padding:11px 15px;background:linear-gradient(145deg,#fff7,#fff2);box-shadow:inset 0 1px 2px #fff,0 5px 12px #1d407516;color:#1f467e;font-weight:760;text-align:center;line-height:1.25;font-size:14px;transition:background .2s,transform .2s}.btn:hover,.menu-button:hover{background-color:#ffffff75}.btn:active,.app-open:active{transform:scale(.98)}.btn-primary{background:linear-gradient(135deg,#2857b3,#1d4387);color:#fff;box-shadow:0 5px 16px #153a8140,inset 0 1px 2px #b7d6ff66}.btn-primary:hover{background:#24498d}.btn-green{background:linear-gradient(135deg,#0a715b,#128b70);color:#fff;box-shadow:0 5px 16px #08745e29,inset 0 1px 2px #ffffff55}.btn-green:hover{background:#096c56}
+.hero-visual{height:225px;position:relative;display:grid;place-items:center;isolation:isolate}.hero-visual::before,.hero-visual::after{content:"";position:absolute;z-index:-1;width:230px;height:230px;border:1px solid #ffffffbd;border-radius:50%;box-shadow:0 0 0 20px #ffffff20,0 0 0 40px #ffffff16;background:radial-gradient(circle,#f9fcff65,#abc5f00f 70%)}.hero-visual::after{width:145px;height:145px;box-shadow:none;background:transparent}.hero-emblem{width:150px;height:150px;border-radius:34px;padding:9px;object-fit:contain;box-shadow:0 18px 36px #39528a35,inset 1px 1px 3px #fff;border:1px solid #fff;background:linear-gradient(145deg,#fff8,#c2d6ff39);transform:rotate(-7deg)}.hero-satellite{position:absolute;width:63px;height:63px;padding:5px;border-radius:18px;background:#ffffff63;border:1px solid #fff;box-shadow:0 10px 25px #354e7c32;transform:rotate(8deg)}.hero-satellite.one{top:7%;right:11%}.hero-satellite.two{bottom:5%;left:9%}.hero-satellite.three{bottom:10%;right:5%;width:52px;height:52px;transform:rotate(-9deg)}
+.catalog{padding-top:30px;scroll-margin-top:100px}.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.catalog-top h2{font-size:clamp(23px,3vw,32px)}.catalog-top p{font-size:13px;margin-top:3px}.catalog-tools{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}.search-wrap{flex:1;min-width:180px;max-width:360px;display:flex;align-items:center;gap:10px;border-radius:14px;padding:0 13px}.search-icon{display:block;width:15px;height:15px;flex:none;border:2px solid #496a8e;border-radius:50%;position:relative}.search-icon:after{content:"";position:absolute;width:7px;height:2px;background:#496a8e;right:-5px;bottom:-3px;transform:rotate(45deg);border-radius:2px}.search-wrap input{border:0;outline:0!important;background:transparent;width:100%;color:var(--ink);height:44px;padding:0 3px}.search-wrap:focus-within{outline:2px solid #4871b4}.search-wrap input::placeholder{color:#58708a}.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.filter-option{border-radius:12px;padding:8px 12px;color:#284b77;min-height:39px;font-size:13px;font-weight:700;white-space:nowrap}.filter-option[aria-pressed=true]{background:#315a9b;color:#fff;border-color:#ffffff90;box-shadow:0 4px 12px #315a9b27}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.app{position:relative;min-width:0;border-radius:20px;overflow:hidden;scroll-margin-top:105px;transition:transform .25s,box-shadow .25s}.app[hidden]{display:none}.app:hover{transform:translateY(-3px);box-shadow:0 13px 26px #253a6c25,inset 1px 1px 2px #fff,inset -1px -1px 4px #8fd5ff9c}.app-open{display:flex;width:100%;min-height:158px;text-align:left;flex-direction:column;align-items:flex-start;gap:4px;border:0;padding:14px;background:transparent;color:var(--ink)}.app-open:focus-visible{outline-offset:-4px;border-radius:inherit}.app-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:5px}.app-icon{width:54px;height:54px;border-radius:15px;box-shadow:0 5px 11px #2947742b;flex:none}.chevron{width:8px;height:8px;border-top:2px solid #49658b;border-right:2px solid #49658b;transform:rotate(45deg);margin-right:4px;flex:none}.app-title{display:block;font-size:17px;font-weight:820;line-height:1.2;letter-spacing:-.025em}.app-description{display:block;color:#3c5771;font-size:12px;line-height:1.35;min-height:16px}.app-status{display:inline-flex;align-items:center;gap:5px;color:#314b76;font-size:11px;font-weight:680;margin-top:auto;padding-top:8px;line-height:1.2}.app-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#697d9e;flex:none}.test-status{color:#12644c}.test-status::before{background:#1b9274}.empty{padding:25px;text-align:center;color:var(--muted);font-size:14px}.empty[hidden]{display:none}
+.volunteer-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;margin-top:18px;border-radius:19px;scroll-margin-top:100px}.volunteer-strip h3{font-size:17px}.volunteer-strip p{font-size:13px;margin-top:4px}.volunteer-strip .btn{white-space:nowrap;flex:none}
+.info-section{margin-top:30px;border-top:1px solid #ffffffc0;padding:24px 0 12px}.info-section h2{font-size:23px;margin-bottom:8px}.info-section>p{max-width:70ch;margin-bottom:15px;font-size:14px}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.mini-link{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;padding:16px;border-radius:16px;color:var(--ink);min-height:85px}.mini-link strong{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;font-size:15px}.mini-link span:not(.chevron){font-size:12px;color:var(--muted)}.mini-link:hover{background-color:#ffffff45}.site-footer{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:18px 0 25px;font-size:12px;color:#46617f;border-top:1px solid #ffffffa0}.footer-links{display:flex;flex-wrap:wrap;gap:14px}.text-button{font:inherit;font-weight:700;color:var(--blue);padding:0;border:0;background:transparent;text-align:left}
+.drawer{position:fixed;inset:10px 10px 10px auto;margin:0;padding:0;width:min(460px,calc(100vw - 20px));max-width:none;height:calc(100dvh - 20px);max-height:none;border-radius:27px;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,#f5fbff79,#dbeaff44 58%,#d6e3f84f);color:var(--ink);--optical-filter:blur(18px) saturate(145%)}.drawer[open]{display:flex;flex-direction:column;animation:slide-in .52s cubic-bezier(.19,.8,.22,1) both}.drawer.closing{animation:slide-out .40s cubic-bezier(.42,0,.62,1) both}.drawer::backdrop{background:#17324e29;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:shade-in .48s both}.drawer.closing::backdrop{animation:shade-out .40s both}
+@keyframes slide-in{from{transform:translateX(calc(100% + 24px));opacity:.65}to{transform:translateX(0);opacity:1}}@keyframes slide-out{from{transform:translateX(0);opacity:1}to{transform:translateX(calc(100% + 24px));opacity:.65}}@keyframes shade-in{from{opacity:0}to{opacity:1}}@keyframes shade-out{from{opacity:1}to{opacity:0}}
+.drawer-head{padding:19px 20px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;border-bottom:1px solid #ffffffb0;z-index:3;position:relative}.drawer-head h2{font-size:21px}.close-drawer{display:grid;place-items:center;padding:0;width:39px;height:39px;min-height:0;border-radius:13px;font-size:26px;font-weight:400;line-height:1}.drawer-body{position:relative;z-index:3;overflow-y:auto;overscroll-behavior:contain;flex:1;padding:20px 20px max(25px,env(safe-area-inset-bottom));scrollbar-color:#577ba777 transparent;scrollbar-width:thin}.drawer-body p{font-size:14px;margin:0 0 15px}.drawer-body h3{font-size:18px;margin:20px 0 9px}.drawer-body h3:first-child{margin-top:0}.drawer-body ul,.drawer-body ol{padding-left:21px;margin:8px 0 16px;color:#233f5c;font-size:14px;line-height:1.55}.drawer-body li{margin:7px 0}.drawer-body .btn{width:100%;margin-top:9px}
+.drawer-app{display:flex;align-items:center;gap:14px;margin-bottom:15px}.drawer-app img{width:75px;height:75px;border-radius:20px;box-shadow:0 8px 20px #2947743b}.drawer-app strong{display:block;font-size:23px;font-weight:850;letter-spacing:-.03em;line-height:1.2}.drawer-app span{display:block;color:#314e74;font-size:12px;font-weight:720;margin-top:5px}.status-note{background:#ffffff50;border:1px solid #ffffffb0;border-radius:13px;padding:12px 13px;color:#36516f;font-size:13px;line-height:1.5;margin:15px 0}.status-note[hidden]{display:none}.drawer-section{border-top:1px solid #ffffffa0;padding-top:15px;margin-top:19px}.drawer-menu-list{display:flex;flex-direction:column;gap:8px}.drawer-menu-list button,.drawer-menu-list a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;padding:13px 14px;min-height:49px;background:linear-gradient(140deg,#ffffff60,#ffffff1c);border:1px solid #fff9;border-radius:13px;color:#234c80;box-shadow:inset 0 1px 2px #ffffffd9,0 4px 12px #354f8c14;font-weight:740;font-size:14px}.drawer-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}.drawer-brand img{width:57px;height:57px;border-radius:16px}.drawer-brand strong{font-size:17px;line-height:1.2;display:block}.drawer-brand small{color:#476383;display:block;margin-top:3px}.drawer-body .muted{font-size:12px;color:#4a637f}.drawer-body strong{color:#173d70}.drawer-body h3.tech-heading{font-size:16px;margin-top:16px}.drawer-body [hidden]{display:none!important}
+@media(max-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-visual{height:195px}.hero-visual::before{width:170px;height:170px}.hero-visual::after{width:110px;height:110px}.hero-emblem{width:130px;height:130px}.hero-satellite{width:52px;height:52px}.hero-satellite.three{width:43px;height:43px}}
+@media(max-width:650px){.shell{width:calc(100% - 24px)}.site-header{top:6px;margin-top:6px;min-height:57px;padding:8px 10px;border-radius:18px}.brand-logo{width:37px;height:37px;border-radius:11px}.brand{gap:8px}.brand-text{font-size:11px;letter-spacing:.015em}.brand-sub{font-size:9px}.header-nav{gap:0}.header-link{display:none}.menu-button{font-size:12px;min-height:37px;padding:9px 10px;gap:6px}.menu-lines{width:14px;gap:3px}main{padding:14px 0 12px}.hero{min-height:0;padding:24px 19px;border-radius:23px;grid-template-columns:1fr;gap:0}.hero-visual{display:none}.hero h1{font-size:clamp(31px,7.4vw,42px);max-width:18ch}.hero p{font-size:13px;margin:10px 0 15px;line-height:1.5}.hero-actions{gap:8px}.hero-actions .btn{font-size:12px;min-height:39px;padding:9px 11px}.catalog{padding-top:22px;scroll-margin-top:82px}.catalog-top{margin-bottom:10px}.catalog-top p{font-size:12px}.catalog-tools{gap:8px;margin-bottom:10px;flex-direction:column;align-items:stretch}.search-wrap{max-width:none;flex:none}.search-wrap input{height:41px;font-size:13px}.filters{gap:6px}.filter-option{font-size:12px;min-height:35px;padding:7px 11px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.app{border-radius:16px;scroll-margin-top:80px}.app-open{min-height:126px;padding:10px;gap:3px}.app-top{margin-bottom:3px}.app-icon{width:43px;height:43px;border-radius:12px}.app-title{font-size:14px}.app-description{font-size:11px;line-height:1.25;min-height:14px}.app-status{font-size:10px;padding-top:5px}.volunteer-strip{margin-top:12px;padding:13px;gap:10px;align-items:flex-start;flex-direction:column}.volunteer-strip h3{font-size:15px}.volunteer-strip p{font-size:12px;line-height:1.4}.volunteer-strip .btn{min-height:37px;font-size:12px;width:100%;padding:8px}.info-section{margin-top:22px;padding:18px 0 9px}.info-section h2{font-size:20px}.info-section>p{font-size:13px}.info-grid{grid-template-columns:1fr;gap:7px}.mini-link{min-height:58px;padding:11px 13px;gap:2px}.mini-link strong{font-size:13px}.mini-link span:not(.chevron){font-size:11px}.site-footer{padding:13px 0 22px;display:block}.footer-links{margin-top:7px;gap:12px}.drawer{inset:8px 8px 8px auto;width:calc(100vw - 24px);height:calc(100dvh - 16px);border-radius:23px}.drawer-head{padding:14px 15px 12px}.drawer-head h2{font-size:19px}.drawer-body{padding:16px 15px 24px}.drawer-app img{width:62px;height:62px}.drawer-app strong{font-size:20px}}
+@media(max-width:350px){.brand-text{font-size:10px}.brand-sub{display:none}.menu-button{padding:8px}.app-open{min-height:137px}.app-status{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style id="cep-portal-upgrade">
+.cep-member-bar{
+ display:flex;flex-wrap:wrap;
+ justify-content:center;gap:8px;
+ padding:12px;margin:12px auto;
+}
+.cep-member-bar a,.cep-member-bar button{
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:7px;
+ padding:12px 18px;border-radius:22px;
+ background:rgba(255,255,255,.65);
+ border:1px solid rgba(255,255,255,.85);
+ backdrop-filter:blur(20px);
+ box-shadow:0 5px 20px #182c5018;
+ color:#173354;font-size:14px;
+ font-weight:700;text-decoration:none;
+ cursor:pointer;
+}
+.cep-whatsapp{
+ position:fixed;bottom:24px;right:18px;
+ z-index:999;width:58px;height:58px;
+ border-radius:50%;background:#25D366;
+ color:white;display:grid;place-items:center;
+ box-shadow:0 5px 24px #25d36666;
+}
+.cep-vision{
+ margin:20px auto;padding:25px;
+ border-radius:25px;text-align:center;
+ background:rgba(255,255,255,.48);
+ backdrop-filter:blur(20px);
+}
+.cep-vision h2{font-size:25px;margin:10px 0}
+.cep-vision p{line-height:1.7}
+.cep-support-link{
+ display:block;padding:14px;margin:8px 0;
+ border-radius:15px;background:#ffffff99;
+ text-decoration:none;color:#173354;
+}
+</style>
+
+<style id="cep-top-panel">
+.site-header{flex-wrap:wrap}
+.cep-top-actions{display:flex;gap:8px;align-items:center}
+.cep-top-actions button,.cep-top-actions a{
+display:flex;align-items:center;justify-content:center;gap:7px;
+min-height:42px;padding:9px 14px;border-radius:16px;
+border:1px solid #ffffffce;
+background:linear-gradient(145deg,#ffffff90,#ffffff25);
+box-shadow:inset 1px 1px 3px #fff,0 4px 12px #25487520;
+color:#17345e;font-weight:750;font-size:13px;
+}
+#cepAccountDrawer{inset:0;margin:auto;width:min(440px,calc(100vw - 24px));height:min(740px,90dvh)}
+#cepAccountDrawer .drawer-body{padding:0;overflow:hidden}
+#cepAccountFrame{width:100%;height:100%;border:0;background:transparent}
+@media(max-width:850px){
+.cep-top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}
+.cep-top-actions button{padding:9px 5px;font-size:12px}
+#homeAdminLink{grid-column:1/-1}
+}
+</style>
+
+<style>
+.cep-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.site-header{flex-wrap:nowrap;gap:6px}
+.cep-top-actions{display:flex;width:auto;gap:6px}
+.cep-top-actions button{width:42px;height:42px;padding:0;border-radius:15px}
+.cep-top-actions svg{width:23px;height:23px}
+.header-nav{margin-left:auto}
+#cepAccountDrawer.member-panel{
+inset:8px 8px 8px auto;margin:0;
+height:calc(100dvh - 16px);
+width:min(440px,calc(100vw - 16px))}
+@media(max-width:650px){
+.site-header .brand-text{font-size:9px}
+.site-header .brand-sub{font-size:8px}
+.site-header .brand-logo{width:32px;height:32px}
+.cep-top-actions button{width:36px;height:36px;min-height:36px}
+.header-nav .menu-button{font-size:0;gap:0;padding:8px}
+}
+</style>
+</head>
+<body>
+<header class="site-header shell">
+<a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><img src="file_0000000015e082109133315a9b829206.png" alt="" class="brand-logo" width="44" height="44"><span><span class="brand-text">ALTUNKAYNAK TECHNOLOGIES</span><span class="brand-sub">Cep Platformu</span></span></a>
+<nav class="header-nav" aria-label="Ana menü"><a class="header-link" href="#uygulamalar">Uygulamalar</a><button class="header-link text-button" type="button" data-open="volunteerDrawer">Gönüllü test</button><button id="openSiteMenu" class="menu-button" type="button" data-open="menuDrawer" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span> Menü</button></nav>
+
+<div class="cep-top-actions">
+<button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
+<span id="homeAccountLabel" class="cep-sr">Giriş yap</span>
+</button>
+<button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
+<span class="cep-sr">Müşteri hizmetleri</span>
+</button>
+</div>
+</header>
+
+<section class="cep-vision shell">
+ <small>ALTUNKAYNAK TİCARET</small>
+ <h2>Geleceği takip etmiyoruz,
+ geleceği geliştiriyoruz.</h2>
+ <p>Yapay zekâ, mobil uygulamalar,
+ akıllı sistemler ve yeni nesil teknolojiler.
+ Teknolojinin her alanında yenilikçi
+ çözümler geliştiriyoruz.</p>
+</section>
+
+<main class="shell">
+<section class="hero glass" aria-label="Altunkaynak Technologies">
+<div class="hero-copy"><h1>Teknolojiye <span>yeni bir bakış.</span></h1><p>Görmek, duymak, keşfetmek ve bağlantıda kalmak. Altunkaynak Technologies, yapay zekâ ve mobil teknolojileri günlük hayatın ihtiyaçlarıyla buluşturan bağımsız bir yazılım girişimidir.</p><div class="hero-actions"><a class="btn btn-primary" href="#uygulamalar">Uygulamaları keşfet <span aria-hidden="true">↓</span></a><button type="button" class="btn" data-open="aboutDrawer">Bizi tanıyın <span class="chevron" aria-hidden="true"></span></button></div></div>
+<div class="hero-visual" aria-hidden="true"><img class="hero-emblem" src="file_0000000015e082109133315a9b829206.png" alt=""><img class="hero-satellite one" src="supertarayici-icon.png" alt=""><img class="hero-satellite two" src="file_00000000a5d8820ab973e0b9b65d740d.png" alt=""><img class="hero-satellite three" src="file_00000000f288820a939b2b05ea4e6328.png" alt=""></div>
+</section>
+<section class="catalog" id="uygulamalar">
+<div class="catalog-top"><div><h2>Uygulamalar</h2><p>İncelemek için uygulamanın üzerine dokunun.</p></div></div>
+<div class="catalog-tools"><label class="search-wrap glass"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Uygulama ara" aria-label="Uygulama ara" autocomplete="off"></label><div class="filters" aria-label="Uygulama filtresi"><button class="filter-option" data-filter="all" aria-pressed="true">Tümü</button><button class="filter-option" data-filter="play" aria-pressed="false">Google Play testleri</button><button class="filter-option" data-filter="project" aria-pressed="false">Projeler</button></div></div>
+<div class="grid" id="appGrid"><article class="app" id="navigasyon" data-name="Navigasyon Harita ve navigasyon araçları" data-status="project"><button class="app-open" type="button" data-app="navigasyon" aria-label="Navigasyon detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_00000000c458820aad5d0e740c1909f7.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Navigasyon</span><span class="app-description">Harita ve rota planlama</span><span class="app-status ">Geliştirme projesi</span></button></article>
+<article class="app" id="gece-gorusu" data-name="Gece Görüşü Düşük ışıkta kamera görüntüleme" data-status="play"><button class="app-open" type="button" data-app="gece-gorusu" aria-label="Gece Görüşü detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_00000000a5d8820ab973e0b9b65d740d.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Gece Görüşü</span><span class="app-description">Düşük ışık kamerası</span><span class="app-status test-status">Kapalı test</span></button></article>
+<article class="app" id="super-kulak" data-name="Süper Kulak Ses dinleme ve filtreleme" data-status="play"><button class="app-open" type="button" data-app="super-kulak" aria-label="Süper Kulak detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_00000000f288820a939b2b05ea4e6328.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Süper Kulak</span><span class="app-description">Ses dinleme ve filtreleme</span><span class="app-status test-status">Kapalı test</span></button></article>
+<article class="app" id="super-tarayici" data-name="Süper Tarayıcı Yapay zekâ destekli kamera, nesne tanıma ve sesli etkileşim" data-status="play"><button class="app-open" type="button" data-app="super-tarayici" aria-label="Süper Tarayıcı detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="supertarayici-icon.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Süper Tarayıcı</span><span class="app-description">Yapay zekâ ile nesne tanıma</span><span class="app-status test-status">Sınırlı erişim</span></button></article>
+<article class="app" id="teleskop" data-name="Teleskop Kamera yakınlaştırma" data-status="project"><button class="app-open" type="button" data-app="teleskop" aria-label="Teleskop detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_00000000b6fc820a9a9324c0b0a69036.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Teleskop</span><span class="app-description">Kamera yakınlaştırma</span><span class="app-status ">Geliştirme projesi</span></button></article>
+<article class="app" id="termal-kamera" data-name="Termal Kamera Termal görüntüleme projesi" data-status="project"><button class="app-open" type="button" data-app="termal-kamera" aria-label="Termal Kamera detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_0000000093d48210ac5a796b192c9309.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Termal Kamera</span><span class="app-description">Termal görüntüleme</span><span class="app-status ">Geliştirme projesi</span></button></article>
+<article class="app" id="super-bulut" data-name="Süper Bulut Bulut depolama projesi" data-status="project"><button class="app-open" type="button" data-app="super-bulut" aria-label="Süper Bulut detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="file_00000000027882108d6bd79e9d33aa92.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Süper Bulut</span><span class="app-description">Bulut depolama</span><span class="app-status ">Geliştirme projesi</span></button></article>
+<article class="app" id="altunkaynak-ailesi" data-name="Altunkaynak Ailesi Özel aile albümü ve iletişim" data-status="project"><button class="app-open" type="button" data-app="altunkaynak-ailesi" aria-label="Altunkaynak Ailesi detayları" aria-haspopup="dialog"><span class="app-top"><img class="app-icon" src="altunkaynak-ailesi-icon.png" alt="" width="56" height="56" loading="lazy" decoding="async"><span class="chevron" aria-hidden="true"></span></span><span class="app-title">Altunkaynak Ailesi</span><span class="app-description">Yetkili aile üyelerine özel</span><span class="app-status test-status">Play hazırlığında</span></button></article></div><p class="empty" id="emptyState" hidden role="status">Aramanıza uygun uygulama bulunamadı.</p>
+<div class="volunteer-strip glass" id="gonullu-test"><div><h3>Yeni teknolojileri ilk deneyenlerden olun.</h3><p>Gönüllü test programımıza yalnızca Google Play e-posta adresinizle başvurun.</p></div><button class="btn btn-green" type="button" data-open="volunteerDrawer">Gönüllü test başvurusu</button></div>
+</section>
+<section class="info-section" aria-labelledby="infoTitle"><h2 id="infoTitle">Altunkaynak Technologies</h2><p>Teknolojiyi yalnızca bir araç değil, yeni imkânlar keşfetmenin yolu olarak görüyoruz. Fikri, tasarımı ve yazılımı aynı çatı altında geliştiriyoruz.</p><div class="info-grid"><button type="button" id="hakkinda" class="mini-link" data-open="aboutDrawer"><strong>Hakkımızda <span class="chevron" aria-hidden="true"></span></strong><span>Hikâyemiz ve vizyonumuz</span></button><button type="button" class="mini-link" data-open="techDrawer"><strong>Teknoloji ve inovasyon <span class="chevron" aria-hidden="true"></span></strong><span>Yapay zekâdan görüntü işlemeye</span></button><button type="button" id="iletisim" class="mini-link" data-open="contactDrawer"><strong>İletişim <span class="chevron" aria-hidden="true"></span></strong><span>Fikir, destek ve iş birliği</span></button></div></section>
+</main>
+<footer class="site-footer shell"><span>© 2026 Altunkaynak Technologies</span><div class="footer-links"><button id="gizlilik" type="button" class="text-button" data-open="privacyDrawer">Gizlilik ve ödeme</button><button type="button" class="text-button" data-open="promoDrawer">Promosyon kodu</button><button type="button" class="text-button" data-open="contactDrawer">İletişim</button></div></footer>
+<dialog class="drawer" id="menuDrawer" aria-labelledby="menuTitle"><div class="drawer-head"><h2 id="menuTitle">Menü</h2><button class="icon-btn close-drawer" type="button" data-close aria-label="Menüyü kapat">×</button></div><div class="drawer-body"><div class="drawer-brand"><img src="file_0000000015e082109133315a9b829206.png" alt=""><div><strong>Altunkaynak Technologies</strong><small>Cep Platformu</small></div></div><nav class="drawer-menu-list" aria-label="Site menüsü"><a href="#uygulamalar" data-scroll>Uygulamalar <span class="chevron" aria-hidden="true"></span></a><button type="button" data-open="volunteerDrawer">Gönüllü test <span class="chevron" aria-hidden="true"></span></button><button type="button" data-open="aboutDrawer">Hakkımızda <span class="chevron" aria-hidden="true"></span></button><button type="button" data-open="techDrawer">Teknoloji ve inovasyon <span class="chevron" aria-hidden="true"></span></button><button type="button" data-open="contactDrawer">İletişim <span class="chevron" aria-hidden="true"></span></button><button type="button" data-open="promoDrawer">Promosyon kodu <span class="chevron" aria-hidden="true"></span></button><button type="button" data-open="privacyDrawer">Gizlilik ve ödeme <span class="chevron" aria-hidden="true"></span></button></nav></div></dialog>
+<dialog class="drawer" id="appDrawer" aria-labelledby="appDrawerTitle"><div class="drawer-head"><h2 id="appDrawerTitle">Uygulama detayları</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Detayları kapat">×</button></div><div class="drawer-body"><div class="drawer-app"><img id="detailIcon" alt="" width="75" height="75"><div><strong id="detailTitle"></strong><span id="detailTag"></span></div></div><p id="detailText"></p><div class="status-note" id="detailStatus"></div><div id="detailActions"></div><h3>Özellikler</h3><ul id="featureList"></ul><p class="muted">Bazı özellikler geliştirme aşamasındadır; cihaz ve sürüme göre değişebilir.</p></div></dialog>
+<dialog class="drawer" id="volunteerDrawer" aria-labelledby="volunteerTitle"><div class="drawer-head"><h2 id="volunteerTitle">Gönüllü test programı</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><div class="drawer-brand"><img src="file_0000000015e082109133315a9b829206.png" alt=""><div><strong>Yeni teknolojileri ilk deneyenlerden olun.</strong></div></div><p>Android uygulamalarımızı deneyerek geliştirme sürecine katkıda bulunabilirsiniz. Başvuru için yalnızca kullandığınız Google Play hesabının e-posta adresi gereklidir.</p><a class="btn btn-green" href="https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform">Ücretsiz test için başvur</a><h3>Nasıl katılırım?</h3><ol><li>Gönüllü test formunu doldurun.</li><li>Uygun test için e-posta davetini bekleyin.</li><li>Google Play bağlantısından teste katılın; varsa size iletilen promosyon kodunu kullanın.</li><li>Uygulamayı yükleyin, deneyimlerinizi ve geri bildirimlerinizi paylaşın.</li></ol><button type="button" class="btn" data-open="promoDrawer">Promosyon kodu rehberi</button><p class="muted" style="margin-top:13px">Test ve ücretsiz promosyon kodu uygunluğuna göre davet gönderilir. Başvuru tek başına ücretsiz erişimi garanti etmez.</p></div></dialog>
+<dialog class="drawer" id="aboutDrawer" aria-labelledby="aboutTitle"><div class="drawer-head"><h2 id="aboutTitle">Hakkımızda</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><div class="drawer-brand"><img src="file_0000000015e082109133315a9b829206.png" alt=""><div><strong>Altunkaynak Technologies</strong><small>Bağımsız yazılım geliştirme</small></div></div><h3>Fikirden gerçek dünyaya.</h3><p>Altunkaynak Technologies, bağımsız geliştirici Mahmut Altunkaynak tarafından yürütülen mobil yazılım projelerinin markasıdır. Merakla başlayan fikirleri, insanların günlük hayatında karşılık bulabilecek mobil deneyimlere dönüştürmeyi amaçlıyoruz.</p><h3>Vizyonumuz</h3><p>Bir telefonun yalnızca bir iletişim aracı olmadığını düşünüyoruz. Kamera, ses, konum ve yapay zekâ gibi teknolojileri bir araya getirerek telefonların yeni yeteneklerini keşfetmek; kullanımı kolay, özgün ve erişilebilir yazılımlar geliştirmek istiyoruz.</p><h3>Geliştirme yaklaşımımız</h3><p>Her proje bir deneme ve öğrenme sürecidir. Kullanıcı geri bildirimi, anlaşılır tasarım, cihaz uyumluluğu ve gizlilik geliştirme kararlarımızın önemli parçalarıdır.</p><button class="btn" type="button" data-open="techDrawer">Teknoloji yaklaşımımızı keşfedin</button><button class="btn" type="button" data-open="contactDrawer">İletişime geçin</button></div></dialog>
+<dialog class="drawer" id="techDrawer" aria-labelledby="techTitle"><div class="drawer-head"><h2 id="techTitle">Teknoloji ve inovasyon</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><p>Amacımız, gelişen mobil teknolojilerin sunduğu olanakları pratik ve anlaşılır uygulamalara dönüştürmek. Araştırma ve geliştirme çalışmalarımız dört ana alanda şekilleniyor.</p><h3 class="tech-heading">Yapay zekâ ve algılama</h3><p>Nesne tanıma, görüntü analizi ve sesli etkileşim ile cihazın çevresini daha anlamlı biçimde yorumlayabilmesini hedefliyoruz.</p><h3 class="tech-heading">Kamera ve görüntü işleme</h3><p>Düşük ışık görüntüleme, kamera yakınlaştırma, detay iyileştirme ve uyumlu termal sensörlerle görüntüleme alanlarını araştırıyoruz.</p><h3 class="tech-heading">Ses ve mobil deneyim</h3><p>Ses filtreleme, anlaşılır arayüzler, navigasyon ve günlük ihtiyaçlara yönelik mobil çözümler geliştiriyoruz.</p><h3 class="tech-heading">Bağlantı ve veri</h3><p>Bulut depolama ve dosya erişimi gibi işlemlerin daha düzenli ve kolay yönetilebilmesini hedefliyoruz.</p><div class="status-note">Kamera, yapay zekâ ve sensör özellikleri cihazın donanımına, izinlere ve uygulamanın geliştirme aşamasına bağlıdır.</div><a class="btn btn-primary" href="#uygulamalar" data-scroll>Projelerimizi keşfedin</a></div></dialog>
+<dialog class="drawer" id="contactDrawer" aria-labelledby="contactTitle"><div class="drawer-head"><h2 id="contactTitle">İletişim</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Bir fikriniz mi var?</h3><p>Uygulamalarımızla ilgili görüşlerinizi, hata bildirimlerinizi, önerilerinizi ve iş birliği taleplerinizi bize iletebilirsiniz.</p><a class="btn btn-primary" href="mailto:cepplatformu@hotmail.com">cepplatformu@hotmail.com</a><a class="btn" href="https://github.com/cepplatformu">GitHub geliştirici profili</a><button class="btn" type="button" data-open="volunteerDrawer">Gönüllü test başvurusu</button></div></dialog>
+<dialog class="drawer" id="promoDrawer" aria-labelledby="promoTitle"><div class="drawer-head"><h2 id="promoTitle">Promosyon kodu</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><p>Gece Görüşü ve Süper Kulak ücretli Android uygulamalarıdır ve kapalı test kanalındadır. Süper Tarayıcı da kapalı test kapsamındadır; promosyon kodu henüz duyurulmadı.</p><ol><li>Gönüllü test başvuru formunu doldurun ve e-posta adresinizin test listesine eklenmesini bekleyin.</li><li>İlgili uygulamanın kapalı test bağlantısından teste kaydolun.</li><li>Size verilen tek kullanımlık kodu Google Play'de aynı Google hesabıyla kullanın.</li><li>Google Play üzerinden uygulamayı yükleyin ve test edin.</li></ol><a class="btn btn-primary" href="https://play.google.com/redeem">Google Play kodunu kullan</a><button type="button" class="btn" data-open="volunteerDrawer">Gönüllü test başvurusu</button><p class="muted" style="margin-top:16px">Mevcut kodlar 16 Ocak 2027'ye kadar geçerlidir. Kullanılabilirlik Google Play tarafından belirlenir. Kodunuz yoksa mağaza sayfasında görünen ücret geçerlidir.</p></div></dialog>
+<dialog class="drawer" id="privacyDrawer" aria-labelledby="privacyTitle"><div class="drawer-head"><h2 id="privacyTitle">Gizlilik ve ödeme</h2><button type="button" class="icon-btn close-drawer" data-close aria-label="Pencereyi kapat">×</button></div><div class="drawer-body"><h3>Ödeme güvenliği</h3><p>Satın alma ve promosyon kodu işlemleri Google Play üzerinden gerçekleştirilir. Bu site ödeme bilgisi veya promosyon kodu toplamaz.</p><h3>Gönüllü test başvuruları</h3><p>Gönüllü test başvurularında e-posta adresi Google Formlar üzerinden yalnızca test daveti, kod iletimi ve test iletişimi amacıyla toplanır; yanıtlar herkese açık değildir.</p><h3>Uygulama gizliliği</h3><p>Uygulamaların kendi gizlilik koşulları ilgili uygulama sayfasında ayrı olarak yayımlanır.</p><a class="btn" href="supertarayici-gizlilik.html">Süper Tarayıcı gizlilik politikası</a><a class="btn" href="altunkaynak-ailesi-gizlilik.html">Altunkaynak Ailesi gizlilik ve veri silme</a></div></dialog>
+
+
+<dialog class="drawer" id="cepAccountDrawer" aria-labelledby="cepAccountTitle">
+<div class="drawer-head">
+<h2 id="cepAccountTitle">Cep Platformu hesabı</h2>
+<button class="icon-btn close-drawer" type="button" data-close aria-label="Kapat">×</button>
+</div>
+<div class="drawer-body">
+<iframe id="cepAccountFrame" title="Giriş ve üyelik" src="account.html?v=43"></iframe>
+</div>
+</dialog>
+<dialog class="drawer" id="cepSupportDrawer">
+ <div class="drawer-head">
+ <h2>Altunkaynak Destek Merkezi</h2>
+ <button class="icon-btn close-drawer"
+ data-close aria-label="Kapat">×</button>
+ </div>
+ <div class="drawer-body">
+ <h3>Size nasıl yardımcı olabiliriz?</h3>
+ <p>Teknoloji yolculuğunuzda yanınızdayız.</p>
+ <p>Yapay zekâ asistanımız hazırlanıyor.
+ Şimdilik doğrudan bize ulaşabilirsiniz.</p>
+ <a class="cep-support-link"
+ href="mailto:cepplatformu@hotmail.com">
+ E-posta ile iletişim</a>
+ <a class="cep-support-link"
+ href="https://wa.me/905444736554"
+ target="_blank" rel="noopener">
+ WhatsApp ile iletişim</a>
+ </div>
+</dialog>
+<a class="cep-whatsapp"
+ href="https://wa.me/905444736554"
+ target="_blank" rel="noopener"
+ aria-label="WhatsApp destek">
+ <svg width="33" height="33" viewBox="0 0 24 24"
+ fill="none" stroke="white" stroke-width="1.7">
+ <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.8A8.5 8.5 0 1 1 20.5 11.5Z"/>
+ <path d="M8 7c-3 3 4 10 7 8l1-2-3-1-1 1-3-3 1-1-1-3Z"/>
+ </svg>
+</a>
+<script>
+const apps=[{"name":"Navigasyon","desc":"Harita ve navigasyon araçları","tag":"Proje tanıtımı","icon":"file_00000000c458820aad5d0e740c1909f7.png","links":[],"id":"navigasyon","compact":"Harita ve rota planlama","features":["Harita ve navigasyon araçları","Gönüllü geliştirici desteği (ödeme onayı bekleniyor)"]},{"name":"Gece Görüşü","desc":"Düşük ışıkta kamera görüntüleme","tag":"Ücretli · Kapalı test","icon":"file_00000000a5d8820ab973e0b9b65d740d.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=com.altunkaynak.gecegorus","Google Play'de satın al"],["play-join","join","https://play.google.com/apps/testing/com.altunkaynak.gecegorus","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"],["play-code","code","https://play.google.com/redeem","Promosyon koduyla al"]],"id":"gece-gorusu","compact":"Düşük ışık kamerası","features":["Uyumlu cihazlarda kızılötesi kamera","Yeşil ve gri gece görüş modları","Hassasiyet ayarı","Fotoğraf ve video","Yavaş yakınlaştırma, ses ve titreşim","Çevrimdışı yapay zekâ ile görüntü iyileştirme hedefi"]},{"name":"Süper Kulak","desc":"Ses dinleme ve filtreleme","tag":"Ücretli · Kapalı test","icon":"file_00000000f288820a939b2b05ea4e6328.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=com.altunkaynak.superkulak","Google Play'de satın al"],["play-join","join","https://play.google.com/apps/testing/com.altunkaynak.superkulak","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"],["play-code","code","https://play.google.com/redeem","Promosyon koduyla al"]],"id":"super-kulak","compact":"Ses dinleme ve filtreleme","features":["Mikrofon üzerinden ses dinleme","İnsan sesi ve tüm sesler filtreleri","Kulaklık ve hoparlör seçenekleri"]},{"id":"super-tarayici","name":"Süper Tarayıcı","desc":"Yapay zekâ destekli kamera, nesne tanıma ve sesli etkileşim","tag":"Ücretli · Kapalı test (sınırlı erişim)","icon":"supertarayici-icon.png","links":[["play-buy","store","https://play.google.com/store/apps/details?id=tr.altunkaynak.tarayici","Google Play'de görüntüle"],["play-join","join","https://play.google.com/apps/testing/tr.altunkaynak.tarayici","Kapalı teste katıl"],["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test kullanıcısı ol"]],"privacy":"supertarayici-gizlilik.html","compact":"Yapay zekâ ile nesne tanıma","features":["Kameradan nesne tanıma ve renk algılama","Sesli komutlar ve sesli etkileşim","Kameradan yazı tanıma (OCR)","Yapay zekâ destekli çevre tarama"]},{"name":"Teleskop","desc":"Kamera yakınlaştırma","tag":"Proje tanıtımı","icon":"file_00000000b6fc820a9a9324c0b0a69036.png","links":[],"id":"teleskop","compact":"Kamera yakınlaştırma","features":["100×–1000× dijital yakınlaştırma hedefi","İki parmakla yakınlaştırma","Dokunarak odaklama","Fotoğraf ve video","Basılı tutarak yumuşak zoom","Yapay zekâ ile görüntü iyileştirme geliştirmeleri"]},{"name":"Termal Kamera","desc":"Termal görüntüleme projesi","tag":"Proje tanıtımı","icon":"file_0000000093d48210ac5a796b192c9309.png","links":[],"id":"termal-kamera","compact":"Termal görüntüleme","features":["Uyumlu termal sensörden görüntü alma hedefi","Tam ekran kamera önizlemesi","Rootsuz Android entegrasyonu geliştirmeleri"]},{"name":"Süper Bulut","desc":"Bulut depolama projesi","tag":"Proje tanıtımı","icon":"file_00000000027882108d6bd79e9d33aa92.png","links":[],"id":"super-bulut","compact":"Bulut depolama","features":["Birden fazla bulut hesabını tek ekranda toplama hedefi","Google Drive, OneDrive ve diğer servisler","Klasör ve fotoğraf kataloğu","Çevrimdışı fotoğraf erişimi hedefi"]},{"name":"Altunkaynak Ailesi","desc":"Altunkaynak Ailesi üyelerine özel fotoğraf ve video albümleri, profiller ve aile içi iletişim. Gerçek aile arşivine yalnızca yetkilendirilmiş aile üyeleri erişebilir. Aile üyesi olmayan kullanıcılar için bağımsız örnek alanı hazırlanıyor; satın almak gerçek aile arşivine giriş hakkı sağlamaz.","tag":"Ücretli · Google Play hazırlığında","icon":"altunkaynak-ailesi-icon.png","links":[["play-volunteer",null,"https://docs.google.com/forms/d/e/1FAIpQLSfaneztt1No81QiJZWEV3tYDyVtFgi3b4ftKlUk8N3wH6_21A/viewform","Gönüllü test başvurusu"]],"privacy":"altunkaynak-ailesi-gizlilik.html","id":"altunkaynak-ailesi","compact":"Aile albümü ve iletişim","features":["Aileye özel fotoğraf ve video albümleri","Üye profilleri ve aile arşivi","Aile içi mesajlaşma ve iletişim özellikleri","İzinli ve kilitli albüm erişimi","Cihazda önbellekleme ve çevrimdışı erişim özellikleri"]}];
+const drawers=[...document.querySelectorAll('.drawer')],menuBtn=document.getElementById('openSiteMenu');
+let active=null,closing=null;
+const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function closeDrawer(d=active){if(!d||!d.open)return Promise.resolve();if(closing)return closing;d.classList.add('closing');closing=new Promise(resolve=>setTimeout(()=>{d.classList.remove('closing');d.close();if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false');closing=null;resolve()},reduced()?1:400));return closing}
+async function openDrawer(id){const d=document.getElementById(id);if(!d||d===active&&!closing)return;if(active)await closeDrawer(active);if(d.open)return;active=d;d.showModal();d.querySelector('.drawer-body').scrollTop=0;menuBtn.setAttribute('aria-expanded',String(id==='menuDrawer'));d.querySelector('[data-close]').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const target=e.target.closest('[data-open]');if(target){openDrawer(target.dataset.open);return}const close=e.target.closest('[data-close]');if(close){closeDrawer(close.closest('dialog'));return}const item=e.target.closest('[data-app]');if(item){showApp(item.dataset.app);return}const scroll=e.target.closest('[data-scroll]');if(scroll){e.preventDefault();const href=scroll.getAttribute('href');closeDrawer().then(()=>{location.hash=href;document.querySelector(href)?.scrollIntoView({behavior:reduced()?'auto':'smooth'})})}});
+drawers.forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDrawer(d)});d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer(d)});d.addEventListener('close',()=>{if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false')})});
+function showApp(id){const a=apps.find(x=>x.id===id);if(!a)return;const title=document.getElementById('detailTitle');title.textContent=a.name;document.getElementById('detailTag').textContent=a.tag;document.getElementById('detailText').textContent=a.desc;document.getElementById('detailIcon').src=a.icon;const box=document.getElementById('detailActions');box.replaceChildren();a.links.forEach(([klass,key,href,label])=>{const link=document.createElement('a');link.className='btn '+(key==='store'?'btn-primary':klass==='play-volunteer'?'btn-green':'');link.href=href;link.textContent=label;box.append(link)});if(a.privacy){const link=document.createElement('a');link.className='btn';link.href=a.privacy;link.textContent='Gizlilik politikası';box.append(link)}const note=document.getElementById('detailStatus');note.textContent=a.id==='altunkaynak-ailesi'?'Ücretli Android uygulaması. Google Play kaydı ve aile gizliliği kontrolleri hazırlanıyor. Henüz mağazadan indirilemez; gönüllü test başvurusu yapabilirsiniz.':a.links.length?(a.id==='super-tarayici'?'Türkiye kapalı testi · Sınırlı erişim. ':'Kapalı test · Sınırlı erişim. ')+'Google Play butonu doğrudan mağaza sayfasını açar. Sayfa görünmüyorsa gönüllü test başvurusu yapın; davet aldıktan sonra aynı Google hesabıyla kapalı teste katılın. Google Play onayı ve test hesabınızın yetkisi gereklidir.':'Geliştirme projesi. Mağaza bağlantıları yayınlandıkça eklenecektir.';const list=document.getElementById('featureList');list.replaceChildren();a.features.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});openDrawer('appDrawer')}
+let filter='all';const search=document.getElementById('search');function applyFilter(){let n=0;const q=search.value.trim().toLocaleLowerCase('tr');document.querySelectorAll('.app').forEach(a=>{const show=(filter==='all'||a.dataset.status===filter)&&a.dataset.name.toLocaleLowerCase('tr').includes(q);a.hidden=!show;if(show)n++});document.getElementById('emptyState').hidden=n!==0}
+search.addEventListener('input',applyFilter);document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyFilter()}));
+const hashPanels={'#hakkinda':'aboutDrawer','#iletisim':'contactDrawer','#gizlilik':'privacyDrawer'};if(hashPanels[location.hash])openDrawer(hashPanels[location.hash]);else if(!location.hash){try{const key='cepplatformu-volunteer-popup-v2';if(sessionStorage.getItem(key)!=='1'){sessionStorage.setItem(key,'1');setTimeout(()=>{if(!active)openDrawer('volunteerDrawer')},1100)}}catch(e){}}
+
+(()=>{if(!window.CSS||!CSS.supports('backdrop-filter','url(#cep-optic-test) blur(3px)'))return;
+const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),defs=document.createElementNS(ns,'defs');
+svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none';svg.append(defs);document.body.append(svg);
+const targets=[document.querySelector('header'),...document.querySelectorAll('.drawer')].filter(Boolean);
+const entries=new Map();
+function create(name,attrs){const el=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el}
+function update(el){
+const w=el.offsetWidth,h=el.offsetHeight;if(w<10||h<10)return;
+const radius=Math.max(4,Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||24,w/2,h/2));
+let rec=entries.get(el);if(rec&&rec.w===w&&rec.h===h&&rec.radius===radius)return;
+const id='cep-optical-'+targets.indexOf(el),scale=84,rim=Math.min(43,radius+17,Math.max(14,Math.min(w,h)/2-2)),mapW=Math.max(2,Math.min(540,Math.round(w))),mapH=Math.max(2,Math.min(540,Math.round(h)));
+const canvas=document.createElement('canvas');canvas.width=mapW;canvas.height=mapH;const ctx=canvas.getContext('2d');if(!ctx)return;
+const pixels=ctx.createImageData(mapW,mapH);
+for(let iy=0;iy<mapH;iy++)for(let ix=0;ix<mapW;ix++){
+ const x=(ix+.5)*w/mapW-w/2,y=(iy+.5)*h/mapH-h/2,ax=Math.abs(x)-(w/2-radius),ay=Math.abs(y)-(h/2-radius);
+ const ox=Math.max(ax,0),oy=Math.max(ay,0),length=Math.hypot(ox,oy),d=Math.min(Math.max(ax,ay),0)+length-radius;
+ let nx=0,ny=0;if(length>.001){nx=Math.sign(x)*ox/length;ny=Math.sign(y)*oy/length}else if(ax>ay){nx=Math.sign(x)}else{ny=Math.sign(y)}
+ const t=Math.max(0,Math.min(1,1+Math.min(0,d)/rim)),edge=Math.pow(t,1.08)*(29+((ox>0&&oy>0)?5:0));
+ const dx=-nx*edge-x*.007,dy=-ny*edge-y*.007;
+ const off=(iy*mapW+ix)*4;
+ pixels.data[off]=Math.max(0,Math.min(255,128+dx*255/scale));pixels.data[off+1]=Math.max(0,Math.min(255,128+dy*255/scale));pixels.data[off+2]=128;pixels.data[off+3]=255;
+}
+ctx.putImageData(pixels,0,0);
+const filter=create('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
+const map=create('feImage',{x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'refractionMap'});map.setAttribute('href',canvas.toDataURL('image/png'));
+filter.append(map,create('feDisplacementMap',{in:'SourceGraphic',in2:'refractionMap',scale,xChannelSelector:'R',yChannelSelector:'G'}));
+if(rec)rec.filter.replaceWith(filter);else defs.append(filter);
+entries.set(el,{w,h,radius,filter});el.style.setProperty('--optical-filter','url(#'+id+') blur(2.5px) saturate(140%)');
+}
+const refresh=()=>targets.forEach(update);refresh();
+if('ResizeObserver'in window){const resize=new ResizeObserver(list=>list.forEach(entry=>update(entry.target)));targets.forEach(el=>resize.observe(el))}else window.addEventListener('resize',refresh,{passive:true});
+})();
+</script>
+<script type="module" src="portal-tracking.js"></script><script type="module" src="portal-home.js"></script><script type="module" src="portal-support.js?v=54"></script>
+</body></html>

@@ -56,12 +56,12 @@ jobs:
           printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
           SDK="$ANDROID_HOME/build-tools/35.0.0"
           "$SDK/zipalign" -f -p 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
-          "$SDK/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out CepPlatformu-1.0.apk "$RUNNER_TEMP/aligned.apk"
-          "$SDK/apksigner" verify --verbose --print-certs CepPlatformu-1.0.apk
+          "$SDK/apksigner" sign --ks "$KEYSTORE" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEYSTORE_PASSWORD --out CepPlatformu-1.1.apk "$RUNNER_TEMP/aligned.apk"
+          "$SDK/apksigner" verify --verbose --print-certs CepPlatformu-1.1.apk
       - uses: actions/upload-artifact@v6
         with:
-          name: CepPlatformu-1.0
-          path: android-app/CepPlatformu-1.0.apk
+          name: CepPlatformu-1.1
+          path: android-app/CepPlatformu-1.1.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -69,5 +69,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum CepPlatformu-1.0.apk > SHA256SUMS.txt
-          gh release create "cep-platformu-android-1.0-${GITHUB_RUN_ID}" --target "$GITHUB_SHA" --prerelease --title "Cep Platformu Android 1.0 (signed)" --notes "Kalıcı geliştirici imzalı Android APK. Siteyi canlı açar. Cihaz testi önerilir." CepPlatformu-1.0.apk SHA256SUMS.txt
+          sha256sum CepPlatformu-1.1.apk > SHA256SUMS.txt
+          gh release create "cep-platformu-android-1.1-${GITHUB_RUN_ID}" --target "$GITHUB_SHA" --prerelease --title "Cep Platformu Android 1.1 (signed)" --notes "Kalıcı geliştirici imzalı Android APK. Çevrimdışı site desteği. Cihaz testi önerilir." CepPlatformu-1.1.apk SHA256SUMS.txt

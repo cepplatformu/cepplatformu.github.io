@@ -1,0 +1,93 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#dbe7f5"><title>Hesabım | Cep Platformu</title><link rel="icon" href="file_0000000015e082109133315a9b829206.png"><link rel="stylesheet" href="portal.css">
+<style>
+html.cep-embedded,html.cep-embedded body{background:transparent}
+.cep-embedded .portal-header,
+.cep-embedded .portal-footer,
+.cep-embedded .portal-hero{display:none}
+.cep-embedded .portal-main{width:100%;padding:12px}
+.cep-embedded .portal-grid{grid-template-columns:1fr}
+.cep-embedded #authSection>article:nth-child(2){display:none}
+</style>
+<script>
+if(window.self!==window.top)
+document.documentElement.classList.add('cep-embedded');
+</script>
+
+<style>
+.cep-embedded #profileSection .portal-profile{
+display:flex;flex-direction:column;
+align-items:center;text-align:center;
+gap:12px;padding:15px}
+.cep-embedded #avatarPreview{
+width:100px;height:100px;
+border-radius:50%;overflow:hidden;
+border:3px solid white;
+box-shadow:0 8px 25px #23487525}
+.cep-embedded .portal-card{
+border-radius:23px;
+background:linear-gradient(145deg,#ffffffb0,#ffffff40);
+box-shadow:inset 1px 1px 3px white,0 6px 18px #23487518}
+.cep-profile-menu{display:grid;gap:9px;margin:12px 0}
+.cep-profile-menu button{
+width:100%;text-align:left;padding:15px;
+border:1px solid white;border-radius:16px;
+background:#ffffff90;color:#17345e;
+font-size:14px;font-weight:700;
+display:flex;justify-content:space-between}
+.cep-profile-menu button.active{background:#d4e5fa}
+#cepProfileLogout{color:#b42332;margin-top:12px}
+</style>
+</head><body class="portal"><header class="portal-header portal-shell"><a class="portal-brand" href="/"><img src="file_0000000015e082109133315a9b829206.png" alt=""><span>ALTUNKAYNAK TECHNOLOGIES<small>Cep Platformu · Altunkaynak Ticaret</small></span></a><nav class="portal-header-nav"><a class="portal-btn" href="/">Ana sayfa</a><button class="portal-btn" id="logout" hidden>Çıkış</button></nav></header><main class="portal-main portal-shell"><section class="portal-hero portal-glass"><div><div class="portal-kicker">CEP PLATFORMU HESABI</div><h1>Teknoloji dünyanız, tek hesabınız.</h1><p>Profilinizi, uygulamalarınızı ve doğrulanmış ödeme kayıtlarınızı güvenli biçimde yönetin.</p></div></section><div id="portalMessage" class="portal-note" role="status">Hesap bağlantısı kontrol ediliyor…</div><section id="authSection" class="portal-grid" hidden><article class="portal-card portal-glass"><h2>Giriş yap</h2><p>E-posta ve şifrenizle hesabınıza erişin.</p><div class="portal-tabs"><button class="portal-btn" id="loginTab" aria-pressed="true">Giriş yap</button><button class="portal-btn" id="signupTab" aria-pressed="false">Üye ol</button><button class="portal-btn" id="phoneTab" aria-pressed="false">Telefon</button></div><form class="portal-form" id="loginForm"><label>E-posta<input id="loginEmail" type="email" autocomplete="email" required maxlength="250"></label><label>Şifre<input id="loginPassword" type="password" autocomplete="current-password" required minlength="8"></label><button class="portal-btn primary" type="submit">Giriş yap</button><button class="portal-btn" id="resetPassword" type="button">Şifremi unuttum</button></form><form class="portal-form" id="signupForm" hidden><label>Ad ve soyad<input id="signupName" autocomplete="name" required maxlength="60"></label><label>E-posta<input id="signupEmail" type="email" autocomplete="email" maxlength="250" required></label><label>Şifre (en az 8 karakter)<input id="signupPassword" type="password" autocomplete="new-password" minlength="8" required></label><label class="portal-check"><input type="checkbox" id="terms" required><span>Hesap oluşturmak için e-posta ve profil bilgilerimin işlenmesini anladım. <a href="portal-privacy.html" target="_blank" rel="noopener">Hesap gizlilik bilgileri</a></span></label><button class="portal-btn primary" type="submit">Hesap oluştur</button></form><form class="portal-form" id="phoneForm" hidden><div id="phoneStatus" class="portal-note">SMS doğrulaması şu anda etkin değil. E-posta ile ücretsiz hesap oluşturabilirsiniz.</div><label>Telefon (ülke koduyla)<input id="phoneNumber" type="tel" autocomplete="tel" placeholder="+90…" disabled></label><div id="recaptcha-container"></div><button class="portal-btn primary" id="sendSMS" type="submit" disabled>Doğrulama kodu gönder</button><label id="smsField" hidden>SMS kodu<input id="smsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button class="portal-btn primary" id="verifySMS" type="button" hidden>Telefonla giriş yap</button></form></article><article class="portal-card portal-glass"><h2>Hesabınızın avantajları</h2><div class="portal-stack"><div class="portal-record"><div><strong>Kişisel profil</strong><span class="portal-sub">Bilgileriniz ve profil resminiz size özel.</span></div></div><div class="portal-record"><div><strong>Uygulamaların merkezi</strong><span class="portal-sub">Doğrulanan satın alma ve abonelik kayıtları.</span></div></div><div class="portal-record"><div><strong>Destek</strong><span class="portal-sub">Uygulamalarınız için doğrudan iletişim.</span></div></div></div><p style="margin-top:18px">Sitede kart veya banka şifresi istemiyoruz. Uygulama satın alımları Google Play üzerinden gerçekleşir.</p></article></section><section class="portal-card portal-glass" id="verifySection" hidden><h2>E-posta adresinizi doğrulayın</h2><p>Gelen kutunuza gönderilen bağlantıya dokunun. Hesabınız doğrulanmadan profil ve yönetici yetkileri açılmaz.</p><div class="portal-row"><button class="portal-btn primary" id="refreshVerification">Doğrulamayı kontrol et</button><button class="portal-btn" id="resendVerification">E-postayı tekrar gönder</button></div></section><section id="profileSection" hidden class="portal-stack"><div class="portal-grid"><article class="portal-card portal-glass"><div class="portal-profile"><div class="portal-avatar" id="avatarPreview" aria-label="Profil resmi">A</div><div><h2 id="profileTitle">Profilim</h2><p id="profileIdentity" class="portal-sub"></p><a id="adminLink" class="portal-btn primary" href="admin.html" hidden>Yönetici paneli</a></div></div><form class="portal-form" id="profileForm"><label>Görünen ad<input id="displayName" maxlength="60" autocomplete="name" required></label><label>Profil fotoğrafı<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></label><button class="portal-btn primary" type="submit">Profili kaydet</button><button class="portal-btn" id="removeAvatar" type="button">Fotoğrafı kaldır</button></form></article><article class="portal-card portal-glass"><h2>Hesap güvenliği</h2><p>Şifreniz Firebase Authentication ile yönetilir. Mevcut şifrenizi doğrulayarak değiştirin.</p><form class="portal-form" id="passwordForm"><label>Mevcut şifre<input id="oldPassword" type="password" autocomplete="current-password" required></label><label>Yeni şifre (en az 8 karakter)<input id="newPassword" type="password" minlength="8" autocomplete="new-password" required></label><button class="portal-btn primary">Şifreyi değiştir</button></form><div id="passwordPhoneNote" class="portal-note" hidden>Telefonla giriş yapan hesaplar SMS doğrulamasıyla korunur.</div><a class="portal-btn" style="margin-top:12px" href="portal-privacy.html">Hesap gizliliği</a></article></div><div class="portal-grid"><article class="portal-card portal-glass"><h2>Uygulamalarım ve ödemelerim</h2><p>Yalnızca hesabınıza ait doğrulanmış kayıtlar burada gösterilir. Bekleyen başvurular ayrıca belirtilir.</p><div id="purchaseList" class="portal-list" aria-live="polite"></div></article><article class="portal-card portal-glass"><h2>Satın alma kaydı ekle</h2><p>Google Play makbuzundaki sipariş numarasını iletin. Kayıt, yönetici Google Play'de doğruladıktan sonra onaylanır.</p><form class="portal-form" id="purchaseForm"><label>Uygulama<select id="purchaseApp" required></select></label><label>Kayıt türü<select id="purchaseType"><option value="purchase">Uygulama satın alma</option><option value="subscription">Abonelik</option></select></label><label>Google Play sipariş numarası<input id="orderReference" required maxlength="100" placeholder="GPA.…" autocomplete="off"></label><label>Makbuz tutarı (TL)<input id="purchaseAmount" type="number" min="0" max="1000000" step="0.01" required></label><button class="portal-btn primary">Doğrulamaya gönder</button></form><p class="portal-sub" style="margin-top:8px">Kart numarası veya Google şifresi göndermeyin. Başvuru uygulamayı otomatik satın almaz.</p></article></div><article class="portal-glass portal-card"><h2>Sizin için destek</h2><div class="portal-row"><a class="portal-btn green" href="https://wa.me/905444736554" target="_blank" rel="noopener">WhatsApp</a><a class="portal-btn" href="mailto:cepplatformu@hotmail.com">E-posta</a><button id="analyticsPrefs" class="portal-btn">Analitik tercihlerim</button><a class="portal-btn" href="mailto:cepplatformu@hotmail.com?subject=Hesab%C4%B1m%C4%B1n%20silinmesi">Hesap silme talebi</a></div></article></section></main><script type="module" src="portal-account.js"></script><footer class="portal-footer portal-shell">© 2026 Altunkaynak Technologies · <a href="/#gizlilik">Gizlilik ve ödeme</a> · <a href="mailto:cepplatformu@hotmail.com">İletişim</a></footer><script type="module" src="portal-tracking.js"></script>
+<script type="module">
+if(window.self!==window.top){
+ const profile=document.getElementById('profileSection');
+ const cards=[...profile.querySelectorAll('.portal-card')];
+ const identity=profile.querySelector('.portal-profile');
+ const top=document.createElement('div');
+ top.className='portal-card portal-glass';
+ top.append(identity);
+ profile.prepend(top);
+
+ const menu=document.createElement('div');
+ menu.className='cep-profile-menu';
+ top.after(menu);
+
+ const labels=[
+ '👤 Profil bilgilerim',
+ '🔒 Şifre ve güvenlik',
+ '📱 Uygulamalarım ve ödemelerim',
+ '🧾 Satın alma kaydı',
+ '⚙️ Ayarlar ve destek'
+ ];
+
+ cards.forEach((card,i)=>{
+  card.hidden=true;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=(labels[i]||'Ayarlar')+'  ›';
+  button.addEventListener('click',()=>{
+   const open=card.hidden;
+   cards.forEach(c=>c.hidden=true);
+   menu.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+   card.hidden=!open;
+   button.classList.toggle('active',open);
+   if(open)card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  menu.append(button);
+ });
+
+ const logout=document.createElement('button');
+ logout.id='cepProfileLogout';
+ logout.className='portal-btn';
+ logout.textContent='Çıkış yap';
+ logout.onclick=()=>document.getElementById('logout').click();
+ profile.append(logout);
+
+ const verify=document.getElementById('verifySection');
+ const exit=logout.cloneNode(true);
+ exit.removeAttribute('id');
+ exit.onclick=logout.onclick;
+ verify.append(exit);
+}
+</script>
+</body></html>

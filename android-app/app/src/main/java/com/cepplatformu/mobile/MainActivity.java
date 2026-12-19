@@ -37,6 +37,107 @@ public final class MainActivity extends Activity {
     private TextView errorMessage;
     private String retryUrl = HOME;
     private boolean failed;
+    private volatile boolean offlineMode;
+
+    private final java.util.concurrent.ExecutorService sync =
+        java.util.concurrent.Executors.newSingleThreadExecutor();
+
+    private void syncOfflineFiles() {
+        sync.execute(() -> {
+            if (!hasInternet()) return;
+            try {
+                String[] names = getAssets().list("offline");
+                if (names == null) return;
+
+                java.io.File folder =
+                    new java.io.File(getFilesDir(), "offline");
+                folder.mkdirs();
+
+                for (String name : names) {
+                    if (!hasInternet()) break;
+                    if (!name.matches("[a-zA-Z0-9_.-]+")) continue;
+                    if (name.equals("admin.html")) continue;
+
+                    java.net.HttpURLConnection connection = null;
+                    java.io.File temp =
+                        new java.io.File(folder, name + ".tmp");
+
+                    try {
+                        connection = (java.net.HttpURLConnection)
+                            new java.net.URL(HOME + name).openConnection();
+                        connection.setInstanceFollowRedirects(false);
+                        connection.setConnectTimeout(10000);
+                        connection.setReadTimeout(15000);
+
+                        if (connection.getResponseCode() != 200) continue;
+                        long total = 0;
+
+                        try (java.io.InputStream in = connection.getInputStream();
+                             java.io.FileOutputStream out =
+                                 new java.io.FileOutputStream(temp)) {
+                            byte[] buffer = new byte[16384];
+                            int count;
+                            while ((count = in.read(buffer)) != -1) {
+                                total += count;
+                                if (total > 20000000)
+                                    throw new java.io.IOException("File too large");
+                                out.write(buffer, 0, count);
+                            }
+                        }
+
+                        if (total > 0)
+                            temp.renameTo(new java.io.File(folder, name));
+                    } catch (Exception ignored) {
+                    } finally {
+                        temp.delete();
+                        if (connection != null) connection.disconnect();
+                    }
+                }
+            } catch (Exception ignored) {}
+        });
+    }
+
+    private java.io.InputStream openSavedFile(String name)
+            throws java.io.IOException {
+        if (!name.matches("[a-zA-Z0-9_.-]+"))
+            throw new java.io.IOException("Invalid file");
+
+        java.io.File saved = new java.io.File(
+            new java.io.File(getFilesDir(), "offline"), name);
+
+        if (saved.isFile())
+            return new java.io.FileInputStream(saved);
+
+        return getAssets().open("offline/" + name);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null && hasInternet()) {
+            syncOfflineFiles();
+            if (offlineMode) load(HOME);
+        }
+    }
+
+    private boolean hasInternet() {
+        android.net.ConnectivityManager cm =
+            (android.net.ConnectivityManager)
+            getSystemService(CONNECTIVITY_SERVICE);
+        android.net.Network n = cm.getActiveNetwork();
+        android.net.NetworkCapabilities c =
+            n == null ? null : cm.getNetworkCapabilities(n);
+        return c != null && c.hasCapability(
+            android.net.NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+    }
+
+    private void openOffline() {
+        offlineMode = true;
+        failed = false;
+        error.setVisibility(View.GONE);
+        web.getSettings().setCacheMode(
+            WebSettings.LOAD_CACHE_ELSE_NETWORK);
+        web.loadUrl(HOME);
+    }
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -111,6 +212,35 @@ public final class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
 
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(
+                    WebView view, WebResourceRequest request) {
+                if (!offlineMode && hasInternet()) return null;
+                if (!allowed(request.getUrl())) return null;
+                if (!"GET".equals(request.getMethod())) return null;
+
+                String path = request.getUrl().getPath();
+                if (path == null || path.equals("/")) path = "/index.html";
+                if (path.contains("..") || path.contains("\\\\")) return null;
+
+                String name = path.substring(1);
+                String ext = android.webkit.MimeTypeMap
+                    .getFileExtensionFromUrl(name);
+                String mime = android.webkit.MimeTypeMap.getSingleton()
+                    .getMimeTypeFromExtension(ext);
+                if ("js".equals(ext)) mime = "application/javascript";
+                if (mime == null) return null;
+
+                try {
+                    return new WebResourceResponse(
+                        mime, mime.startsWith("text/") ||
+                        "js".equals(ext) ? "UTF-8" : null,
+                        openSavedFile(name));
+                } catch (java.io.IOException e) {
+                    return null;
+                }
+            }
+
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return false;
                 return route(request.getUrl());
@@ -129,7 +259,10 @@ public final class MainActivity extends Activity {
                 if (!failed) error.setVisibility(View.GONE);
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError problem) {
-                if (request.isForMainFrame()) showError("Siteye bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.");
+                if (request.isForMainFrame()) {
+                    if (!offlineMode && !hasInternet()) openOffline();
+                    else showError("Bu sayfa çevrimdışı kullanılamıyor.");
+                }
             }
             @Override public void onReceivedHttpError(WebView view, WebResourceRequest request, WebResourceResponse response) {
                 if (request.isForMainFrame() && response.getStatusCode() >= 400) {
@@ -187,6 +320,10 @@ public final class MainActivity extends Activity {
         error.setVisibility(View.GONE);
         failed = false;
         progress.setVisibility(View.VISIBLE);
+        offlineMode = !hasInternet();
+        web.getSettings().setCacheMode(offlineMode
+            ? WebSettings.LOAD_CACHE_ELSE_NETWORK
+            : WebSettings.LOAD_DEFAULT);
         web.loadUrl(retryUrl);
     }
 
@@ -214,6 +351,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        sync.shutdownNow();
         if (web != null) {
             web.stopLoading();
             ((ViewGroup) web.getParent()).removeView(web);
