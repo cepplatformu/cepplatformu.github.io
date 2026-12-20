@@ -533,6 +533,50 @@ filter:drop-shadow(
 );
 }
 </style>
+
+<style id="blue-glass-fix">
+
+.site-header.crystal-header{
+box-shadow:
+inset 0 2px 2px #ffffff,
+inset 0 4px 3px #e7f4ffb0,
+inset 0 -3px 3px #dceaff,
+inset 0 -5px 4px #e7f4ff90,
+inset 3px 0 4px #e7f4ffa0,
+inset -3px 0 4px #dceaffa0,
+0 2px 2px #ffffff,
+0 5px 6px #577c9c45,
+0 9px 12px #577c9c30,
+0 0 8px rgb(30 160 255 / var(--glass-light)),
+0 0 16px rgb(65 190 255 / var(--glass-light));
+}
+
+.site-header.crystal-header::after{
+filter:none;
+background:
+radial-gradient(
+ellipse at var(--glass-position) 0%,
+rgb(30 165 255 / var(--glass-light)),
+transparent 65%
+),
+radial-gradient(
+ellipse at calc(100% - var(--glass-position)) 100%,
+rgb(50 185 255 / var(--glass-light)),
+transparent 65%
+),
+linear-gradient(
+115deg,#e7f4ff80,#a7bed980,#dceaff80
+);
+}
+
+.crystal-header .cep-top-actions button,
+.crystal-header #openSiteMenu{
+filter:
+drop-shadow(0 0 5px rgb(30 160 255 / var(--glass-light)))
+drop-shadow(0 0 9px rgb(65 190 255 / var(--glass-light)));
+}
+
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
@@ -805,7 +849,7 @@ let position=50;
 let frame=0;
 
 function fade(){
-light*=.91;
+light*=.975;
 h.style.setProperty(
 '--glass-light',light.toFixed(3)
 );
@@ -825,7 +869,7 @@ last=y;
 if(Math.abs(delta)<.1)return;
 
 position=(position+delta*.8+1000)%100;
-light=Math.min(.85,.25+Math.abs(delta)*.025);
+light=Math.min(1,.65+Math.abs(delta)*.035);
 
 h.style.setProperty(
 '--glass-position',position+'%'
