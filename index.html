@@ -350,6 +350,18 @@ backdrop-filter:blur(2px);
 -webkit-backdrop-filter:blur(2px);
 }
 </style>
+
+<style id="edge-refraction">
+.site-header.crystal-header{
+backdrop-filter:blur(.5px) saturate(150%);
+-webkit-backdrop-filter:blur(.5px) saturate(150%);
+}
+@supports (backdrop-filter:url(#glassRefraction)){
+.site-header.crystal-header{
+backdrop-filter:url(#glassRefraction) saturate(150%);
+}
+}
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
@@ -358,23 +370,23 @@ style="position:absolute;pointer-events:none"
 aria-hidden="true">
 <defs>
 <filter id="glassRefraction"
-x="-10%" y="-30%" width="120%" height="160%"
+x="0" y="0" width="100%" height="100%"
 color-interpolation-filters="sRGB">
-<feTurbulence
-type="fractalNoise"
-baseFrequency="0.009 0.035"
-numOctaves="1"
-seed="8"
-result="lens"/>
+<feImage id="glassEdgeMap"
+preserveAspectRatio="none"
+x="0" y="0" width="100%" height="100%"
+result="edgeMap"/>
 <feDisplacementMap
 in="SourceGraphic"
-in2="lens"
-scale="16"
+in2="edgeMap"
+scale="24"
 xChannelSelector="R"
 yChannelSelector="G"/>
 </filter>
 </defs>
 </svg>
+
+
 
 <header class="site-header shell crystal-header">
 <a class="brand" href="#" aria-label="Cep Platformu ana sayfa"><svg class="brand-logo crystal-emblem" viewBox="0 0 100 100" aria-hidden="true">
@@ -540,4 +552,69 @@ if('ResizeObserver'in window){const resize=new ResizeObserver(list=>list.forEach
 })();
 </script>
 <script type="module" src="portal-tracking.js"></script><script type="module" src="portal-home.js"></script><script type="module" src="portal-support.js?v=54"></script>
+
+<script id="edge-refraction-engine">
+(() => {
+const header = document.querySelector(
+'.site-header.crystal-header'
+);
+const map = document.getElementById('glassEdgeMap');
+if (!header || !map) return;
+
+function updateLens(){
+const w = Math.max(1,Math.round(header.offsetWidth));
+const h = Math.max(1,Math.round(header.offsetHeight));
+const radius = h / 2;
+const edge = Math.min(15,h * .24);
+
+const canvas = document.createElement('canvas');
+canvas.width = w;
+canvas.height = h;
+
+const ctx = canvas.getContext('2d');
+const img = ctx.createImageData(w,h);
+
+for(let y=0;y<h;y++){
+for(let x=0;x<w;x++){
+
+const cx = Math.max(radius,
+Math.min(w-radius,x));
+
+const dx = x-cx;
+const dy = y-h/2;
+const distance = Math.hypot(dx,dy);
+const depth = radius-distance;
+
+let nx=0, ny=0;
+
+if(depth>=0 && depth<edge && distance>0){
+const t=depth/edge;
+const strength=Math.pow(1-t,1.5)
+*Math.min(1,depth/2);
+
+nx=dx/distance*strength;
+ny=dy/distance*strength;
+}
+
+const i=(y*w+x)*4;
+img.data[i]=Math.round(127.5+nx*120);
+img.data[i+1]=Math.round(127.5+ny*120);
+img.data[i+2]=128;
+img.data[i+3]=255;
+}
+}
+
+ctx.putImageData(img,0,0);
+map.setAttribute('href',canvas.toDataURL());
+}
+
+updateLens();
+
+if(window.ResizeObserver){
+new ResizeObserver(updateLens).observe(header);
+}else{
+window.addEventListener('resize',updateLens);
+}
+})();
+</script>
 </body></html>
