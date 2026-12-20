@@ -718,7 +718,7 @@ ny=Math.sign(py);
 
 let bend=0;
 
-const sideRim=rim+8*Math.abs(nx);
+const sideRim=rim+8;
 if(depth>=0&&depth<sideRim){
 const t=depth/sideRim;
 bend=Math.pow(1-t,.65)*96;
@@ -761,7 +761,7 @@ const sideWeight=ml>.001
 ? mx/ml
 : (ax>ay?1:0);
 mi.data[i+3]=255*Math.max(
-0,Math.min(1,(depth-6-8*sideWeight)/3)
+0,Math.min(1,(depth-14)/3)
 );
 }
 }
