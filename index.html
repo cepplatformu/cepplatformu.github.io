@@ -463,6 +463,28 @@ transition:none!important;
 }
 
 </style>
+
+<style id="inner-frost-only">
+.site-header.crystal-header::before,
+dialog.drawer::before,
+.app::before,
+.glass::before{
+content:"";
+position:absolute;
+inset:7px;
+border-radius:inherit;
+pointer-events:none;
+-webkit-backdrop-filter:blur(3px);
+backdrop-filter:blur(3px);
+background:transparent;
+z-index:-1;
+}
+
+.app,.glass{
+position:relative;
+isolation:isolate;
+}
+</style>
 </head>
 <body>
 
