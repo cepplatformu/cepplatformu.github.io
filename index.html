@@ -655,11 +655,8 @@ parseFloat(getComputedStyle(el).borderRadius)||30,
 w/2,h/2
 );
 
-const rim=Math.min(
-    el.matches("dialog.drawer")?16:8,
-    Math.min(w,h)/3
-    );
-const scale=48;
+const rim=2;
+const scale=64;
 const mw=Math.min(800,w);
 const mh=Math.min(800,h);
 
@@ -703,7 +700,7 @@ let bend=0;
 
 if(depth>=0&&depth<rim){
 const t=depth/rim;
-bend=Math.sin(Math.PI*t)*18;
+bend=Math.pow(1-t,1.4)*28;
 }
 
 const i=(y*mw+x)*4;
@@ -728,6 +725,11 @@ primitiveUnits:"userSpaceOnUse",
 });
 
 f.append(
+node("feGaussianBlur",{
+in:"SourceGraphic",
+stdDeviation:"3",
+result:"softGlass"
+}),
 node("feImage",{
 href:c.toDataURL("image/png"),
 x:0,y:0,width:w,height:h,
@@ -735,7 +737,7 @@ preserveAspectRatio:"none",
 result:"lensMap"
 }),
 node("feDisplacementMap",{
-in:"SourceGraphic",
+in:"softGlass",
 in2:"lensMap",
 scale,
 xChannelSelector:"R",
@@ -753,7 +755,7 @@ if(CSS.supports(
 )){
 el.style.setProperty(
 "--liquid-lens",
-"url(#"+id+") blur(6px) saturate(135%)"
+"url(#"+id+") saturate(135%) blur(0.4px)"
 );
 }
 }
