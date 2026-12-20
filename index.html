@@ -454,6 +454,27 @@ inset 0 -1px 1px #ffffff90;
 }
 
 </style>
+
+<style id="clean-glass-reflection">
+
+.site-header.crystal-header::after{
+z-index:0!important;
+}
+
+.crystal-header .brand,
+.crystal-header .cep-top-actions,
+.crystal-header .header-nav{
+position:relative;
+z-index:2;
+}
+
+.crystal-header .cep-top-actions button,
+.crystal-header #openSiteMenu{
+backdrop-filter:none!important;
+-webkit-backdrop-filter:none!important;
+}
+
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
