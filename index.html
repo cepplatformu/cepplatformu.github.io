@@ -398,6 +398,62 @@ inset -2px 0 3px #9fc9eb88,
 0 4px 6px #6489ae55;
 }
 </style>
+
+<style id="rim-only-optics">
+
+.site-header.crystal-header{
+backdrop-filter:blur(3px) saturate(150%)!important;
+-webkit-backdrop-filter:blur(3px) saturate(150%)!important;
+
+background:linear-gradient(
+115deg,
+#e7f4ff40,
+#a7bed935 48%,
+#dceaff40
+)!important;
+}
+
+.site-header.crystal-header::after{
+content:"";
+position:absolute;
+inset:0;
+padding:3px;
+border-radius:inherit;
+border:0;
+pointer-events:none;
+z-index:5;
+
+background:conic-gradient(
+from 25deg,
+#fff5,
+#80cfff30,
+#e8f8ff30,
+#fff4d240,
+#d9b8ed30,
+#fff5,
+#65caff40,
+#fff5
+);
+
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+
+mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+mask-composite:exclude;
+
+backdrop-filter:url(#glassRefraction);
+-webkit-backdrop-filter:url(#glassRefraction);
+
+box-shadow:
+inset 0 1px 1px #fff,
+inset 0 -1px 1px #ffffff90;
+}
+
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
