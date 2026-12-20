@@ -496,6 +496,43 @@ inset 0 2px 1px #ffffff,
 inset 0 -2px 1px #ffffff90;
 }
 </style>
+
+<style id="blue-crystal-light">
+.site-header.crystal-header{
+--glass-light:0;
+--glass-position:50%;
+}
+
+.crystal-header::after{
+background:
+radial-gradient(
+ellipse at var(--glass-position) 0%,
+rgb(110 210 255 / var(--glass-light)),
+transparent 45%
+),
+radial-gradient(
+ellipse at calc(100% - var(--glass-position)) 100%,
+rgb(75 175 255 / var(--glass-light)),
+transparent 45%
+),
+conic-gradient(
+from 25deg,
+#fff5,#80cfff30,#e8f8ff30,
+#fff4d240,#d9b8ed30,
+#fff5,#65caff40,#fff5
+);
+filter:drop-shadow(
+0 0 3px rgb(80 190 255 / var(--glass-light))
+);
+}
+
+.crystal-header .cep-top-actions button,
+.crystal-header #openSiteMenu{
+filter:drop-shadow(
+0 0 4px rgb(80 190 255 / var(--glass-light))
+);
+}
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
@@ -752,6 +789,53 @@ new ResizeObserver(updateLens).observe(header);
 }else{
 window.addEventListener('resize',updateLens);
 }
+})();
+</script>
+
+<script id="blue-crystal-motion">
+(()=>{
+const h=document.querySelector(
+'.site-header.crystal-header'
+);
+if(!h)return;
+
+let last=window.scrollY;
+let light=0;
+let position=50;
+let frame=0;
+
+function fade(){
+light*=.91;
+h.style.setProperty(
+'--glass-light',light.toFixed(3)
+);
+if(light>.008){
+frame=requestAnimationFrame(fade);
+}else{
+h.style.setProperty('--glass-light','0');
+frame=0;
+}
+}
+
+window.addEventListener('scroll',()=>{
+const y=window.scrollY;
+const delta=y-last;
+last=y;
+
+if(Math.abs(delta)<.1)return;
+
+position=(position+delta*.8+1000)%100;
+light=Math.min(.85,.25+Math.abs(delta)*.025);
+
+h.style.setProperty(
+'--glass-position',position+'%'
+);
+h.style.setProperty(
+'--glass-light',light.toFixed(3)
+);
+
+if(!frame)frame=requestAnimationFrame(fade);
+},{passive:true});
 })();
 </script>
 </body></html>
