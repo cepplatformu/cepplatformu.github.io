@@ -655,8 +655,8 @@ parseFloat(getComputedStyle(el).borderRadius)||30,
 w/2,h/2
 );
 
-const rim=2;
-const scale=64;
+const rim=4;
+const scale=192;
 const mw=Math.min(800,w);
 const mh=Math.min(800,h);
 
@@ -700,7 +700,7 @@ let bend=0;
 
 if(depth>=0&&depth<rim){
 const t=depth/rim;
-bend=Math.pow(1-t,1.4)*28;
+bend=Math.pow(1-t,.65)*84;
 }
 
 const i=(y*mw+x)*4;
@@ -737,11 +737,18 @@ preserveAspectRatio:"none",
 result:"lensMap"
 }),
 node("feDisplacementMap",{
-in:"softGlass",
+in:"SourceGraphic",
 in2:"lensMap",
 scale,
 xChannelSelector:"R",
-yChannelSelector:"G"
+yChannelSelector:"G",
+result:"sharpRefraction"
+}),
+node("feComposite",{
+in:"sharpRefraction",
+in2:"softGlass",
+operator:"arithmetic",
+k1:0,k2:.75,k3:.25,k4:0
 })
 );
 
@@ -755,7 +762,7 @@ if(CSS.supports(
 )){
 el.style.setProperty(
 "--liquid-lens",
-"url(#"+id+") saturate(135%) blur(0.4px)"
+"url(#"+id+") saturate(135%)"
 );
 }
 }
