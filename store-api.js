@@ -13,7 +13,7 @@ export const products=async()=>{try{const c=collection(db,'shopProducts'),q=isAd
 export const myOrders=async()=>{if(!isVerified(auth.currentUser))throw Error('Doğrulanmış hesap gerekli.');return (await getDocs(query(collection(db,'shopOrders'),where('uid','==',auth.currentUser.uid)))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))};
 export const allOrders=async()=>{if(!isAdmin(auth.currentUser))throw Error('Yönetici hesabı gerekli.');return (await getDocs(collection(db,'shopOrders'))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))};
 export function validPayUrl(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['iyzi.link','link.iyzi.link','link.iyzico.com','www.iyzi.link'].includes(u.hostname)&&u.pathname.length>1}catch{return false}}
-export const isSellable=(c,p)=>!!(c?.enabled&&c.merchantConfirmed===true&&c.storageConfirmed===true&&c.termsVersion&&p?.active&&p.signedConfirmed&&p.priceCents>0&&validPayUrl(p.paymentUrl)&&p.apkPath&&/^[0-9a-f]{64}$/.test(p.sha256));
+export const isSellable=(c,p)=>!!(c?.enabled&&c.merchantConfirmed===true&&c.storageConfirmed===true&&c.legalConfirmed===true&&c.termsVersion&&p?.active&&p.signedConfirmed&&p.priceCents>0&&validPayUrl(p.paymentUrl)&&p.apkPath&&/^[0-9a-f]{64}$/.test(p.sha256));
 export const formatMoney=c=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(c/100);
 export async function newOrder(appId,expectedPrice,expectedTerms){
  const u=auth.currentUser;if(!isVerified(u))throw Error('Önce hesabınızı doğrulayın.');
