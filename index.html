@@ -929,4 +929,70 @@ fill:"forwards"
 
 })();
 </script>
+
+<style id="premium-glass-v35">
+body{
+background:
+radial-gradient(ellipse at 15% 20%,#ffffff 0%,transparent 42%),
+radial-gradient(ellipse at 85% 35%,#c4cfdf 0%,transparent 48%),
+radial-gradient(ellipse at 20% 80%,#e8dfcb 0%,transparent 45%),
+linear-gradient(145deg,#edf1f6,#bfcbd9,#faf8f3)
+!important;
+background-attachment:fixed!important;
+}
+
+.app,.glass,.mini-link,
+.filter-option,.btn,.icon-btn,
+button{
+position:relative;
+}
+
+.app::after,
+.mini-link::after,
+.filter-option::after,
+.btn::after,
+.icon-btn::after,
+.crystal-header button::after{
+content:"";
+position:absolute;
+inset:0;
+padding:2px;
+border-radius:inherit;
+pointer-events:none;
+background:conic-gradient(
+from var(--glass-angle,45deg),
+#ffffff,
+#ffffff22 20%,
+#cbd8e655 40%,
+#ffffffee 55%,
+#ffffff22 75%,
+#ffffff
+);
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+}
+</style>
+
+<script id="glass-scroll-reflection">
+(()=>{
+let pending=false;
+function reflect(){
+document.documentElement.style.setProperty(
+"--glass-angle",
+(45+window.scrollY*.65)%360+"deg"
+);
+pending=false;
+}
+window.addEventListener("scroll",()=>{
+if(!pending){
+pending=true;
+requestAnimationFrame(reflect);
+}
+},{passive:true});
+reflect();
+})();
+</script>
 </body></html>
