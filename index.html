@@ -306,223 +306,110 @@ padding-left:4px;
 </style>
 
 
-<style id="liquid-optics">
-.site-header.crystal-header{
-background:
-linear-gradient(
-115deg,
-#e7f4ff30,
-#a7bed925 48%,
-#dceaff30
-) padding-box,
-conic-gradient(
-from 25deg,
-#fff9,
-#80cfff70,
-#e8f8ff70,
-#fff4d280,
-#d9b8ed70,
-#fff9,
-#65caff80,
-#fff9
-) border-box!important;
 
-backdrop-filter:blur(2px) saturate(150%);
--webkit-backdrop-filter:blur(2px) saturate(150%);
-}
 
-.crystal-header::before{
-opacity:.55;
-}
 
-@supports (backdrop-filter:url(#glassRefraction)){
-.site-header.crystal-header{
-backdrop-filter:
-url(#glassRefraction)
-blur(.6px)
-saturate(150%);
-}
-}
 
-.crystal-header .cep-top-actions button,
-.crystal-header #openSiteMenu{
-backdrop-filter:blur(2px);
--webkit-backdrop-filter:blur(2px);
-}
-</style>
 
-<style id="edge-refraction">
-.site-header.crystal-header{
-backdrop-filter:blur(.5px) saturate(150%);
--webkit-backdrop-filter:blur(.5px) saturate(150%);
-}
-@supports (backdrop-filter:url(#glassRefraction)){
-.site-header.crystal-header{
-backdrop-filter:url(#glassRefraction) saturate(150%);
-}
-}
-</style>
 
-<style id="crystal-depth">
-.site-header.crystal-header{
-box-shadow:
-inset 0 1px 1px #ffffff,
-inset 0 3px 2px #ffffffb0,
-inset 0 -2px 2px #9cdfff,
-inset 0 -4px 3px #ffffff90,
-inset 2px 0 3px #ffffffa0,
-inset -2px 0 3px #ffffffa0,
-0 1px 2px #ffffff,
-0 3px 4px #577c9c45,
-0 7px 10px #577c9c30;
-}
-.crystal-header::after{
-content:"";
-position:absolute;
-inset:2px;
-border-radius:inherit;
-border:1px solid #ffffff80;
-box-shadow:
-inset 0 1px 1px #ffffff,
-inset 0 -1px 1px #ffffff90;
-pointer-events:none;
-}
-.crystal-header .cep-top-actions button,
-.crystal-header #openSiteMenu{
-box-shadow:
-inset 0 2px 2px #ffffff,
-inset 0 -3px 3px #ffffffb0,
-inset 2px 0 2px #ffffff90,
-inset -2px 0 3px #9fc9eb88,
-0 2px 2px #ffffff90,
-0 4px 6px #6489ae55;
-}
-</style>
 
-<style id="rim-only-optics">
 
-.site-header.crystal-header{
-backdrop-filter:blur(3px) saturate(150%)!important;
--webkit-backdrop-filter:blur(3px) saturate(150%)!important;
 
+
+
+
+
+
+
+
+<style id="ios-liquid-glass">
+
+.site-header.crystal-header,
+dialog.drawer{
 background:linear-gradient(
-115deg,
-#e7f4ff40,
-#a7bed935 48%,
-#dceaff40
+145deg,
+rgba(255,255,255,.34),
+rgba(255,255,255,.19) 48%,
+rgba(235,243,252,.30)
 )!important;
+
+border:1px solid rgba(255,255,255,.65);
+
+box-shadow:
+inset 0 1px 1px rgba(255,255,255,.95),
+inset 1px 0 2px rgba(255,255,255,.65),
+inset -1px -2px 3px rgba(100,125,150,.18),
+0 8px 24px rgba(25,40,65,.14);
+
+backdrop-filter:var(
+--liquid-lens,blur(5px) saturate(135%)
+)!important;
+
+-webkit-backdrop-filter:
+blur(5px) saturate(135%);
 }
 
-.site-header.crystal-header::after{
+.site-header.crystal-header{
+border-radius:999px;
+}
+
+dialog.drawer{
+border-radius:30px;
+transform-origin:0 0;
+}
+
+.site-header.crystal-header::after,
+dialog.drawer::after{
 content:"";
 position:absolute;
 inset:0;
-padding:3px;
 border-radius:inherit;
-border:0;
+padding:2px;
 pointer-events:none;
-z-index:5;
-
-background:conic-gradient(
-from 25deg,
-#fff5,
-#80cfff30,
-#e8f8ff30,
-#fff4d240,
-#d9b8ed30,
-#fff5,
-#65caff40,
-#fff5
+z-index:2;
+background:linear-gradient(
+145deg,
+#ffffffed,
+#ffffff22 40%,
+#ffffff88 75%,
+#ffffffd9
 );
-
 -webkit-mask:
 linear-gradient(#fff 0 0) content-box,
 linear-gradient(#fff 0 0);
 -webkit-mask-composite:xor;
-
 mask:
 linear-gradient(#fff 0 0) content-box,
 linear-gradient(#fff 0 0);
 mask-composite:exclude;
-
-backdrop-filter:url(#glassRefraction);
--webkit-backdrop-filter:url(#glassRefraction);
-
-box-shadow:
-inset 0 1px 1px #fff,
-inset 0 -1px 1px #ffffff90;
+backdrop-filter:none;
 }
 
-</style>
-
-<style id="clean-glass-reflection">
-
-.site-header.crystal-header::after{
-z-index:0!important;
+dialog.drawer[open],
+dialog.drawer.closing{
+animation:none!important;
 }
 
-.crystal-header .brand,
-.crystal-header .cep-top-actions,
-.crystal-header .header-nav{
-position:relative;
-z-index:2;
+dialog.drawer::backdrop{
+background:rgba(15,25,40,.08);
+backdrop-filter:none;
+-webkit-backdrop-filter:none;
 }
 
 .crystal-header .cep-top-actions button,
 .crystal-header #openSiteMenu{
-backdrop-filter:none!important;
--webkit-backdrop-filter:none!important;
+transition:transform .3s
+cubic-bezier(.2,.8,.2,1);
+}
+
+.crystal-header button:active{
+transform:scale(.94);
 }
 
 </style>
-
-<style id="raised-crystal">
-.site-header.crystal-header{
-box-shadow:
-inset 0 1px 1px #ffffff,
-inset 0 4px 3px #ffffffb0,
-inset 0 -3px 3px #9cdfff,
-inset 0 -5px 4px #ffffff90,
-inset 3px 0 4px #ffffffa0,
-inset -3px 0 4px #ffffffa0,
-0 2px 2px #ffffff,
-0 5px 6px #577c9c45,
-0 9px 12px #577c9c30;
-}
-
-.site-header.crystal-header::after{
-box-shadow:
-inset 0 2px 1px #ffffff,
-inset 0 -2px 1px #ffffff90;
-}
-</style>
-
-
-
-
 </head>
 <body>
-<svg id="liquid-optics-filter"
-width="0" height="0"
-style="position:absolute;pointer-events:none"
-aria-hidden="true">
-<defs>
-<filter id="glassRefraction"
-x="0" y="0" width="100%" height="100%"
-color-interpolation-filters="sRGB">
-<feImage id="glassEdgeMap"
-preserveAspectRatio="none"
-x="0" y="0" width="100%" height="100%"
-result="edgeMap"/>
-<feDisplacementMap
-in="SourceGraphic"
-in2="edgeMap"
-scale="38"
-xChannelSelector="R"
-yChannelSelector="G"/>
-</filter>
-</defs>
-</svg>
+
 
 
 
@@ -647,8 +534,8 @@ const apps=[{"name":"Navigasyon","desc":"Harita ve navigasyon araçları","tag":
 const drawers=[...document.querySelectorAll('.drawer')],menuBtn=document.getElementById('openSiteMenu');
 let active=null,closing=null;
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function closeDrawer(d=active){if(!d||!d.open)return Promise.resolve();if(closing)return closing;d.classList.add('closing');closing=new Promise(resolve=>setTimeout(()=>{d.classList.remove('closing');d.close();if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false');closing=null;resolve()},reduced()?1:400));return closing}
-async function openDrawer(id){const d=document.getElementById(id);if(!d||d===active&&!closing)return;if(active)await closeDrawer(active);if(d.open)return;active=d;d.showModal();d.querySelector('.drawer-body').scrollTop=0;menuBtn.setAttribute('aria-expanded',String(id==='menuDrawer'));d.querySelector('[data-close]').focus({preventScroll:true})}
+function closeDrawer(d=active){if(!d||!d.open)return Promise.resolve();if(closing)return closing;d.classList.add('closing');window.liquidClose?.(d);closing=new Promise(resolve=>setTimeout(()=>{d.classList.remove('closing');d.close();d.getAnimations().forEach(a=>a.cancel());if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false');closing=null;resolve()},reduced()?1:400));return closing}
+async function openDrawer(id){const d=document.getElementById(id);if(!d||d===active&&!closing)return;if(active)await closeDrawer(active);if(d.open)return;active=d;d.showModal();window.liquidOpen?.(d);d.querySelector('.drawer-body').scrollTop=0;menuBtn.setAttribute('aria-expanded',String(id==='menuDrawer'));d.querySelector('[data-close]').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-open]');if(target){openDrawer(target.dataset.open);return}const close=e.target.closest('[data-close]');if(close){closeDrawer(close.closest('dialog'));return}const item=e.target.closest('[data-app]');if(item){showApp(item.dataset.app);return}const scroll=e.target.closest('[data-scroll]');if(scroll){e.preventDefault();const href=scroll.getAttribute('href');closeDrawer().then(()=>{location.hash=href;document.querySelector(href)?.scrollIntoView({behavior:reduced()?'auto':'smooth'})})}});
 drawers.forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDrawer(d)});d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer(d)});d.addEventListener('close',()=>{if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false')})});
 function showApp(id){const a=apps.find(x=>x.id===id);if(!a)return;const title=document.getElementById('detailTitle');title.textContent=a.name;document.getElementById('detailTag').textContent=a.tag;document.getElementById('detailText').textContent=a.desc;document.getElementById('detailIcon').src=a.icon;const box=document.getElementById('detailActions');box.replaceChildren();a.links.forEach(([klass,key,href,label])=>{const link=document.createElement('a');link.className='btn '+(key==='store'?'btn-primary':klass==='play-volunteer'?'btn-green':'');link.href=href;link.textContent=label;box.append(link)});if(a.privacy){const link=document.createElement('a');link.className='btn';link.href=a.privacy;link.textContent='Gizlilik politikası';box.append(link)}const note=document.getElementById('detailStatus');note.textContent=a.id==='altunkaynak-ailesi'?'Ücretli Android uygulaması. Google Play kaydı ve aile gizliliği kontrolleri hazırlanıyor. Henüz mağazadan indirilemez; gönüllü test başvurusu yapabilirsiniz.':a.links.length?(a.id==='super-tarayici'?'Türkiye kapalı testi · Sınırlı erişim. ':'Kapalı test · Sınırlı erişim. ')+'Google Play butonu doğrudan mağaza sayfasını açar. Sayfa görünmüyorsa gönüllü test başvurusu yapın; davet aldıktan sonra aynı Google hesabıyla kapalı teste katılın. Google Play onayı ve test hesabınızın yetkisi gereklidir.':'Geliştirme projesi. Mağaza bağlantıları yayınlandıkça eklenecektir.';const list=document.getElementById('featureList');list.replaceChildren();a.features.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});openDrawer('appDrawer')}
@@ -656,108 +543,241 @@ let filter='all';const search=document.getElementById('search');function applyFi
 search.addEventListener('input',applyFilter);document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyFilter()}));
 const hashPanels={'#hakkinda':'aboutDrawer','#iletisim':'contactDrawer','#gizlilik':'privacyDrawer'};if(hashPanels[location.hash])openDrawer(hashPanels[location.hash]);else if(!location.hash){try{const key='cepplatformu-volunteer-popup-v2';if(sessionStorage.getItem(key)!=='1'){sessionStorage.setItem(key,'1');setTimeout(()=>{if(!active)openDrawer('volunteerDrawer')},1100)}}catch(e){}}
 
-(()=>{if(!window.CSS||!CSS.supports('backdrop-filter','url(#cep-optic-test) blur(3px)'))return;
-const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),defs=document.createElementNS(ns,'defs');
-svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');svg.setAttribute('width','0');svg.setAttribute('height','0');svg.style.cssText='position:fixed;left:0;top:0;width:0;height:0;overflow:hidden;pointer-events:none';svg.append(defs);document.body.append(svg);
-const targets=[document.querySelector('header'),...document.querySelectorAll('.drawer')].filter(Boolean);
-const entries=new Map();
-function create(name,attrs){const el=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));return el}
-function update(el){
-const w=el.offsetWidth,h=el.offsetHeight;if(w<10||h<10)return;
-const radius=Math.max(4,Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||24,w/2,h/2));
-let rec=entries.get(el);if(rec&&rec.w===w&&rec.h===h&&rec.radius===radius)return;
-const id='cep-optical-'+targets.indexOf(el),scale=84,rim=Math.min(43,radius+17,Math.max(14,Math.min(w,h)/2-2)),mapW=Math.max(2,Math.min(540,Math.round(w))),mapH=Math.max(2,Math.min(540,Math.round(h)));
-const canvas=document.createElement('canvas');canvas.width=mapW;canvas.height=mapH;const ctx=canvas.getContext('2d');if(!ctx)return;
-const pixels=ctx.createImageData(mapW,mapH);
-for(let iy=0;iy<mapH;iy++)for(let ix=0;ix<mapW;ix++){
- const x=(ix+.5)*w/mapW-w/2,y=(iy+.5)*h/mapH-h/2,ax=Math.abs(x)-(w/2-radius),ay=Math.abs(y)-(h/2-radius);
- const ox=Math.max(ax,0),oy=Math.max(ay,0),length=Math.hypot(ox,oy),d=Math.min(Math.max(ax,ay),0)+length-radius;
- let nx=0,ny=0;if(length>.001){nx=Math.sign(x)*ox/length;ny=Math.sign(y)*oy/length}else if(ax>ay){nx=Math.sign(x)}else{ny=Math.sign(y)}
- const t=Math.max(0,Math.min(1,1+Math.min(0,d)/rim)),edge=Math.pow(t,1.08)*(29+((ox>0&&oy>0)?5:0));
- const dx=-nx*edge-x*.007,dy=-ny*edge-y*.007;
- const off=(iy*mapW+ix)*4;
- pixels.data[off]=Math.max(0,Math.min(255,128+dx*255/scale));pixels.data[off+1]=Math.max(0,Math.min(255,128+dy*255/scale));pixels.data[off+2]=128;pixels.data[off+3]=255;
-}
-ctx.putImageData(pixels,0,0);
-const filter=create('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%',filterUnits:'objectBoundingBox',primitiveUnits:'userSpaceOnUse','color-interpolation-filters':'sRGB'});
-const map=create('feImage',{x:0,y:0,width:w,height:h,preserveAspectRatio:'none',result:'refractionMap'});map.setAttribute('href',canvas.toDataURL('image/png'));
-filter.append(map,create('feDisplacementMap',{in:'SourceGraphic',in2:'refractionMap',scale,xChannelSelector:'R',yChannelSelector:'G'}));
-if(rec)rec.filter.replaceWith(filter);else defs.append(filter);
-entries.set(el,{w,h,radius,filter});el.style.setProperty('--optical-filter','url(#'+id+') blur(2.5px) saturate(140%)');
-}
-const refresh=()=>targets.forEach(update);refresh();
-if('ResizeObserver'in window){const resize=new ResizeObserver(list=>list.forEach(entry=>update(entry.target)));targets.forEach(el=>resize.observe(el))}else window.addEventListener('resize',refresh,{passive:true});
-})();
+
 </script>
 <script type="module" src="portal-tracking.js"></script><script type="module" src="portal-home.js"></script><script type="module" src="portal-support.js?v=54"></script>
 
-<script id="edge-refraction-engine">
-(() => {
-const header = document.querySelector(
-'.site-header.crystal-header'
-);
-const map = document.getElementById('glassEdgeMap');
-if (!header || !map) return;
 
-function updateLens(){
-const w = Math.max(1,Math.round(header.offsetWidth));
-const h = Math.max(1,Math.round(header.offsetHeight));
-const radius = h / 2;
-const edge = Math.min(3,h * .055);
 
-const canvas = document.createElement('canvas');
-canvas.width = w;
-canvas.height = h;
 
-const ctx = canvas.getContext('2d');
-const img = ctx.createImageData(w,h);
 
-for(let y=0;y<h;y++){
-for(let x=0;x<w;x++){
+<script id="ios-liquid-engine">
+(()=>{
+const ns="http://www.w3.org/2000/svg";
+const svg=document.createElementNS(ns,"svg");
+const defs=document.createElementNS(ns,"defs");
 
-const cx = Math.max(radius,
-Math.min(w-radius,x));
+svg.setAttribute("width","0");
+svg.setAttribute("height","0");
+svg.setAttribute("aria-hidden","true");
+svg.style.cssText=
+"position:fixed;pointer-events:none";
 
-const dx = x-cx;
-const dy = y-h/2;
-const distance = Math.hypot(dx,dy);
-const depth = radius-distance;
+svg.append(defs);
+document.body.append(svg);
 
-let nx=0, ny=0;
+const targets=[
+document.querySelector(".crystal-header"),
+...document.querySelectorAll("dialog.drawer")
+].filter(Boolean);
 
-if(depth>=0 && depth<edge && distance>0){
-const t=depth/edge;
-const strength=Math.sin(Math.PI*t)*.45;
-const tangent=Math.sin(2*Math.PI*t)*1.35;
+const cache=new WeakMap();
 
-nx=(dx/distance)*strength
-   -(dy/distance)*tangent;
-
-ny=(dy/distance)*strength
-   +(dx/distance)*tangent;
+function node(name,attrs){
+const n=document.createElementNS(ns,name);
+for(const [k,v] of Object.entries(attrs)){
+n.setAttribute(k,String(v));
+}
+return n;
 }
 
-const i=(y*w+x)*4;
-img.data[i]=Math.round(Math.max(0,Math.min(255,127.5+nx*120)));
-img.data[i+1]=Math.round(Math.max(0,Math.min(255,127.5+ny*120)));
+function lens(el){
+const w=el.offsetWidth;
+const h=el.offsetHeight;
+if(w<10||h<10)return;
+
+const old=cache.get(el);
+if(old&&old.w===w&&old.h===h)return;
+
+const r=Math.min(
+parseFloat(getComputedStyle(el).borderRadius)||30,
+w/2,h/2
+);
+
+const rim=el.matches(".crystal-header")?6:16;
+const scale=48;
+const mw=Math.min(800,w);
+const mh=Math.min(800,h);
+
+const c=document.createElement("canvas");
+c.width=mw;
+c.height=mh;
+
+const ctx=c.getContext("2d");
+if(!ctx)return;
+
+const img=ctx.createImageData(mw,mh);
+
+for(let y=0;y<mh;y++){
+for(let x=0;x<mw;x++){
+
+const px=(x+.5)*w/mw-w/2;
+const py=(y+.5)*h/mh-h/2;
+
+const ax=Math.abs(px)-(w/2-r);
+const ay=Math.abs(py)-(h/2-r);
+
+const ox=Math.max(ax,0);
+const oy=Math.max(ay,0);
+const len=Math.hypot(ox,oy);
+
+const depth=r-len-
+Math.min(Math.max(ax,ay),0);
+
+let nx=0,ny=0;
+
+if(len>.001){
+nx=Math.sign(px)*ox/len;
+ny=Math.sign(py)*oy/len;
+}else if(ax>ay){
+nx=Math.sign(px);
+}else{
+ny=Math.sign(py);
+}
+
+let bend=0;
+
+if(depth>=0&&depth<rim){
+const t=depth/rim;
+bend=Math.sin(Math.PI*t)*18;
+}
+
+const i=(y*mw+x)*4;
+
+img.data[i]=128-nx*bend*255/scale;
+img.data[i+1]=128-ny*bend*255/scale;
 img.data[i+2]=128;
 img.data[i+3]=255;
 }
 }
 
 ctx.putImageData(img,0,0);
-map.setAttribute('href',canvas.toDataURL());
+
+const id="ios-lens-"+targets.indexOf(el);
+
+const f=node("filter",{
+id,
+x:"0%",y:"0%",
+width:"100%",height:"100%",
+primitiveUnits:"userSpaceOnUse",
+"color-interpolation-filters":"sRGB"
+});
+
+f.append(
+node("feImage",{
+href:c.toDataURL("image/png"),
+x:0,y:0,width:w,height:h,
+preserveAspectRatio:"none",
+result:"lensMap"
+}),
+node("feDisplacementMap",{
+in:"SourceGraphic",
+in2:"lensMap",
+scale,
+xChannelSelector:"R",
+yChannelSelector:"G"
+})
+);
+
+if(old)old.f.replaceWith(f);
+else defs.append(f);
+
+cache.set(el,{w,h,f});
+
+if(CSS.supports(
+"backdrop-filter","url(#"+id+")"
+)){
+el.style.setProperty(
+"--liquid-lens",
+"url(#"+id+") blur(1.5px) saturate(135%)"
+);
+}
 }
 
-updateLens();
-
-if(window.ResizeObserver){
-new ResizeObserver(updateLens).observe(header);
-}else{
-window.addEventListener('resize',updateLens);
+if("ResizeObserver" in window){
+const ro=new ResizeObserver(entries=>{
+entries.forEach(e=>lens(e.target));
+});
+targets.forEach(t=>ro.observe(t));
 }
+
+targets.forEach(lens);
+
+const origins=new WeakMap();
+let trigger=null;
+
+document.addEventListener("click",e=>{
+const b=e.target.closest(
+"[data-open],[data-app]"
+);
+if(b){
+trigger=b.getBoundingClientRect();
+}
+},true);
+
+window.liquidOpen=function(d){
+lens(d);
+
+const rect=d.getBoundingClientRect();
+const origin=trigger;
+trigger=null;
+
+if(!origin||reduced()||!d.animate)return;
+
+const start={
+x:origin.left-rect.left,
+y:origin.top-rect.top,
+sx:Math.max(.04,origin.width/rect.width),
+sy:Math.max(.04,origin.height/rect.height)
+};
+
+origins.set(d,start);
+
+d.animate([
+{
+transform:
+"translate("+start.x+"px,"+
+start.y+"px) scale("+
+start.sx+","+start.sy+")",
+borderRadius:"100px",
+opacity:.65
+},
+{
+transform:"translate(0,0) scale(1)",
+borderRadius:"30px",
+opacity:1
+}
+],{
+duration:480,
+easing:"cubic-bezier(.16,1,.3,1)"
+});
+};
+
+window.liquidClose=function(d){
+const o=origins.get(d);
+if(!o||reduced()||!d.animate)return;
+
+d.getAnimations().forEach(a=>a.cancel());
+
+d.animate([
+{
+transform:"translate(0,0) scale(1)",
+opacity:1
+},
+{
+transform:
+"translate("+o.x+"px,"+
+o.y+"px) scale("+o.sx+","+o.sy+")",
+borderRadius:"100px",
+opacity:0
+}
+],{
+duration:390,
+easing:"cubic-bezier(.4,0,.2,1)",
+fill:"forwards"
+});
+};
+
 })();
 </script>
-
-
 </body></html>
