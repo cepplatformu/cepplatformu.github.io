@@ -342,11 +342,11 @@ inset -1px -2px 3px rgba(100,125,150,.18),
 0 8px 24px rgba(25,40,65,.14);
 
 backdrop-filter:var(
---liquid-lens,blur(5px) saturate(135%)
+--liquid-lens,blur(6px) saturate(135%)
 )!important;
 
 -webkit-backdrop-filter:
-blur(5px) saturate(135%);
+blur(6px) saturate(135%);
 }
 
 .site-header.crystal-header{
@@ -421,10 +421,10 @@ transform:scale(.94);
 .crystal-header button,
 #openSiteMenu{
 backdrop-filter:var(
---liquid-lens,blur(3px) saturate(130%)
+--liquid-lens,blur(6px) saturate(130%)
 );
 -webkit-backdrop-filter:
-blur(3px) saturate(130%);
+blur(6px) saturate(130%);
 
 box-shadow:
 inset 0 1px 2px #ffffffeb,
@@ -753,7 +753,7 @@ if(CSS.supports(
 )){
 el.style.setProperty(
 "--liquid-lens",
-"url(#"+id+") blur(1.5px) saturate(135%)"
+"url(#"+id+") blur(6px) saturate(135%)"
 );
 }
 }
