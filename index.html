@@ -601,7 +601,7 @@ function updateLens(){
 const w = Math.max(1,Math.round(header.offsetWidth));
 const h = Math.max(1,Math.round(header.offsetHeight));
 const radius = h / 2;
-const edge = Math.min(5,h * .09);
+const edge = Math.min(3,h * .055);
 
 const canvas = document.createElement('canvas');
 canvas.width = w;
@@ -625,8 +625,8 @@ let nx=0, ny=0;
 
 if(depth>=0 && depth<edge && distance>0){
 const t=depth/edge;
-const strength=Math.sin(Math.PI*t);
-const tangent=Math.sin(2*Math.PI*t)*.65;
+const strength=Math.sin(Math.PI*t)*.45;
+const tangent=Math.sin(2*Math.PI*t)*1.35;
 
 nx=(dx/distance)*strength
    -(dy/distance)*tangent;
@@ -636,8 +636,8 @@ ny=(dy/distance)*strength
 }
 
 const i=(y*w+x)*4;
-img.data[i]=Math.round(127.5+nx*120);
-img.data[i+1]=Math.round(127.5+ny*120);
+img.data[i]=Math.round(Math.max(0,Math.min(255,127.5+nx*120)));
+img.data[i+1]=Math.round(Math.max(0,Math.min(255,127.5+ny*120)));
 img.data[i+2]=128;
 img.data[i+3]=255;
 }
