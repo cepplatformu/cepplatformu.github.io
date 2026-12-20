@@ -1,0 +1,19 @@
+rules_version = '2';
+service firebase.storage {
+ match /b/{bucket}/o {
+  function verified() { return request.auth != null && (request.auth.token.get('email_verified',false)==true || request.auth.token.get('phone_number','')!=''); }
+  function admin() { return request.auth != null && request.auth.token.get('email_verified',false)==true && request.auth.token.get('email','')=='cepplatformu@hotmail.com'; }
+  function owns(appId) {
+   return verified()
+    && firestore.exists(/databases/(default)/documents/shopEntitlements/$(request.auth.uid+'_'+appId))
+    && firestore.get(/databases/(default)/documents/shopEntitlements/$(request.auth.uid+'_'+appId)).data.status=='active';
+  }
+  match /shopApks/{appId}/{fileName} {
+   allow get: if admin() || owns(appId);
+   allow create: if admin() && appId.matches('^[a-z0-9-]{2,60}$') && !(appId in ['altunkaynak-ailesi','zaman-makinesi']) && fileName.matches('^[0-9a-f]{64}[.]apk$')
+     && request.resource.size>0 && request.resource.size<=157286400 && request.resource.contentType=='application/vnd.android.package-archive';
+   allow list,update,delete: if false;
+  }
+  match /{allPaths=**} { allow read,write: if false; }
+ }
+}

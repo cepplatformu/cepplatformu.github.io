@@ -35,6 +35,93 @@ service cloud.firestore {
    allow read: if true;
    allow create, update: if admin() && id.matches('^[a-z0-9-]{2,60}$') && request.resource.data.keys().hasOnly(['name','compact','description','status','store','icon','updatedAt']) && txt(request.resource.data.name,80) && txt(request.resource.data.compact,100) && txt(request.resource.data.description,800) && request.resource.data.status in ['project','play'] && txt(request.resource.data.store,300) && txt(request.resource.data.icon,350) && request.resource.data.updatedAt==request.time;
   }
+  // Direct storefront: independent of Google Play receipts.
+  function shopProduct(id) { return get(/databases/$(database)/documents/shopProducts/$(id)).data; }
+  function shopConfig() { return get(/databases/$(database)/documents/shopSettings/config).data; }
+  function shopEntitlement(uid, appId) { return /databases/$(database)/documents/shopEntitlements/$(uid + '_' + appId); }
+  function shopId(id) { return id.matches('^[a-z0-9-]{2,60}$'); }
+  function shopRestricted(id) { return id in ['altunkaynak-ailesi','zaman-makinesi']; }
+  function shopPaymentUrl(url) { return txt(url,500) && url.matches('^https://(iyzi[.]link|link[.]iyzi[.]link|link[.]iyzico[.]com|www[.]iyzi[.]link)/[^ ]+$'); }
+  match /shopSettings/{id} {
+   allow read: if id=='config' && (admin() || resource.data.enabled==true);
+   allow create,update: if admin() && id=='config'
+    && request.resource.data.keys().hasOnly(['sellerName','sellerAddress','sellerContact','sellerRegistration','termsVersion','legalTerms','merchantConfirmed','storageConfirmed','legalConfirmed','enabled','updatedAt'])
+    && txt(request.resource.data.sellerName,180) && txt(request.resource.data.sellerAddress,500) && txt(request.resource.data.sellerContact,180)
+    && txt(request.resource.data.sellerRegistration,180) && txt(request.resource.data.termsVersion,40) && txt(request.resource.data.legalTerms,30000)
+    && request.resource.data.merchantConfirmed is bool && request.resource.data.storageConfirmed is bool && request.resource.data.legalConfirmed is bool && request.resource.data.enabled is bool
+    && request.resource.data.updatedAt==request.time
+    && (!request.resource.data.enabled || (request.resource.data.merchantConfirmed && request.resource.data.storageConfirmed && request.resource.data.legalConfirmed
+      && request.resource.data.sellerName.size()>0 && request.resource.data.sellerAddress.size()>0 && request.resource.data.sellerContact.size()>0
+      && request.resource.data.termsVersion.size()>0 && request.resource.data.legalTerms.size()>=100));
+  }
+  match /shopProducts/{id} {
+   allow list: if admin() || (shopConfig().enabled==true && resource.data.active==true);
+   allow get: if admin() || (shopConfig().enabled==true && resource.data.active==true) || (verified() && exists(shopEntitlement(request.auth.uid,id)) && get(shopEntitlement(request.auth.uid,id)).data.status=='active');
+   allow create,update: if admin() && shopId(id)
+    && request.resource.data.keys().hasOnly(['priceCents','paymentUrl','version','compatibility','apkPath','sha256','sizeBytes','signedConfirmed','active','updatedAt'])
+    && request.resource.data.priceCents is int && request.resource.data.priceCents>0 && request.resource.data.priceCents<=10000000
+    && shopPaymentUrl(request.resource.data.paymentUrl) && txt(request.resource.data.version,60) && txt(request.resource.data.compatibility,250)
+    && txt(request.resource.data.apkPath,200) && txt(request.resource.data.sha256,64) && request.resource.data.sizeBytes is int && request.resource.data.sizeBytes>=0 && request.resource.data.sizeBytes<=157286400
+    && request.resource.data.signedConfirmed is bool && request.resource.data.active is bool && request.resource.data.updatedAt==request.time
+    && (!request.resource.data.active || (!shopRestricted(id) && request.resource.data.signedConfirmed
+       && request.resource.data.sha256.matches('^[a-f0-9]{64}$') && request.resource.data.apkPath=='shopApks/'+id+'/'+request.resource.data.sha256+'.apk'
+       && request.resource.data.sizeBytes>0 && request.resource.data.version.size()>0 && request.resource.data.compatibility.size()>0));
+  }
+  match /shopOrders/{id} {
+   allow read: if admin() || (verified() && resource.data.uid==request.auth.uid);
+   allow create: if verified()
+    && request.resource.data.keys().hasOnly(['uid','appId','priceCents','currency','status','receiptRef','paymentRef','termsVersion','createdAt','updatedAt'])
+    && request.resource.data.uid==request.auth.uid && shopId(request.resource.data.appId) && !shopRestricted(request.resource.data.appId)
+    && shopConfig().enabled==true && shopConfig().merchantConfirmed==true && shopConfig().storageConfirmed==true && shopConfig().legalConfirmed==true
+    && shopProduct(request.resource.data.appId).active==true && shopProduct(request.resource.data.appId).signedConfirmed==true
+    && request.resource.data.priceCents==shopProduct(request.resource.data.appId).priceCents && request.resource.data.currency=='TRY'
+    && request.resource.data.termsVersion==shopConfig().termsVersion && request.resource.data.status=='pending_payment'
+    && request.resource.data.receiptRef=='' && request.resource.data.paymentRef=='' && request.resource.data.createdAt==request.time && request.resource.data.updatedAt==request.time
+    && (!exists(shopEntitlement(request.auth.uid,request.resource.data.appId)) || get(shopEntitlement(request.auth.uid,request.resource.data.appId)).data.status=='revoked');
+   allow update: if request.resource.data.updatedAt==request.time && (
+     (verified() && resource.data.uid==request.auth.uid && resource.data.status=='pending_payment'
+      && ((request.resource.data.status=='submitted' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','receiptRef','updatedAt'])
+       && request.resource.data.receiptRef.matches('^[A-Za-z0-9._-]{5,100}$'))
+       || (request.resource.data.status=='cancelled' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']))))
+     || (admin() && (
+       (resource.data.status=='submitted' && request.resource.data.status=='approved'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','paymentRef','updatedAt'])
+        && request.resource.data.paymentRef.matches('^[A-Za-z0-9_-]{5,100}$')
+        && !exists(/databases/$(database)/documents/shopPayments/$(request.resource.data.paymentRef))
+        && getAfter(/databases/$(database)/documents/shopPayments/$(request.resource.data.paymentRef)).data.orderId==id
+        && getAfter(shopEntitlement(resource.data.uid,resource.data.appId)).data.orderId==id
+        && getAfter(shopEntitlement(resource.data.uid,resource.data.appId)).data.status=='active')
+       || (resource.data.status=='submitted' && request.resource.data.status=='rejected' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt']))
+       || (resource.data.status=='approved' && request.resource.data.status=='refunded' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && getAfter(shopEntitlement(resource.data.uid,resource.data.appId)).data.orderId==id && getAfter(shopEntitlement(resource.data.uid,resource.data.appId)).data.status=='revoked')
+     ))
+   );
+  }
+  match /shopPayments/{ref} {
+   allow read: if admin();
+   allow create: if admin() && ref.matches('^[A-Za-z0-9_-]{5,100}$') && request.resource.data.keys().hasOnly(['orderId','uid','appId','priceCents','createdAt'])
+    && request.resource.data.createdAt==request.time
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.status=='approved'
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.paymentRef==ref
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.uid==request.resource.data.uid
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.appId==request.resource.data.appId
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.priceCents==request.resource.data.priceCents;
+  }
+  match /shopEntitlements/{key} {
+   allow read: if admin() || (verified() && resource.data.uid==request.auth.uid);
+   allow create,update: if admin()
+    && request.resource.data.keys().hasOnly(['orderId','uid','appId','status','updatedAt'])
+    && key==request.resource.data.uid+'_'+request.resource.data.appId && shopId(request.resource.data.appId) && !shopRestricted(request.resource.data.appId)
+    && request.resource.data.updatedAt==request.time
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.uid==request.resource.data.uid
+    && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.appId==request.resource.data.appId
+    && ((request.resource.data.status=='active'
+      && (!exists(shopEntitlement(request.resource.data.uid,request.resource.data.appId)) || resource.data.status=='revoked')
+      && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.status=='approved')
+     || (request.resource.data.status=='revoked' && resource.data.status=='active' && resource.data.orderId==request.resource.data.orderId
+       && getAfter(/databases/$(database)/documents/shopOrders/$(request.resource.data.orderId)).data.status=='refunded'));
+  }
   match /{document=**} { allow read, write: if false; }
  }
 }
+

@@ -1,0 +1,14 @@
+# Cep Mağaza — canlı satış öncesi güvenlik kontrolü
+
+Mağaza kataloğu GitHub Pages üzerinde bağımsız görüntülenebilir. Mevcut Google Play kapalı testlere ve site üyeliğine dokunulmaz. Ücretli site satışları varsayılan olarak kapalıdır; mevcut Firebase kuralları yeni koleksiyonlara erişim vermiyorsa arayüz katalog modunda kalır.
+
+## Canlıya geçiş sırası
+1. Firebase'de mevcut üretim Firestore ve Storage kurallarını yedekleyin. Firestore kurallarını emülatörde test edin: misafir, doğrulanmamış üye, A ve B hesapları, yönetici; fiyat ve durum değiştirme saldırısı; tekrar ödeme kimliği; iade sonrası erişim; başka hesabın siparişi ve APK dosyası. Mevcut üretim Storage kurallarını incelemeden üzerine yazmayın. 
+2. Yetkili ve mevcut Firebase projesi için `firebase deploy --only firestore:rules,storage` çalıştırın. Storage ile Firestore arasındaki erişim izinlerini Firebase konsolundan etkinleştirin. Storage planı ücretli altyapı gerektiriyorsa maliyet onayı olmadan etkinleştirmeyin.
+3. Tarayıcıdan yetkili Storage yükleme ve blob indirme için bucket CORS yapılandırmasında yalnızca https://cepplatformu.com ve https://cepplatformu.github.io originlerini izinli kılın. Doğrudan herkese açık download URL veya kalıcı Firebase tokenı yayımlamayın. APK dosyalarının erişim kontrolünü, imzasını, dağıtım haklarını ve SHA-256 bütünlüğünü ayrıca sınayın.
+4. iyzico satıcı başvurusu onaylandıktan sonra her ürün için doğru tutarlı gerçek iyzico Link oluşturun. Kullanım ve yasal gereklilikleri doğrulayın. Yönetim panelinde ürün, fiyat, sürüm, APK, yasal satıcı ve koşulları girin. Aile ve Zaman Makinesi ticari dağıtıma kapalı tutulmuştur. 
+5. Yetkili bir test kullanıcısı ile gerçek para almadan ödeme/indirme akışının güvenlik ve erişim testlerini bitirin. Test ortamında doğrulanmış ödeme sonrası erişimi ve iade sonrası erişimin kesildiğini kontrol edin.
+6. Yönetici panelinde tüm kontrolleri işaretleyin ve satışları etkinleştirin. Gerçek para hareketleri iyzico panelinde yapılır. Manuel ödeme incelemesi: ürün, tutar, işlem kimliği, başarılı ödeme ve siparişle müşteri ilişkisini doğrulayın; aynı ödeme kimliği ikinci kez kullanılamaz. Ödemeyi ve iadeyi sistem otomatik yapmaz. İade, önce iyzico panelinde gerçekten gerçekleşmeli; daha sonra yerel sistemde kaydedilir.
+7. Otomatik ödeme doğrulaması sonraki bir sunucu entegrasyonu gerektirir: iyzico kapsamı ve kimlik bilgileri doğrulanmalı; imzalı webhook, server-side tutar ve ödeme idempotency kontrolleri yapılmalı. Gizli anahtarları HTML, GitHub Pages veya Git geçmişine koymayın.
+
+Müşteri cihazına önceden indirilmiş APK'lar geri alınamaz; hak iptali sonraki indirmeleri sınırlar. Ürün APK'sı Firebase Storage'da tutulur; tarayıcı blob'u SHA-256 ile doğrular. Firebase Storage ve ödeme entegrasyonu canlı doğrulanmadan gerçek satış yapılmamalıdır.
