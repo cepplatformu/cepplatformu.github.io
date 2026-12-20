@@ -223,3 +223,15 @@ export const apps = [
     ]
   }
 ];
+
+// Catalog edits from the existing Site Admin panel also appear in the store.
+export function mergeCatalog(items){
+ for(const x of items){
+  if(!/^[a-z0-9-]{2,60}$/.test(x.id)||!x.name||!x.description)continue;
+  let a=apps.find(v=>v.id===x.id);
+  const safeIcon=/^https:\/\/|^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/i.test(x.icon||'')?x.icon:'file_0000000015e082109133315a9b829206.png';
+  const urls=[];try{const u=new URL(x.store);if(u.protocol==='https:'&&u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id'))urls.push(['play-buy','store',u.href,'Google Play'])}catch{}
+  if(a){a.name=x.name;a.desc=x.description;a.compact=x.compact||a.compact;if(x.icon)a.icon=safeIcon;if(urls.length)a.links=[...a.links.filter(l=>l[1]!=='store'),...urls]}
+  else apps.push({id:x.id,name:x.name,desc:x.description,compact:x.compact||x.description,category:'Diğer uygulamalar',icon:safeIcon,tag:x.status==='play'?'Google Play':'Geliştirme projesi',links:urls,features:[x.description]});
+ }
+}
