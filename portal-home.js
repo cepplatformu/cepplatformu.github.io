@@ -48,50 +48,6 @@ onSnapshot(doc(db,'public_content','site'),snap=>{
  notice.hidden=!data.announcement;
 },e=>console.warn(e.code));
 
-onSnapshot(collection(db,'catalog'),snap=>{
- if(typeof apps==='undefined')return;
- let section=document.getElementById('managedCatalog');
- if(!section){
-  section=document.createElement('section');
-  section.id='managedCatalog';
-  section.style.cssText='max-width:1100px;margin:24px auto;padding:16px';
-  (document.querySelector('main')||document.body).append(section);
- }
- section.replaceChildren();
-
- snap.forEach(d=>{
-  const x=d.data();
-  let a=apps.find(v=>v.id===d.id);
-  const icon=/^https:\/\/|^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/i.test(x.icon)?x.icon:'';
-  const links=x.store?.startsWith('https://play.google.com/store/apps/details?')?[['play-buy','store',x.store,'Google Play']]:[];
-
-  if(a){
-   a.name=x.name;
-   a.desc=x.description;
-   a.compact=x.compact;
-   if(icon)a.icon=icon;
-   if(links.length)a.links=[...a.links.filter(l=>l[1]!=='store'),...links];
-  }else{
-   a={id:d.id,name:x.name,desc:x.description,compact:x.compact,icon,links,features:[x.description],tag:x.status==='play'?'Google Play':'Geliştirme projesi'};
-   apps.push(a);
-  }
-
-  const card=document.createElement('article');
-  card.style.cssText='padding:16px;margin:12px 0;border-radius:22px;background:#ffffffa8;border:1px solid #d3e1ee;backdrop-filter:blur(18px)';
-  const h=document.createElement('h3');
-  h.textContent=x.name;
-  const p=document.createElement('p');
-  p.textContent=x.compact;
-  const b=document.createElement('button');
-  b.className='btn';
-  b.dataset.app=d.id;
-  b.textContent='Uygulamayı incele';
-  card.append(h,p,b);
-  section.append(card);
- });
-},e=>console.warn(e.code));
-
-
 document.getElementById('homeAccountButton').addEventListener('click',()=>{
  const frame=document.getElementById('cepAccountFrame');
  if(frame.getAttribute('src')==='about:blank'){
