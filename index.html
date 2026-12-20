@@ -465,6 +465,24 @@ transition:none!important;
 </style>
 
 
+
+<style id="raised-liquid-glass-v34">
+.site-header.crystal-header,
+dialog.drawer,
+.app,.glass,.mini-link,
+.filter-option,.btn,.icon-btn,
+button:not([disabled]),
+.drawer-menu-list a{
+box-shadow:
+inset 0 2px 3px rgba(255,255,255,.98),
+inset 2px 0 3px rgba(255,255,255,.85),
+inset -2px -3px 5px rgba(55,70,90,.22),
+inset 0 -1px 2px rgba(255,255,255,.65),
+0 5px 9px rgba(30,45,65,.16),
+0 1px 2px rgba(30,45,65,.12)
+!important;
+}
+</style>
 </head>
 <body>
 
@@ -630,7 +648,7 @@ document.querySelector(".crystal-header"),
     "dialog.drawer,.app,.glass,.mini-link,"
     +".filter-option,.btn,.icon-btn,"
     +".drawer-menu-list button,"
-    +".drawer-menu-list a,.crystal-header button"
+    +".drawer-menu-list a,button"
     )
 ].filter(Boolean);
 
@@ -658,7 +676,7 @@ w/2,h/2
 );
 
 const rim=4;
-const scale=192;
+const scale=216;
 const mw=Math.min(800,w);
 const mh=Math.min(800,h);
 
@@ -702,7 +720,7 @@ let bend=0;
 
 if(depth>=0&&depth<rim){
 const t=depth/rim;
-bend=Math.pow(1-t,.65)*84;
+bend=Math.pow(1-t,.65)*96;
 }
 
 const i=(y*mw+x)*4;
