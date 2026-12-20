@@ -610,7 +610,7 @@ const apps=[{"name":"Navigasyon","desc":"Harita ve navigasyon araçları","tag":
 const drawers=[...document.querySelectorAll('.drawer')],menuBtn=document.getElementById('openSiteMenu');
 let active=null,closing=null;
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function closeDrawer(d=active){if(!d||!d.open)return Promise.resolve();if(closing)return closing;d.classList.add('closing');window.liquidClose?.(d);closing=new Promise(resolve=>setTimeout(()=>{d.classList.remove('closing');d.close();d.getAnimations().forEach(a=>a.cancel());if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false');closing=null;resolve()},reduced()?1:180));return closing}
+function closeDrawer(d=active){if(!d||!d.open)return Promise.resolve();if(closing)return closing;d.classList.add('closing');window.liquidClose?.(d);closing=new Promise(resolve=>setTimeout(()=>{d.classList.remove('closing');d.close();d.getAnimations().forEach(a=>a.cancel());if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false');closing=null;resolve()},reduced()?1:100));return closing}
 async function openDrawer(id){const d=document.getElementById(id);if(!d||d===active&&!closing)return;if(active)await closeDrawer(active);if(d.open)return;active=d;d.showModal();window.liquidOpen?.(d);d.querySelector('.drawer-body').scrollTop=0;menuBtn.setAttribute('aria-expanded',String(id==='menuDrawer'));d.querySelector('[data-close]').focus({preventScroll:true})}
 document.addEventListener('click',e=>{const target=e.target.closest('[data-open]');if(target){openDrawer(target.dataset.open);return}const close=e.target.closest('[data-close]');if(close){closeDrawer(close.closest('dialog'));return}const item=e.target.closest('[data-app]');if(item){showApp(item.dataset.app);return}const scroll=e.target.closest('[data-scroll]');if(scroll){e.preventDefault();const href=scroll.getAttribute('href');closeDrawer().then(()=>{location.hash=href;document.querySelector(href)?.scrollIntoView({behavior:reduced()?'auto':'smooth'})})}});
 drawers.forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDrawer(d)});d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer(d)});d.addEventListener('close',()=>{if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false')})});
@@ -677,8 +677,8 @@ w/2,h/2
 
 const rim=4;
 const scale=216;
-const mw=Math.min(800,w);
-const mh=Math.min(800,h);
+const mw=Math.min(480,w);
+const mh=Math.min(480,h);
 
 const c=document.createElement("canvas");
 c.width=mw;
@@ -897,7 +897,7 @@ borderRadius:"30px",
 opacity:1
 }
 ],{
-duration:220,
+duration:120,
 easing:"cubic-bezier(.16,1,.3,1)"
 });
 };
@@ -921,7 +921,7 @@ borderRadius:"100px",
 opacity:0
 }
 ],{
-duration:170,
+duration:90,
 easing:"cubic-bezier(.4,0,.2,1)",
 fill:"forwards"
 });
@@ -979,6 +979,7 @@ mask-composite:exclude;
 <script id="glass-scroll-reflection">
 (()=>{
 let pending=false;
+let lastFrame=0;
 function reflect(){
 document.documentElement.style.setProperty(
 "--glass-angle",
@@ -989,10 +990,38 @@ pending=false;
 window.addEventListener("scroll",()=>{
 if(!pending){
 pending=true;
-requestAnimationFrame(reflect);
+requestAnimationFrame(now=>{
+if(now-lastFrame>=50){
+lastFrame=now;
+reflect();
+}else{
+pending=false;
+}
+});
 }
 },{passive:true});
 reflect();
 })();
 </script>
+
+<style id="performance-v36">
+html{
+scroll-behavior:auto!important;
+}
+.app,.mini-link,.filter-option,
+.btn,.icon-btn,button,a{
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+.app,.mini-link,.filter-option,
+.btn,.icon-btn,button{
+transition-duration:.10s!important;
+}
+.app{
+contain:layout style;
+}
+.app img{
+decoding:async;
+}
+</style>
 </body></html>
