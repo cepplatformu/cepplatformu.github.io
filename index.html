@@ -614,7 +614,7 @@ function closeDrawer(d=active){
 if(!d||!d.open)return Promise.resolve();
 if(closing)return closing;
 d.classList.add('closing');
-window.liquidClose?.(d);
+
 closing=new Promise(resolve=>setTimeout(()=>{
 d.classList.remove('closing');
 d.close();
@@ -626,7 +626,7 @@ menuBtn.setAttribute('aria-expanded',
 String(active?.id==='menuDrawer'));
 closing=null;
 resolve();
-},reduced()?1:100));
+},0));
 return closing;
 }
 
@@ -638,7 +638,7 @@ if(d.open)return;
 drawerStack.push(d);
 active=d;
 d.showModal();
-window.liquidOpen?.(d);
+
 const body=d.querySelector('.drawer-body');
 if(body)body.scrollTop=0;
 menuBtn.setAttribute('aria-expanded',
@@ -647,7 +647,7 @@ d.querySelector('[data-close]')?.focus({
 preventScroll:true
 });
 }
-document.addEventListener('click',e=>{const target=e.target.closest('[data-open]');if(target){openDrawer(target.dataset.open);return}const close=e.target.closest('[data-close]');if(close){closeDrawer(close.closest('dialog'));return}const item=e.target.closest('[data-app]');if(item){showApp(item.dataset.app);return}const scroll=e.target.closest('[data-scroll]');if(scroll){e.preventDefault();const href=scroll.getAttribute('href');closeDrawer().then(()=>{location.hash=href;document.querySelector(href)?.scrollIntoView({behavior:reduced()?'auto':'smooth'})})}});
+document.addEventListener('click',e=>{const target=e.target.closest('[data-open]');if(target){openDrawer(target.dataset.open);return}const close=e.target.closest('[data-close]');if(close){closeDrawer(close.closest('dialog'));return}const item=e.target.closest('[data-app]');if(item){showApp(item.dataset.app);return}const scroll=e.target.closest('[data-scroll]');if(scroll){e.preventDefault();const href=scroll.getAttribute('href');closeDrawer().then(()=>{location.hash=href;document.querySelector(href)?.scrollIntoView({behavior:'auto'})})}});
 drawers.forEach(d=>{d.addEventListener('cancel',e=>{e.preventDefault();closeDrawer(d)});d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDrawer(d)});d.addEventListener('close',()=>{if(active===d)active=null;menuBtn.setAttribute('aria-expanded','false')})});
 function showApp(id){const a=apps.find(x=>x.id===id);if(!a)return;const title=document.getElementById('detailTitle');title.textContent=a.name;document.getElementById('detailTag').textContent=a.tag;document.getElementById('detailText').textContent=a.desc;document.getElementById('detailIcon').src=a.icon;const box=document.getElementById('detailActions');box.replaceChildren();a.links.forEach(([klass,key,href,label])=>{const link=document.createElement('a');link.className='btn '+(key==='store'?'btn-primary':klass==='play-volunteer'?'btn-green':'');link.href=href;link.textContent=label;box.append(link)});if(a.privacy){const link=document.createElement('a');link.className='btn';link.href=a.privacy;link.textContent='Gizlilik politikası';box.append(link)}const note=document.getElementById('detailStatus');note.textContent=a.id==='altunkaynak-ailesi'?'Ücretli Android uygulaması. Google Play kaydı ve aile gizliliği kontrolleri hazırlanıyor. Henüz mağazadan indirilemez; gönüllü test başvurusu yapabilirsiniz.':a.links.length?(a.id==='super-tarayici'?'Türkiye kapalı testi · Sınırlı erişim. ':'Kapalı test · Sınırlı erişim. ')+'Google Play butonu doğrudan mağaza sayfasını açar. Sayfa görünmüyorsa gönüllü test başvurusu yapın; davet aldıktan sonra aynı Google hesabıyla kapalı teste katılın. Google Play onayı ve test hesabınızın yetkisi gereklidir.':'Geliştirme projesi. Mağaza bağlantıları yayınlandıkça eklenecektir.';const list=document.getElementById('featureList');list.replaceChildren();a.features.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li)});openDrawer('appDrawer')}
 let filter='all';const search=document.getElementById('search');function applyFilter(){let n=0;const q=search.value.trim().toLocaleLowerCase('tr');document.querySelectorAll('.app').forEach(a=>{const show=(filter==='all'||a.dataset.status===filter)&&a.dataset.name.toLocaleLowerCase('tr').includes(q);a.hidden=!show;if(show)n++});document.getElementById('emptyState').hidden=n!==0}
@@ -1022,33 +1022,7 @@ mask-composite:exclude;
 }
 </style>
 
-<script id="glass-scroll-reflection">
-(()=>{
-let pending=false;
-let lastFrame=0;
-function reflect(){
-document.documentElement.style.setProperty(
-"--glass-angle",
-(45+window.scrollY*.65)%360+"deg"
-);
-pending=false;
-}
-window.addEventListener("scroll",()=>{
-if(!pending){
-pending=true;
-requestAnimationFrame(now=>{
-if(now-lastFrame>=50){
-lastFrame=now;
-reflect();
-}else{
-pending=false;
-}
-});
-}
-},{passive:true});
-reflect();
-})();
-</script>
+
 
 <style id="performance-v36">
 html{
@@ -1164,4 +1138,85 @@ height:min(540px,76dvh)!important;
 flex:1;
 }
 </style>
+
+<style id="turbo-performance-v42">
+
+html{
+scroll-behavior:auto!important;
+}
+
+*,*::before,*::after{
+animation-duration:0s!important;
+transition-duration:0s!important;
+transition-delay:0s!important;
+}
+
+button,a,.app,.btn,.icon-btn{
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+
+dialog.drawer[open]{
+animation:none!important;
+transform:none!important;
+}
+
+html.glass-moving .site-header.crystal-header,
+html.glass-moving dialog.drawer,
+html.glass-moving .app,
+html.glass-moving .glass,
+html.glass-moving .mini-link,
+html.glass-moving .filter-option,
+html.glass-moving .btn,
+html.glass-moving .icon-btn,
+html.glass-moving button{
+-webkit-backdrop-filter:none!important;
+backdrop-filter:none!important;
+}
+
+</style>
+
+<script id="turbo-glass-engine">
+(()=>{
+const root=document.documentElement;
+let timer;
+
+function moving(){
+if(!root.classList.contains("glass-moving")){
+root.classList.add("glass-moving");
+}
+clearTimeout(timer);
+timer=setTimeout(()=>{
+root.classList.remove("glass-moving");
+root.style.setProperty(
+"--glass-angle",
+(45+window.scrollY*.65)%360+"deg"
+);
+},160);
+}
+
+document.addEventListener(
+"scroll",moving,
+{passive:true,capture:true}
+);
+
+document.addEventListener(
+"touchmove",moving,
+{passive:true}
+);
+
+document.addEventListener(
+"pointerdown",e=>{
+if(e.target.closest(
+"button,a,.app,[data-open],[data-app]"
+)){
+moving();
+}
+},{passive:true});
+
+document.querySelectorAll("img").forEach(img=>{
+img.decoding="async";
+});
+})();
+</script>
 </body></html>
