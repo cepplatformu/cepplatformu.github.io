@@ -362,6 +362,42 @@ backdrop-filter:url(#glassRefraction) saturate(150%);
 }
 }
 </style>
+
+<style id="crystal-depth">
+.site-header.crystal-header{
+box-shadow:
+inset 0 1px 1px #ffffff,
+inset 0 3px 2px #ffffffb0,
+inset 0 -2px 2px #9cdfff,
+inset 0 -4px 3px #ffffff90,
+inset 2px 0 3px #ffffffa0,
+inset -2px 0 3px #ffffffa0,
+0 1px 2px #ffffff,
+0 3px 4px #577c9c45,
+0 7px 10px #577c9c30;
+}
+.crystal-header::after{
+content:"";
+position:absolute;
+inset:2px;
+border-radius:inherit;
+border:1px solid #ffffff80;
+box-shadow:
+inset 0 1px 1px #ffffff,
+inset 0 -1px 1px #ffffff90;
+pointer-events:none;
+}
+.crystal-header .cep-top-actions button,
+.crystal-header #openSiteMenu{
+box-shadow:
+inset 0 2px 2px #ffffff,
+inset 0 -3px 3px #ffffffb0,
+inset 2px 0 2px #ffffff90,
+inset -2px 0 3px #9fc9eb88,
+0 2px 2px #ffffff90,
+0 4px 6px #6489ae55;
+}
+</style>
 </head>
 <body>
 <svg id="liquid-optics-filter"
@@ -379,7 +415,7 @@ result="edgeMap"/>
 <feDisplacementMap
 in="SourceGraphic"
 in2="edgeMap"
-scale="24"
+scale="38"
 xChannelSelector="R"
 yChannelSelector="G"/>
 </filter>
@@ -565,7 +601,7 @@ function updateLens(){
 const w = Math.max(1,Math.round(header.offsetWidth));
 const h = Math.max(1,Math.round(header.offsetHeight));
 const radius = h / 2;
-const edge = Math.min(15,h * .24);
+const edge = Math.min(5,h * .09);
 
 const canvas = document.createElement('canvas');
 canvas.width = w;
@@ -589,11 +625,14 @@ let nx=0, ny=0;
 
 if(depth>=0 && depth<edge && distance>0){
 const t=depth/edge;
-const strength=Math.pow(1-t,1.5)
-*Math.min(1,depth/2);
+const strength=Math.sin(Math.PI*t);
+const tangent=Math.sin(2*Math.PI*t)*.65;
 
-nx=dx/distance*strength;
-ny=dy/distance*strength;
+nx=(dx/distance)*strength
+   -(dy/distance)*tangent;
+
+ny=(dy/distance)*strength
+   +(dx/distance)*tangent;
 }
 
 const i=(y*w+x)*4;
