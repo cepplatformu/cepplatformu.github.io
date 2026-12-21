@@ -364,23 +364,23 @@ export const apps = [
   {
     "id": "zaman-makinesi",
     "name": "Zaman Makinesi",
-    "desc": "Bir zamanlar yaşanmış sokakların, unutulmuş anların ve tarihî görüntülerin izini sürün. Tarih Atlası tasarımı, döndürülebilen mekanik zaman kolu ve arşiv fotoğraflarıyla geçmişe duygusal bir yolculuğa çıkın.",
-    "compact": "Tarih Atlası · zamanda sanal keşif",
+    "desc": "Bir zamanlar yaşanmış sokakların ve unutulmuş anların izini sürün. Altın çerçeveli özgün Zaman Makinesi tasarımı, mekanik zaman kolu ve tarihî arşivlerle geçmişe duygusal bir yolculuğa çıkın.",
+    "compact": "Altın Zaman Makinesi · zamanda sanal keşif",
     "tag": "Geliştirme · Özel test",
-    "icon": "zaman-makinesi-icon.png",
+    "icon": "zaman-makinesi-icon-v19.png",
     "category": "Harita ve keşif",
     "links": [],
     "features": [
       "İzin verildiğinde otomatik GPS konumu ve yer adıyla arama.",
-      "Parşömen dokulu Tarih Atlası tasarımı, büyük Roma rakamlı saat ve ahşap saplı mekanik zaman kolu.",
-      "1900, 1950, 1975, 1998 ve Bugün tarih kısayolları; takvimle ayrıntılı tarih seçimi.",
-      "Dört yönlü harita kolu, harita döndürme seçenekleri ve tırtıklı yakınlaştırma denetimi.",
+      "Altın çerçeveli özgün ana sayfa, büyük Roma rakamlı saat, gerçek görünümlü ahşap zaman kolu ve yeni kum saati ikonu.",
+      "Sağ ve sol tarih oklarıyla yıl değiştirme; basılı tutarak on yıl atlama ve takvimden tarih seçme.",
+      "Canlı haritayı çerçeve içinde sürükleme, döndürme, iki parmakla ve tırtıklı zoom düğmesiyle yakınlaştırma.",
       "Erişilebilen tarihsel Landsat, NASA ve HD uydu arşivleri; arşiv bulunmadığında açıkça etiketlenen güncel referans.",
-      "Seçilen yıl ve güne ait dünya/yakın çevre fotoğrafları, tarihî olaylar ve eski haritalar için arama.",
-      "Üçlü arşiv ızgarasında görselleri büyütme, kaynak ve açıklama ayrıntılarını inceleme.",
-      "Nostaljik fon müziği, tarih değişirken hareketli saat ve duygusal geçiş animasyonları."
+      "Seçilen yıl ve günle ilişkili fotoğraflar, tarihî olaylar ve eski haritaları arama.",
+      "Üçlü arşiv ızgarasında görselleri büyütme, kaynak ve açıklamaları inceleme.",
+      "Nostaljik fon müziği, dönen saat ve duygusal zaman geçişleri."
     ],
-    "featureNote": "Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır.",
+    "featureNote": "Galerideki gerçek uygulama ekranları 1.8 sürümüne aittir; 1.9 yeni altın çerçeve ve kum saati ikonuyla güncellenmiştir. Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır.",
     "screenshots": [
       {
         "src": "Screenshot_20261221-060041.png",
