@@ -1,1 +1,0 @@
-Assemble original checksum-verified APK.
