@@ -14,9 +14,9 @@ const icon=(a,large=false)=>{
 };
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
-const requestedFree={"evrensel-kumanda":{"file":"Evrensel-Kumanda-1.1.apk","version":"1.1","size":"6,8 MB"},"hayalet-telefon":{"file":"Hayalet-Telefon-1.3.apk","version":"1.3","size":"20,3 MB"},"zaman-makinesi":{"file":"Altunkaynak-Zaman-Makinesi-v1.9.apk","version":"1.9","size":"1,6 MB"},"teleskop":null};
+const requestedFree={"evrensel-kumanda":{"file":"Evrensel-Kumanda-1.1.apk","version":"1.1","size":"6,8 MB"},"hayalet-telefon":{"file":"Hayalet-Telefon-1.3.apk","version":"1.3","size":"20,3 MB"},"zaman-makinesi":{"file":"Altunkaynak-Zaman-Makinesi-v1.9.apk","version":"1.9","size":"1,6 MB"},"teleskop":{"file":"teleskop.apk","url":"https://github.com/cepplatformu/cepplatformu.github.io/releases/download/teleskop-v1.0-free/teleskop.apk","version":"1.0","size":"281,7 MB"}};
 const isFree=a=>Object.hasOwn(requestedFree,a.id);
-const freeDownload=a=>{const f=requestedFree[a.id];if(!f)return disabledButton('APK hazırlanıyor');const b=link('Ücretsiz APK indir','downloads/'+f.file,true);b.download=f.file;b.classList.add('free-apk-button');return b};
+const freeDownload=a=>{const f=requestedFree[a.id];if(!f)return disabledButton('APK hazırlanıyor');const b=link('Ücretsiz APK indir',f.url||('downloads/'+f.file),true);b.download=f.file;b.classList.add('free-apk-button');return b};
 const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram','evrensel-kumanda','teleskop']);
 const sellable=a=>!isFree(a)&&!blocked.has(a.id)&&!!api?.isSellable(config,products[a.id]);
 const price=a=>api.formatMoney(products[a.id].priceCents);
