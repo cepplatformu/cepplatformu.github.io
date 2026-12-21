@@ -1,0 +1,24 @@
+name: Assemble Hayalet Telefon APK
+on:
+  push:
+    branches: [apk-assembly-20261221]
+    paths: ['apk-staging/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble and verify original APK
+        run: |
+          mkdir -p downloads
+          cat apk-staging/hayalet.part* > downloads/Hayalet-Telefon-1.3.apk
+          echo '606dedd4e475ffc19930a1bab97db1afd382a46a9d4ceb3500729a0173c94327  downloads/Hayalet-Telefon-1.3.apk' | sha256sum -c -
+          unzip -tq downloads/Hayalet-Telefon-1.3.apk
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add downloads/Hayalet-Telefon-1.3.apk
+          git rm -r apk-staging
+          git commit -m 'Assemble verified Hayalet Telefon APK'
+          git push
