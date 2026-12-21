@@ -506,8 +506,25 @@ inset 0 -1px 2px rgba(255,255,255,.65),
 <link rel="preload" as="image" href="media/previews/altunkaynak-ailesi-icon-thumb1.webp">
 <link rel="preload" as="image" href="media/previews/file_00000000a5948246b3425bb1e79f3623-thumb1.webp">
 <link rel="preload" as="image" href="media/previews/supertarayici-icon-thumb1.webp">
-<link rel="modulepreload" href="store-catalog.js?v=remote11">
-<link rel="modulepreload" href="store.js?v=remote11">
+<link rel="modulepreload" href="store-catalog.js?v=freeapk-lang1">
+<link rel="modulepreload" href="store.js?v=freeapk-lang1">
+<style id="cep-language-and-free-download-v1">
+.cep-language{display:flex;align-items:center;justify-content:flex-end;gap:5px;order:4;flex:none}
+.cep-language label{font-size:12px;font-weight:700}
+#cepLanguage{max-width:115px;border:1px solid #fff;background:#ffffffa8;color:#142b46;font:700 13px system-ui;padding:8px 9px;border-radius:14px;cursor:pointer;min-height:37px}
+.free-apk-actions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%}
+a.free-apk-button{color:white!important;background:linear-gradient(135deg,#117559,#209773)!important;border-color:#ffffffe0!important;min-height:43px;font-weight:800}
+html[dir=rtl] .site-header{direction:ltr}
+html[dir=rtl] .shot-rail{direction:ltr}
+html[dir=rtl] .shot-caption{direction:rtl}
+html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[dir=rtl] .dialogbody{text-align:right}
+@media(max-width:650px){
+.site-header.crystal-header{flex-wrap:wrap!important;border-radius:24px!important;row-gap:4px}
+.cep-language{flex-basis:100%;padding-inline:5px}
+#cepLanguage{min-height:28px;padding:4px 8px;font-size:12px}
+.cep-language label{font-size:11px}
+}
+</style><script defer src="site-language.js?v=1"></script>
 </head>
 <body>
 
@@ -548,6 +565,7 @@ inset 0 -1px 2px rgba(255,255,255,.65),
 <span>Canlı Destek</span><i class="crystal-online"></i>
 </button>
 </div>
+<div class="cep-language"><label for="cepLanguage">Dil</label><select id="cepLanguage" aria-label="Dil"><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select></div>
 </header>
 
 <section class="cep-vision shell" hidden>
@@ -1270,5 +1288,5 @@ white-space:normal!important;
 }
 </style>
 <link rel="stylesheet" href="unified-shop.css?v=fastmedia1">
-<script type="module" src="store.js?v=remote11"></script>
+<script type="module" src="store.js?v=freeapk-lang1"></script>
 </body></html>

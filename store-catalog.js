@@ -17,7 +17,7 @@ export const apps = [
       "Kullanıcının kendi kumanda fotoğrafını ekleyip mevcut sinyalleri dokunma alanlarına eşleştirmesi.",
       "IR dosyası içe aktarma, manuel sinyal oluşturma ve uyumlu haricî USB CDC IR alıcısıyla öğrenme."
     ],
-    "featureNote": "Görseller 1.1 test sürümünden alınmıştır. Kızılötesi gönderim için Android uyumlu IR vericisi gerekir. Katalog tüm cihazlarda ve markalarda kesin uyumluluk garantisi vermez; hazır kumanda gövdeleri temsili 3B görünümlerdir. USB ile fiziksel kumandadan öğrenme uyumlu haricî alıcı gerektirir. Fiziksel cihaz uyumluluk testleri devam etmektedir. Genel satış ve site üzerinden APK dağıtımı henüz açılmamıştır.",
+    "featureNote": "Görseller 1.1 test sürümünden alınmıştır. Kızılötesi gönderim için Android uyumlu IR vericisi gerekir. Katalog tüm cihazlarda ve markalarda kesin uyumluluk garantisi vermez; hazır kumanda gövdeleri temsili 3B görünümlerdir. USB ile fiziksel kumandadan öğrenme uyumlu haricî alıcı gerektirir. Fiziksel cihaz uyumluluk testleri devam etmektedir. Ücretsiz test APK’sı doğrudan Cep Platformu üzerinden indirilebilir.",
     "screenshots": [
       {
         "src": "Screenshot_20261221-210731.png",

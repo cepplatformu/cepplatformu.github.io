@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=remote11';
+import {apps,mergeCatalog} from './store-catalog.js?v=freeapk-lang1';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -14,18 +14,21 @@ const icon=(a,large=false)=>{
 };
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
-const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram','evrensel-kumanda']);
-const sellable=a=>!blocked.has(a.id)&&!!api?.isSellable(config,products[a.id]);
+const requestedFree={"evrensel-kumanda":{"file":"Evrensel-Kumanda-1.1.apk","version":"1.1","size":"6,8 MB"},"hayalet-telefon":{"file":"Hayalet-Telefon-1.3.apk","version":"1.3","size":"20,3 MB"},"zaman-makinesi":{"file":"Altunkaynak-Zaman-Makinesi-v1.9.apk","version":"1.9","size":"1,6 MB"},"teleskop":null};
+const isFree=a=>Object.hasOwn(requestedFree,a.id);
+const freeDownload=a=>{const f=requestedFree[a.id];if(!f)return disabledButton('APK hazırlanıyor');const b=link('Ücretsiz APK indir','downloads/'+f.file,true);b.download=f.file;b.classList.add('free-apk-button');return b};
+const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram','evrensel-kumanda','teleskop']);
+const sellable=a=>!isFree(a)&&!blocked.has(a.id)&&!!api?.isSellable(config,products[a.id]);
 const price=a=>api.formatMoney(products[a.id].priceCents);
 const playLink=a=>a.links.find(l=>l[0]==='play-buy');
 const disabledButton=label=>{const b=btn(label,()=>{});b.disabled=true;return b};
 const openPlay=a=>{const l=playLink(a);if(!l)return disabledButton('Google Play · Yok');const b=link('Google Play',l[2]);b.classList.add('play');b.setAttribute('aria-label',a.name+' Google Play sayfası');return b};
 const saleLabel=a=>blocked.has(a.id)?'Site satışı · Kapalı':'Site satışı · Yakında';
-function renderCategories(){const cat=['Tümü',...new Set(apps.map(a=>a.category))];$('categories').replaceChildren();for(const c of cat){const b=el('button','chip'+(c===category?' active':''),c);b.type='button';b.onclick=()=>{category=c;for(const x of $('categories').children)x.classList.toggle('active',x.textContent===c);render()};$('categories').append(b)}}renderCategories();
+function renderCategories(){const cat=['Tümü',...new Set(apps.map(a=>a.category))];$('categories').replaceChildren();for(const c of cat){const b=el('button','chip'+(c===category?' active':''),c);b.type='button';b.dataset.category=c;b.onclick=()=>{category=c;for(const x of $('categories').children)x.classList.toggle('active',x.dataset.category===c);render()};$('categories').append(b)}}renderCategories();
 function toggleFavorite(id,b){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('cep-shop-favorites',JSON.stringify([...favorites]))}catch{}b.setAttribute('aria-pressed',String(favorites.has(id)));b.textContent=favorites.has(id)?'♥':'♡';if(favOnly)render()}
 let catalogSignature='';
 function render(){
- let list=apps.filter(a=>(category==='Tümü'||a.category===category)&&(!favOnly||favorites.has(a.id))&&[a.name,a.desc,a.category,...a.features].join(' ').toLocaleLowerCase('tr').includes($('search').value.trim().toLocaleLowerCase('tr')));
+ let list=apps.filter(a=>(category==='Tümü'||a.category===category)&&(!favOnly||favorites.has(a.id))&&[a.name,a.desc,a.category,...a.features,...[a.name,a.desc,a.category,a.compact].map(t=>window.cepTranslate?.(t)||t)].join(' ').toLocaleLowerCase('tr').includes($('search').value.trim().toLocaleLowerCase('tr')));
  if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
  if($('sort').value==='sale')list.sort((a,b)=>Number(sellable(b))-Number(sellable(a)));
  $('catalogCount').textContent=list.length+' uygulama';
@@ -37,10 +40,10 @@ function render(){
   const card=el('article','card'),top=el('div','card-top'),f=el('button','fav',favorites.has(a.id)?'♥':'♡');f.type='button';f.setAttribute('aria-label',a.name+' favori');f.setAttribute('aria-pressed',String(favorites.has(a.id)));f.onclick=()=>toggleFavorite(a.id,f);top.append(icon(a),f);
   const title=el('button','app-name',a.name);title.type='button';title.onclick=()=>openApp(a.id);
   const titleWrap=el('h3');titleWrap.append(title);
-  card.id=a.id;card.append(top,titleWrap,el('p','muted',a.compact),el('div','status'+(sellable(a)?' live':''),sellable(a)?'Site satışına açık':a.tag));
-  const actions=el('div','purchase-options');actions.append(openPlay(a));
+  card.id=a.id;card.append(top,titleWrap,el('p','muted',a.compact),el('div','status'+(sellable(a)?' live':''),isFree(a)?(requestedFree[a.id]?'Ücretsiz · APK':'Ücretsiz · APK hazırlanıyor'):sellable(a)?'Site satışına açık':a.tag));
+  const actions=el('div','purchase-options');if(isFree(a)){actions.classList.add('free-apk-actions');actions.append(freeDownload(a));}else{actions.append(openPlay(a));
   if(sellable(a))actions.append(btn('Siteden al · '+price(a),()=>openApp(a.id),true));
-  else {const purchase=btn(saleLabel(a),()=>openApp(a.id));purchase.classList.add('pending-sale');purchase.setAttribute('aria-label',a.name+' site satış bilgisi; henüz satışa açık değil');actions.append(purchase)}
+  else {const purchase=btn(saleLabel(a),()=>openApp(a.id));purchase.classList.add('pending-sale');purchase.setAttribute('aria-label',a.name+' site satış bilgisi; henüz satışa açık değil');actions.append(purchase)}}
   const inspect=btn(a.screenshots?.length?'Ayrıntılar · '+a.screenshots.length+' görsel':'Ayrıntılar ve seçenekler',()=>openApp(a.id));inspect.classList.add('inspect');
   card.append(actions,inspect);$('catalog').append(card);
  }
@@ -135,6 +138,8 @@ function buildCommerce(a){
  const box=el('div','showcase-commerce');box.append(site,play);if(extras.children.length)box.append(extras);return box;
 }
 function buildPublicTest(a){
+ if(isFree(a)){const f=requestedFree[a.id],panel=el('section','purchase-panel');panel.append(el('h3','','Ücretsiz test sürümü'));if(f){panel.append(el('p','muted',f.version+' · '+f.size),el('p','muted','Kayıt veya ödeme gerekmez. Android kurulum dosyası doğrudan indirilir.'),freeDownload(a),el('p','muted','Android, kurulum sırasında izin isteyebilir.'));}else panel.append(el('p','muted','APK dosyası henüz yayınlanmadı.'),freeDownload(a));return panel;}
+
  const item=a.links.find(l=>l[0]==='test-apk');
  if(a.id!=='hologram'||!item||item[2]!=='downloads/Altunkaynak-Hologram-1.2.apk')return null;
  const panel=el('section','purchase-panel');panel.append(el('h3','','Ücretsiz test sürümü'),el('p','muted','1.2 · Android 8.0 ve üzeri · 3,9 MB · Yeni uygulama ikonu'));
@@ -144,11 +149,11 @@ function buildPublicTest(a){
 function openApp(id){
  const a=apps.find(x=>x.id===id);if(!a)return;selected=id;const u=new URL(location.href);u.searchParams.set('app',id);u.searchParams.delete('view');history.replaceState(null,'',u);const body=$('detailBody');body.replaceChildren();$('detailTitle').textContent=a.name;
  body.append(buildLargeIcon(a));
- const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
+ const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',isFree(a)?(requestedFree[a.id]?'Ücretsiz · APK':'Ücretsiz · APK hazırlanıyor'):a.tag));
  const publicTest=buildPublicTest(a);if(publicTest)body.append(publicTest);
  if(a.screenshots?.length)body.append(buildGallery(a));
 
- body.append(buildCommerce(a));
+ if(!isFree(a))body.append(buildCommerce(a));
  body.append(el('h3','feature-heading','Öne çıkan özellikler'));
  const ul=el('ul','featurelist showcase-features');for(const x of a.features)ul.append(el('li','',x));body.append(ul);
  if(a.featureNote)body.append(el('p','feature-note',a.featureNote));
