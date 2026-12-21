@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=showcaseicons2';
+import {apps,mergeCatalog} from './store-catalog.js?v=hologram11';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -7,7 +7,7 @@ const link=(label,href,primary=false)=>{const n=el('a','btn'+(primary?' primary'
 const icon=a=>{const i=el('img','appicon');i.src=a.icon;i.alt='';i.loading='lazy';i.onerror=()=>{i.onerror=null;i.src='file_0000000015e082109133315a9b829206.png'};return i};
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
-const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon']);
+const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram']);
 const sellable=a=>!blocked.has(a.id)&&!!api?.isSellable(config,products[a.id]);
 const price=a=>api.formatMoney(products[a.id].priceCents);
 const playLink=a=>a.links.find(l=>l[0]==='play-buy');

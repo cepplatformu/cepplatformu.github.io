@@ -1,5 +1,55 @@
 export const apps = [
   {
+    "id": "hologram",
+    "name": "Altunkaynak Hologram",
+    "desc": "Fotoğrafları, videoları ve üç boyutlu nesneleri fütüristik bir kontrol merkezinde keşfedin. Altunkaynak Hologram, hologram görünümlü 3B içerikleri canlı kamera veya stüdyo ön izlemesinde tek ekranda gösterir.",
+    "compact": "Canlı kamera · 62 hazır 3B model · hologram stüdyosu",
+    "tag": "V1.1 · Test sürümü",
+    "category": "Kamera ve görüntü",
+    "icon": "hologram-icon.png",
+    "links": [],
+    "features": [
+      "Mavi ve altın hologram kontrol merkezi; bütün ana işlevler aynı ekranda.",
+      "62 hazır stilize 3B model: insan ve robotlar, hayvanlar, gezegenler, araçlar, mimari yapılar ve geometrik nesneler.",
+      "Model arama, özel geometriler oluşturma ve uyumlu GLB / gömülü kaynaklı glTF model dosyalarını içe aktarma.",
+      "Model koleksiyonunda sabit yazılımsal sayı sınırı yok; tekli ve çoklu gösterim, cihaz belleğine göre kullanım.",
+      "Canlı kamera, ön/arka kamera seçimi, dönüş sensörleri ve 3B nesne taşıma, döndürme ve ölçekleme.",
+      "Fotoğraf, video ve canlı saat hologramları; görüntüyü fotoğraf olarak kaydetme.",
+      "Türkçe yazılı ve sesli yerel komutlar, cihazda kalıcı model ve medya koleksiyonu."
+    ],
+    "featureNote": "Ekran görüntüleri 1.1 test sürümünden ve önceki ana ekran testinden alınmıştır. Uygulama fiziksel hologram üretmez; kamera veya ekran üzerinde 3B görselleştirme yapar. Hazır modeller stilize geometrilerdir; kamera performansı, model boyutu ve depolama cihaz kapasitesine bağlıdır. Yerel komut asistanı üretken yapay zekâ değildir. Genel satış ve APK dağıtımı henüz açılmamıştır.",
+    "screenshots": [
+      {
+        "src": "Screenshot_20261221-161559.png",
+        "caption": "Hologram 1.1 · özgün kontrol merkezi"
+      },
+      {
+        "src": "Screenshot_20261221-161544.png",
+        "caption": "Canlı kamera üzerinde 3B cami hologramı"
+      },
+      {
+        "src": "Screenshot_20261221-161610.png",
+        "caption": "62 hazır model · katalog ve içe aktarma"
+      },
+      {
+        "src": "Screenshot_20261221-161605.png",
+        "caption": "Fotoğraf, video ve saat hologramları"
+      },
+      {
+        "src": "Screenshot_20261221-161617.png",
+        "caption": "Türkçe yerel komut asistanı"
+      },
+      {
+        "src": "Screenshot_20261221-161621.png",
+        "caption": "Kamera, koleksiyon ve hologram araçları"
+      },
+      {
+        "src": "Screenshot_20261221-151432.png",
+        "caption": "Önceki ana ekran test görüntüsü"
+      }
+    ]
+  },
+  {
     "id": "hayalet-telefon",
     "name": "Hayalet Telefon",
     "desc": "Dokunmadan kontrolün yeni yüzü. Altunkaynak Hayalet Telefon, ön kameradan el hareketlerini tanıyarak medya ve uygulama içi kontrolleri hayalet temalı bir arayüzde birleştirir.",
