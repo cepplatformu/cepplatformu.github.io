@@ -1,5 +1,106 @@
 export const apps = [
   {
+    "id": "evrensel-kumanda",
+    "name": "Altunkaynak Evrensel Kumanda",
+    "desc": "Televizyon, klima ve uyumlu kızılötesi ev cihazlarını tek uygulamada yönetin. Marka ve model aramasıyla kayıtlı kumanda profillerini bulun, tuşları deneyin ve kullandığınız kumandaları kaydedin.",
+    "compact": "Kızılötesi · 7.843 profil · 1.428 marka",
+    "tag": "V1.1 · Test sürümü",
+    "category": "Akıllı ev",
+    "icon": "evrensel-kumanda-icon.png",
+    "links": [],
+    "features": [
+      "1.428 marka adı, 7.843 çevrimdışı kumanda profili ve 268.745 kızılötesi komut.",
+      "Televizyon, klima, ses sistemi, projeksiyon, TV kutusu, vantilatör, LED aydınlatma ve diğer uyumlu ev cihazları için profil arama.",
+      "A–Z marka dizini, marka/model filtreleme ve güç tuşuyla manuel eşleştirme.",
+      "Temsili üç boyutlu kumanda arayüzü; gerçek kayıtlı sinyallere bağlı tuşlar.",
+      "Kumandaları cihazda kaydetme ve internet bağlantısı olmadan açma.",
+      "Kullanıcının kendi kumanda fotoğrafını ekleyip mevcut sinyalleri dokunma alanlarına eşleştirmesi.",
+      "IR dosyası içe aktarma, manuel sinyal oluşturma ve uyumlu haricî USB CDC IR alıcısıyla öğrenme."
+    ],
+    "featureNote": "Görseller 1.1 test sürümünden alınmıştır. Kızılötesi gönderim için Android uyumlu IR vericisi gerekir. Katalog tüm cihazlarda ve markalarda kesin uyumluluk garantisi vermez; hazır kumanda gövdeleri temsili 3B görünümlerdir. USB ile fiziksel kumandadan öğrenme uyumlu haricî alıcı gerektirir. Fiziksel cihaz uyumluluk testleri devam etmektedir. Genel satış ve site üzerinden APK dağıtımı henüz açılmamıştır.",
+    "screenshots": [
+      {
+        "src": "Screenshot_20261221-210731.png",
+        "caption": "Samsung televizyon · yön ve ses kontrolleri",
+        "preview": "media/previews/Screenshot_20261221-210731-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210736.png",
+        "caption": "Samsung televizyon · ek tuşlar ve medya komutları",
+        "preview": "media/previews/Screenshot_20261221-210736-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210749.png",
+        "caption": "Admiral klima · sıcaklık, mod ve fan tuşları",
+        "preview": "media/previews/Screenshot_20261221-210749-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210806.png",
+        "caption": "3M kumanda · yön ve ses tuşları",
+        "preview": "media/previews/Screenshot_20261221-210806-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210817.png",
+        "caption": "AEG kumanda · ses ve medya kontrolleri",
+        "preview": "media/previews/Screenshot_20261221-210817-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210837.png",
+        "caption": "Acoolir vantilatör · kaydetme ve kontrol",
+        "preview": "media/previews/Screenshot_20261221-210837-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210847.png",
+        "caption": "ADJ LED aydınlatma · renk ve efekt tuşları",
+        "preview": "media/previews/Screenshot_20261221-210847-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210855.png",
+        "caption": "3M hava temizleyici · hazır sinyaller",
+        "preview": "media/previews/Screenshot_20261221-210855-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210905.png",
+        "caption": "2Wire kumanda · yön ve medya tuşları",
+        "preview": "media/previews/Screenshot_20261221-210905-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210940.png",
+        "caption": "ElecHome nemlendirici · çalışma kontrolleri",
+        "preview": "media/previews/Screenshot_20261221-210940-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      },
+      {
+        "src": "Screenshot_20261221-210948.png",
+        "caption": "Kumanda kopyalama · USB alıcı, IR dosyası ve manuel oluşturma",
+        "preview": "media/previews/Screenshot_20261221-210948-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
+      }
+    ],
+    "iconSmall": "media/previews/evrensel-kumanda-icon-thumb1.webp",
+    "iconPreview": "media/previews/evrensel-kumanda-icon-fast1.webp"
+  },
+  {
     "id": "hologram",
     "name": "Altunkaynak Hologram",
     "desc": "Fotoğrafları, videoları ve üç boyutlu nesneleri fütüristik bir kontrol merkezinde keşfedin. Altunkaynak Hologram, hologram görünümlü 3B içerikleri canlı kamera veya stüdyo ön izlemesinde tek ekranda gösterir.",
