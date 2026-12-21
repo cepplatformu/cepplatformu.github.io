@@ -4,10 +4,12 @@ export const apps = [
     "name": "Altunkaynak Hologram",
     "desc": "Fotoğrafları, videoları ve üç boyutlu nesneleri fütüristik bir kontrol merkezinde keşfedin. Altunkaynak Hologram, hologram görünümlü 3B içerikleri canlı kamera veya stüdyo ön izlemesinde tek ekranda gösterir.",
     "compact": "Canlı kamera · 62 hazır 3B model · hologram stüdyosu",
-    "tag": "V1.1 · Test sürümü",
+    "tag": "V1.2 · Ücretsiz test",
     "category": "Kamera ve görüntü",
-    "icon": "hologram-icon.png",
-    "links": [],
+    "icon": "file_00000000e2c88210acd1c4f4d97b2f7f.png",
+    "links": [
+      ["test-apk", "download", "downloads/Altunkaynak-Hologram-1.2.apk", "Ücretsiz test APK indir"]
+    ],
     "features": [
       "Mavi ve altın hologram kontrol merkezi; bütün ana işlevler aynı ekranda.",
       "62 hazır stilize 3B model: insan ve robotlar, hayvanlar, gezegenler, araçlar, mimari yapılar ve geometrik nesneler.",
@@ -17,7 +19,7 @@ export const apps = [
       "Fotoğraf, video ve canlı saat hologramları; görüntüyü fotoğraf olarak kaydetme.",
       "Türkçe yazılı ve sesli yerel komutlar, cihazda kalıcı model ve medya koleksiyonu."
     ],
-    "featureNote": "Ekran görüntüleri 1.1 test sürümünden ve önceki ana ekran testinden alınmıştır. Uygulama fiziksel hologram üretmez; kamera veya ekran üzerinde 3B görselleştirme yapar. Hazır modeller stilize geometrilerdir; kamera performansı, model boyutu ve depolama cihaz kapasitesine bağlıdır. Yerel komut asistanı üretken yapay zekâ değildir. Genel satış ve APK dağıtımı henüz açılmamıştır.",
+    "featureNote": "Ekran görüntüleri 1.1 test sürümünden ve önceki ana ekran testinden alınmıştır. Uygulama fiziksel hologram üretmez; kamera veya ekran üzerinde 3B görselleştirme yapar. Hazır modeller stilize geometrilerdir; kamera performansı, model boyutu ve depolama cihaz kapasitesine bağlıdır. Yerel komut asistanı üretken yapay zekâ değildir. Yeni ikonlu 1.2 sürümü ücretsiz test APK’sı olarak sunulmaktadır. Genel satış henüz açılmamıştır.",
     "screenshots": [
       {
         "src": "Screenshot_20261221-161559.png",
@@ -69,8 +71,8 @@ export const apps = [
         "previewHeight": 889
       }
     ],
-    "iconSmall": "media/previews/hologram-icon-thumb1.webp",
-    "iconPreview": "media/previews/hologram-icon-fast1.webp"
+    "iconSmall": "media/previews/hologram-icon-thumb2.webp",
+    "iconPreview": "media/previews/hologram-icon-fast2.webp"
   },
   {
     "id": "hayalet-telefon",

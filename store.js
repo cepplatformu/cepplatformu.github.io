@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=fastmedia1';
+import {apps,mergeCatalog} from './store-catalog.js?v=holo12';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -131,13 +131,21 @@ function buildCommerce(a){
  for(const [key,,href,label] of a.links)if(['play-join','play-volunteer','play-code'].includes(key))extras.append(link(label,href));
  const site=el('section','purchase-panel');site.append(el('h3','','Cep Platformu · Siteden satın al'));
  if(sellable(a)){const p=products[id];site.append(el('div','price',price(a)),el('p','muted','Sürüm '+p.version+' · '+Math.round(p.sizeBytes/1024/1024*10)/10+' MB · '+p.compatibility),el('p','muted','Kartla güvenli ödeme; işlem doğrulandıktan sonra APK kütüphanenize eklenir.'),btn('Siteden satın al',()=>checkout(a),true))}
- else site.append(el('p','muted',blocked.has(id)?'Özel erişim ve dağıtım izinleri tamamlanmadan satışa açılmaz.':'Kartlı ödeme ve APK teslimatı hazırlığı sürüyor. Şu anda siteden tahsilat yapılamıyor.'),disabledButton(saleLabel(a)));
+ else site.append(el('p','muted',id==='hologram'?'Ücretsiz test sürümü yukarıdan indirilebilir. Genel satış henüz açılmadı.':blocked.has(id)?'Özel erişim ve dağıtım izinleri tamamlanmadan satışa açılmaz.':'Kartlı ödeme ve APK teslimatı hazırlığı sürüyor. Şu anda siteden tahsilat yapılamıyor.'),disabledButton(saleLabel(a)));
  const box=el('div','showcase-commerce');box.append(site,play);if(extras.children.length)box.append(extras);return box;
+}
+function buildPublicTest(a){
+ const item=a.links.find(l=>l[0]==='test-apk');
+ if(a.id!=='hologram'||!item||item[2]!=='downloads/Altunkaynak-Hologram-1.2.apk')return null;
+ const panel=el('section','purchase-panel');panel.append(el('h3','','Ücretsiz test sürümü'),el('p','muted','1.2 · Android 8.0 ve üzeri · 3,9 MB · Yeni uygulama ikonu'));
+ const download=link(item[3],item[2],true);download.download='Altunkaynak-Hologram-1.2.apk';download.setAttribute('aria-label','Altunkaynak Hologram 1.2 APK indir');
+ panel.append(download);return panel;
 }
 function openApp(id){
  const a=apps.find(x=>x.id===id);if(!a)return;selected=id;const u=new URL(location.href);u.searchParams.set('app',id);u.searchParams.delete('view');history.replaceState(null,'',u);const body=$('detailBody');body.replaceChildren();$('detailTitle').textContent=a.name;
  body.append(buildLargeIcon(a));
  const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
+ const publicTest=buildPublicTest(a);if(publicTest)body.append(publicTest);
  if(a.screenshots?.length)body.append(buildGallery(a));
 
  body.append(buildCommerce(a));
@@ -191,7 +199,7 @@ function startMediaCache(){
  if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.getRegistration().then(reg=>{
   const existing=reg?.active||reg?.waiting||reg?.installing;
   if(existing&&!new URL(existing.scriptURL).pathname.endsWith('/media-cache-sw.js'))return;
-  return navigator.serviceWorker.register('./media-cache-sw.js?v=fastmedia1',{scope:'./'});
+  return navigator.serviceWorker.register('./media-cache-sw.js?v=holo12',{scope:'./'});
  }).catch(()=>{});}
  const later=()=>{if('requestIdleCallback' in window)requestIdleCallback(preheatMedia,{timeout:1700});else setTimeout(preheatMedia,600)};
  if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
