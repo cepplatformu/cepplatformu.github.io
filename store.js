@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=gold19';
+import {apps,mergeCatalog} from './store-catalog.js?v=gold19shots';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};

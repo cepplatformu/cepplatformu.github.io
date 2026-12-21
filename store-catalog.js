@@ -380,19 +380,15 @@ export const apps = [
       "Üçlü arşiv ızgarasında görselleri büyütme, kaynak ve açıklamaları inceleme.",
       "Nostaljik fon müziği, dönen saat ve duygusal zaman geçişleri."
     ],
-    "featureNote": "Galerideki gerçek uygulama ekranları 1.8 sürümüne aittir; 1.9 yeni altın çerçeve ve kum saati ikonuyla güncellenmiştir. Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır.",
+    "featureNote": "Galerideki ana ekranlar 1.9 sürümüne, tarihî fotoğraf arşivi örnekleri önceki sürüme aittir. Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır.",
     "screenshots": [
       {
-        "src": "Screenshot_20261221-060041.png",
-        "caption": "Tarih Atlası · mekanik saat, tarih kolu ve yakınlaştırılmış güncel harita referansı"
+        "src": "Screenshot_20261221-063620.png",
+        "caption": "Altın Zaman Makinesi 1.9 · gerçek ana ekran, GPS ve yakınlaştırma (güncel referans)"
       },
       {
-        "src": "Screenshot_20261221-060101.png",
-        "caption": "Dünya görünümü · GPS konumu ve uzaklaştırma"
-      },
-      {
-        "src": "Screenshot_20261221-055858.png",
-        "caption": "1966 yılı seçimi · duygusal zaman geçişi (güncel referans görüntüsü)"
+        "src": "Screenshot_20261221-063627.png",
+        "caption": "Altın Zaman Makinesi 1.9 · 1868 yılı seçimi ve geçmişe dönüş animasyonu (güncel referans)"
       },
       {
         "src": "Screenshot_20261221-060130.png",
