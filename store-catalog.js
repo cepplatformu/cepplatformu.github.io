@@ -364,20 +364,45 @@ export const apps = [
   {
     "id": "zaman-makinesi",
     "name": "Zaman Makinesi",
-    "desc": "Bulunduğunuz yerin geçmişine açılan sanal bir pencere. Tarihsel harita ve fotoğraf arşivleriyle, zamanı geri sarıyormuş hissi uyandıran bir keşif deneyimi için geliştiriliyor.",
-    "compact": "Tarihsel harita ve fotoğraf yolculuğu",
+    "desc": "Bir zamanlar yaşanmış sokakların, unutulmuş anların ve tarihî görüntülerin izini sürün. Tarih Atlası tasarımı, döndürülebilen mekanik zaman kolu ve arşiv fotoğraflarıyla geçmişe duygusal bir yolculuğa çıkın.",
+    "compact": "Tarih Atlası · zamanda sanal keşif",
     "tag": "Geliştirme · Özel test",
     "icon": "zaman-makinesi-icon.png",
     "category": "Harita ve keşif",
     "links": [],
     "features": [
-      "İzin verildiğinde otomatik konum algılama ve yer seçimi.",
-      "Tarih seçimi ve zaman kadranıyla geçmişe doğru keşif.",
-      "Harita üzerinde yakınlaştırma, uzaklaştırma ve yön kontrolü.",
-      "Bulunabilen tarihsel uydu, harita ve arşiv fotoğraflarına erişim.",
-      "Tarihe göre fotoğraf galerisinin ve duygusal zaman geçişlerinin geliştirilmesi."
+      "İzin verildiğinde otomatik GPS konumu ve yer adıyla arama.",
+      "Parşömen dokulu Tarih Atlası tasarımı, büyük Roma rakamlı saat ve ahşap saplı mekanik zaman kolu.",
+      "1900, 1950, 1975, 1998 ve Bugün tarih kısayolları; takvimle ayrıntılı tarih seçimi.",
+      "Dört yönlü harita kolu, harita döndürme seçenekleri ve tırtıklı yakınlaştırma denetimi.",
+      "Erişilebilen tarihsel Landsat, NASA ve HD uydu arşivleri; arşiv bulunmadığında açıkça etiketlenen güncel referans.",
+      "Seçilen yıl ve güne ait dünya/yakın çevre fotoğrafları, tarihî olaylar ve eski haritalar için arama.",
+      "Üçlü arşiv ızgarasında görselleri büyütme, kaynak ve açıklama ayrıntılarını inceleme.",
+      "Nostaljik fon müziği, tarih değişirken hareketli saat ve duygusal geçiş animasyonları."
     ],
-    "featureNote": "Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır."
+    "featureNote": "Eski görüntülerin bulunabilirliği yer, tarih ve veri kaynağına göre değişir. Özel test ve ticari görüntü lisansları doğrulanana kadar satışa kapalıdır.",
+    "screenshots": [
+      {
+        "src": "Screenshot_20261221-060041.png",
+        "caption": "Tarih Atlası · mekanik saat, tarih kolu ve yakınlaştırılmış güncel harita referansı"
+      },
+      {
+        "src": "Screenshot_20261221-060101.png",
+        "caption": "Dünya görünümü · GPS konumu ve uzaklaştırma"
+      },
+      {
+        "src": "Screenshot_20261221-055858.png",
+        "caption": "1966 yılı seçimi · duygusal zaman geçişi (güncel referans görüntüsü)"
+      },
+      {
+        "src": "Screenshot_20261221-060130.png",
+        "caption": "1891 arşivi · üçlü fotoğraf ızgarası ve görsel ayrıntıları"
+      },
+      {
+        "src": "Screenshot_20261221-060124.png",
+        "caption": "1891 dünya arşivi · tarih ve içerik filtreleri"
+      }
+    ]
   }
 ];
 
