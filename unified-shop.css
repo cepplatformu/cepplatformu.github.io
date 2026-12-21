@@ -154,3 +154,19 @@ main.shell>.hero .hero-visual{height:145px}
  #details .showcase-media{grid-template-columns:minmax(92px,42%) minmax(0,1fr);gap:6px}
  #details .showcase-media .shot-rail .shot-tile{flex-basis:100px}
 }
+
+/* All app details: icon first, full-width horizontally scrollable screenshot row. */
+#details #detailBody>.showcase-icon{width:min(168px,58%);margin:0 auto 15px}
+#details #detailBody>.showcase-icon .showcase-icon-link{border-radius:19px}
+#details #detailBody>.showcase-icon .showcase-icon-image{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#details #detailBody>.showcase-icon .showcase-icon-caption{margin:6px 0 0}
+#details .shot-gallery{width:100%;box-sizing:border-box;overflow:hidden}
+#details .shot-rail{width:100%;min-width:0;box-sizing:border-box;gap:10px;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#8aaaca #e0eaf4;touch-action:pan-x pan-y}
+#details .shot-rail::-webkit-scrollbar{height:5px}
+#details .shot-rail::-webkit-scrollbar-thumb{background:#93b2ce;border-radius:10px}
+#details .shot-rail .shot-tile{flex:0 0 clamp(128px,35vw,176px)}
+#details .shot-rail .shot-preview{height:clamp(240px,65vw,350px);width:100%;object-fit:contain}
+#details .shot-arrow:disabled{opacity:.45;box-shadow:none!important}
+#details .showcase-commerce{display:contents}
+.unified-shop .appicon.image-unavailable,.shop-detail .appicon.image-unavailable{object-fit:contain;background:#edf3fa;color:#31546d;font-size:10px}
+@media(max-width:350px){#details #detailBody>.showcase-icon{width:min(142px,52%)}#details .shot-rail .shot-tile{flex-basis:118px}#details .shot-rail .shot-preview{height:236px}}

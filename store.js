@@ -1,10 +1,17 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=hologram11';
+import {apps,mergeCatalog} from './store-catalog.js?v=fastmedia1';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const btn=(label,fn,primary=false)=>{const n=el('button','btn'+(primary?' primary':''),label);n.type='button';n.onclick=fn;return n};
 const link=(label,href,primary=false)=>{const n=el('a','btn'+(primary?' primary':''),label);n.href=href;return n};
-const icon=a=>{const i=el('img','appicon');i.src=a.icon;i.alt='';i.loading='lazy';i.onerror=()=>{i.onerror=null;i.src='file_0000000015e082109133315a9b829206.png'};return i};
+const icon=(a,large=false)=>{
+ const i=el('img','appicon');i.alt=a.name+' uygulama ikonu';i.loading='eager';i.decoding='async';i.width=large?320:144;i.height=large?320:144;
+ const optimized=large?(a.iconPreview||a.icon):(a.iconSmall||a.iconPreview||a.icon);
+ // A network failure must never show another application's icon.
+ i.onerror=()=>{if(i.getAttribute('src')!==a.icon){i.src=a.icon}else{i.onerror=null;i.removeAttribute('src');i.classList.add('image-unavailable')}};
+ if(optimized)i.src=optimized;else i.classList.add('image-unavailable');
+ return i;
+};
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
 const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram']);
@@ -16,11 +23,16 @@ const openPlay=a=>{const l=playLink(a);if(!l)return disabledButton('Google Play 
 const saleLabel=a=>blocked.has(a.id)?'Site satışı · Kapalı':'Site satışı · Yakında';
 function renderCategories(){const cat=['Tümü',...new Set(apps.map(a=>a.category))];$('categories').replaceChildren();for(const c of cat){const b=el('button','chip'+(c===category?' active':''),c);b.type='button';b.onclick=()=>{category=c;for(const x of $('categories').children)x.classList.toggle('active',x.textContent===c);render()};$('categories').append(b)}}renderCategories();
 function toggleFavorite(id,b){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem('cep-shop-favorites',JSON.stringify([...favorites]))}catch{}b.setAttribute('aria-pressed',String(favorites.has(id)));b.textContent=favorites.has(id)?'♥':'♡';if(favOnly)render()}
+let catalogSignature='';
 function render(){
  let list=apps.filter(a=>(category==='Tümü'||a.category===category)&&(!favOnly||favorites.has(a.id))&&[a.name,a.desc,a.category,...a.features].join(' ').toLocaleLowerCase('tr').includes($('search').value.trim().toLocaleLowerCase('tr')));
  if($('sort').value==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
  if($('sort').value==='sale')list.sort((a,b)=>Number(sellable(b))-Number(sellable(a)));
- $('catalogCount').textContent=list.length+' uygulama';$('catalog').replaceChildren();
+ $('catalogCount').textContent=list.length+' uygulama';
+ // Firebase/catalog refreshes that change no visible card do not redraw images.
+ const signature=JSON.stringify(list.map(a=>[a.id,a.name,a.compact,a.tag,a.iconSmall||a.icon,a.links,a.screenshots?.length,sellable(a),sellable(a)?price(a):'',favorites.has(a.id)]));
+ if(signature===catalogSignature)return;catalogSignature=signature;
+ $('catalog').replaceChildren();
  for(const a of list){
   const card=el('article','card'),top=el('div','card-top'),f=el('button','fav',favorites.has(a.id)?'♥':'♡');f.type='button';f.setAttribute('aria-label',a.name+' favori');f.setAttribute('aria-pressed',String(favorites.has(a.id)));f.onclick=()=>toggleFavorite(a.id,f);top.append(icon(a),f);
   const title=el('button','app-name',a.name);title.type='button';title.onclick=()=>openApp(a.id);
@@ -35,10 +47,8 @@ function render(){
  if(!list.length)$('catalog').append(el('div','empty','Aramanıza uygun uygulama bulunamadı.'));
 }
 function message(target,t,error=false){const n=el('div','notice'+(error?' error':''),t);target.append(n);return n}
-// Only load small pre-rendered previews when a visitor opens a gallery.
-let previewPromise;
-function getPreviews(){return previewPromise??=import('./store-thumbnails.js?v=1').then(m=>m.previews).catch(()=>({}))}
-let viewerApp=null,viewerIndex=0,viewerZoom=false;
+// Each image has a synchronous, versioned, locally hosted preview; no delayed gallery module.
+let viewerApp=null,viewerIndex=0,viewerZoom=false,viewerKey='',viewerGeneration=0;
 const viewer=$('screenshotViewer');
 function showScreenshot(a,index){
  viewerApp=a;viewerIndex=index;viewerZoom=false;renderScreenshot();
@@ -56,7 +66,19 @@ function renderScreenshot(){
  $('viewerZoom').textContent=viewerZoom?'Ekrana sığdır':'Büyüt';
  $('viewerZoom').setAttribute('aria-pressed',String(viewerZoom));
  stage.classList.toggle('zoomed',viewerZoom);stage.scrollTop=0;stage.scrollLeft=0;
- if(img.getAttribute('src')!==shot.src){img.src=shot.src;img.alt=viewerApp.name+' — '+shot.caption}
+ const key=viewerApp.id+':'+viewerIndex;
+ if(key!==viewerKey){
+  viewerKey=key;const generation=++viewerGeneration;
+  img.alt=viewerApp.name+' — '+shot.caption;img.decoding='async';img.loading='eager';
+  img.onerror=()=>{if(img.getAttribute('src')!==shot.src)img.src=shot.src;else img.onerror=null};
+  // Display the preview immediately, then upgrade only the currently selected image.
+  img.src=shot.preview||shot.src;
+  if(shot.preview&&shot.preview!==shot.src){
+   const full=new Image();full.decoding='async';
+   full.onload=()=>{if(viewerApp&&viewerGeneration===generation&&viewerKey===key){img.onerror=null;img.src=shot.src}};
+   full.src=shot.src;
+  }
+ }
  $('viewerOriginal').href=shot.src;
 }
 function moveScreenshot(delta){
@@ -69,38 +91,38 @@ $('viewerNext').onclick=()=>moveScreenshot(1);
 $('viewerClose').onclick=()=>viewer.close();
 $('viewerZoom').onclick=()=>{viewerZoom=!viewerZoom;renderScreenshot()};
 viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();moveScreenshot(-1)}else if(e.key==='ArrowRight'){e.preventDefault();moveScreenshot(1)}});
-viewer.addEventListener('close',()=>{viewerApp=null;$('viewerImage').removeAttribute('src')});
+viewer.addEventListener('close',()=>{viewerApp=null;viewerKey='';viewerGeneration++;$('viewerImage').onerror=null;$('viewerImage').removeAttribute('src')});
 function buildLargeIcon(a){
  const figure=el('figure','showcase-icon');
- const img=icon(a);img.classList.add('showcase-icon-image');img.alt=a.name+' uygulama ikonu';
+ const img=icon(a,true);img.classList.add('showcase-icon-image');img.alt=a.name+' uygulama ikonu';
  const full=el('a','showcase-icon-link');full.href=a.icon;full.target='_blank';full.rel='noopener';full.setAttribute('aria-label',a.name+' ikonunu tam boy aç');full.append(img);
  figure.append(full,el('figcaption','showcase-icon-caption','Uygulama ikonu'));
  return figure;
 }
 function buildGallery(a){
  const gallery=el('section','shot-gallery'),heading=el('div','shot-heading'),words=el('div'),controls=el('div','shot-controls');
- words.append(el('h3','','Ekran görüntüleri'),el('p','muted',a.screenshots.length+' görsel · Kaydırın, dokunarak büyütün'));
+ words.append(el('h3','','Ekran görüntüleri'),el('p','muted',a.screenshots.length+' görsel · '+(a.screenshots.length>1?'Sağa/sola kaydırın, dokunup büyütün':'Dokunarak büyütün')));
  heading.append(words,controls);
- const rail=el('div','shot-rail');rail.setAttribute('aria-label',a.name+' ekran görüntüleri');
- let imgs=[];
+ const rail=el('div','shot-rail');rail.setAttribute('aria-label',a.name+' ekran görüntüleri; yatay kaydır');
  for(const [i,shot] of a.screenshots.entries()){
   const tile=el('button','shot-tile');tile.type='button';tile.setAttribute('aria-label',shot.caption+' — büyük görüntü');
-  const img=el('img','shot-preview');img.alt=shot.caption;img.width=240;img.height=534;img.decoding='async';img.loading='lazy';
-  tile.append(img,el('span','shot-caption',shot.caption));
-  tile.onclick=()=>showScreenshot(a,i);imgs.push([img,shot.src]);rail.append(tile);
+  const img=el('img','shot-preview');img.alt=shot.caption;img.width=shot.previewWidth||400;img.height=shot.previewHeight||890;img.decoding='async';img.loading='eager';img.fetchPriority=i<2?'high':'auto';
+  img.onerror=()=>{if(img.getAttribute('src')!==shot.src)img.src=shot.src;else img.onerror=null};
+  img.src=shot.preview||shot.src;
+  tile.append(img,el('span','shot-caption',shot.caption));tile.onclick=()=>showScreenshot(a,i);rail.append(tile);
  }
- const go=dir=>rail.scrollBy({left:dir*Math.max(140,rail.clientWidth*.75),behavior:'smooth'});
- if(a.screenshots.length>1){for(const [dir,label] of [[-1,'Önceki görseller'],[1,'Sonraki görseller']]){const b=el('button','shot-arrow',dir===-1?'‹':'›');b.type='button';b.setAttribute('aria-label',label);b.onclick=()=>go(dir);controls.append(b)}}
- const layout=el('div','showcase-media');layout.append(buildLargeIcon(a),rail);
- gallery.append(heading,layout);
- getPreviews().then(map=>{if(!gallery.isConnected)return;for(const [img,path] of imgs)img.src=map[path]||path});
+ const go=dir=>rail.scrollBy({left:dir*Math.max(140,rail.clientWidth*.82),behavior:'smooth'});
+ if(a.screenshots.length>1){
+  const arrows=[];
+  for(const [dir,label] of [[-1,'Önceki görseller'],[1,'Sonraki görseller']]){const b=el('button','shot-arrow',dir===-1?'‹':'›');b.type='button';b.setAttribute('aria-label',label);b.onclick=()=>go(dir);controls.append(b);arrows.push(b)}
+  const update=()=>{arrows[0].disabled=rail.scrollLeft<=2;arrows[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2};
+  rail.addEventListener('scroll',update,{passive:true});requestAnimationFrame(update);
+ }
+ gallery.append(heading,rail);
  return gallery;
 }
-function openApp(id){
- const a=apps.find(x=>x.id===id);if(!a)return;selected=id;const u=new URL(location.href);u.searchParams.set('app',id);u.searchParams.delete('view');history.replaceState(null,'',u);const body=$('detailBody');body.replaceChildren();$('detailTitle').textContent=a.name;
- const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
- if(a.screenshots?.length)body.append(buildGallery(a));
- else {const artwork=el('section','shot-gallery showcase-only');artwork.append(buildLargeIcon(a));body.append(artwork)}
+function buildCommerce(a){
+ const id=a.id;
  const play=el('section','purchase-panel');play.append(el('h3','','Google Play'));
  const pl=playLink(a);
  if(pl){play.append(el('p','muted',a.tag.includes('Kapalı test')?'Kapalı test: yalnızca yetkili Google hesapları erişebilir. Fiyat ve yayın durumu Google Play’de gösterilir.':'Fiyat ve yayın durumu Google Play’de gösterilir.'),openPlay(a));}
@@ -110,8 +132,15 @@ function openApp(id){
  const site=el('section','purchase-panel');site.append(el('h3','','Cep Platformu · Siteden satın al'));
  if(sellable(a)){const p=products[id];site.append(el('div','price',price(a)),el('p','muted','Sürüm '+p.version+' · '+Math.round(p.sizeBytes/1024/1024*10)/10+' MB · '+p.compatibility),el('p','muted','Kartla güvenli ödeme; işlem doğrulandıktan sonra APK kütüphanenize eklenir.'),btn('Siteden satın al',()=>checkout(a),true))}
  else site.append(el('p','muted',blocked.has(id)?'Özel erişim ve dağıtım izinleri tamamlanmadan satışa açılmaz.':'Kartlı ödeme ve APK teslimatı hazırlığı sürüyor. Şu anda siteden tahsilat yapılamıyor.'),disabledButton(saleLabel(a)));
- body.append(site,play);
- if(extras.children.length)body.append(extras);
+ const box=el('div','showcase-commerce');box.append(site,play);if(extras.children.length)box.append(extras);return box;
+}
+function openApp(id){
+ const a=apps.find(x=>x.id===id);if(!a)return;selected=id;const u=new URL(location.href);u.searchParams.set('app',id);u.searchParams.delete('view');history.replaceState(null,'',u);const body=$('detailBody');body.replaceChildren();$('detailTitle').textContent=a.name;
+ body.append(buildLargeIcon(a));
+ const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
+ if(a.screenshots?.length)body.append(buildGallery(a));
+
+ body.append(buildCommerce(a));
  body.append(el('h3','feature-heading','Öne çıkan özellikler'));
  const ul=el('ul','featurelist showcase-features');for(const x of a.features)ul.append(el('li','',x));body.append(ul);
  if(a.featureNote)body.append(el('p','feature-note',a.featureNote));
@@ -146,4 +175,27 @@ async function showLibrary(){
 function showView(v){view=v;$('browseView').hidden=v!=='browse';$('libraryView').hidden=v!=='library';$('browseNav').classList.toggle('active',v==='browse');$('libraryNav').classList.toggle('active',v==='library');$('browseNav').setAttribute('aria-pressed',String(v==='browse'));$('libraryNav').setAttribute('aria-pressed',String(v==='library'));const u=new URL(location.href);u.searchParams.delete('app');if(v==='library')u.searchParams.set('view','library');else u.searchParams.delete('view');history.replaceState(null,'',u);if(v==='library')showLibrary();$('uygulamalar').scrollIntoView({block:'start',behavior:'instant'})}
 document.querySelectorAll('a[href="#uygulamalar"]').forEach(a=>a.addEventListener('click',()=>{if(view==='library')showView('browse')}));$('browseNav').onclick=()=>showView('browse');$('libraryNav').onclick=()=>showView('library');$('refreshLibrary').onclick=showLibrary;$('search').oninput=render;$('sort').onchange=render;$('favorites').onclick=()=>{favOnly=!favOnly;$('favorites').setAttribute('aria-pressed',String(favOnly));$('favorites').classList.toggle('primary',favOnly);render()};$('closeDetail').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{selected=null;const u=new URL(location.href);u.searchParams.delete('app');history.replaceState(null,'',u)});
 const params=new URLSearchParams(location.search);let viaDeepLink=!!params.get('app');$('details').addEventListener('close',()=>{viaDeepLink=false});render();if(params.get('view')==='library')showView('library');else if(params.get('app'))openApp(params.get('app'));
-(async()=>{try{api=await import('./store-api.js');api.listenAuth(u=>{user=u&&!u.isAnonymous?u:null;$('adminNav').hidden=!api.isAdmin(u);if(view==='library')showLibrary()});const [c,p,managed]=await Promise.all([api.settings(),api.products(),api.publicCatalog()]);config=c;products=p;mergeCatalog(managed);renderCategories();$('shopStatus').textContent=apps.some(sellable)?'Satışa açık uygulamalarda ödeme ve indirme hakkı Cep Mağaza hesabınızla yönetilir.':'Google Play üzerinden mevcut uygulamalara ulaşabilirsiniz. Site üzerinden kartlı satış henüz etkin değil.';render();if(selected)openApp(selected);else if(viaDeepLink&&apps.some(a=>a.id===params.get('app'))&&!$('details').open)openApp(params.get('app'))}catch(e){$('shopStatus').textContent='Site üzerinden kartlı satış henüz etkin değil. Google Play bağlantıları kullanılabilir.';if(view==='library')showLibrary()}})();
+(async()=>{try{api=await import('./store-api.js');api.listenAuth(u=>{user=u&&!u.isAnonymous?u:null;$('adminNav').hidden=!api.isAdmin(u);if(view==='library')showLibrary()});const [c,p,managed]=await Promise.all([api.settings(),api.products(),api.publicCatalog()]);config=c;products=p;mergeCatalog(managed);renderCategories();$('shopStatus').textContent=apps.some(sellable)?'Satışa açık uygulamalarda ödeme ve indirme hakkı Cep Mağaza hesabınızla yönetilir.':'Google Play üzerinden mevcut uygulamalara ulaşabilirsiniz. Site üzerinden kartlı satış henüz etkin değil.';render();if(selected){const a=apps.find(x=>x.id===selected),old=$('detailBody').querySelector('.showcase-commerce');if(a&&old)old.replaceWith(buildCommerce(a))}else if(viaDeepLink&&apps.some(a=>a.id===params.get('app'))&&!$('details').open)openApp(params.get('app'))}catch(e){$('shopStatus').textContent='Site üzerinden kartlı satış henüz etkin değil. Google Play bağlantıları kullanılabilir.';if(view==='library')showLibrary()}})();
+
+// Small, immutable media only. Keep the catalogue and full-size images outside the worker cache.
+const warmMedia=["media/previews/hologram-icon-fast1.webp","media/previews/file_000000006dc4821291b965c37e55d63a-fast1.webp","media/previews/file_00000000c458820aad5d0e740c1909f7-fast1.webp","media/previews/file_00000000a5d8820ab973e0b9b65d740d-fast1.webp","media/previews/file_00000000f288820a939b2b05ea4e6328-fast1.webp","media/previews/file_00000000a200821094290b21e4aefd8a-fast1.webp","media/previews/file_000000008780820a8f79f54ab579030e-fast1.webp","media/previews/file_0000000093d48210ac5a796b192c9309-fast1.webp","media/previews/file_00000000e538820a9c8fe28fede3588e-fast1.webp","media/previews/file_00000000027882108d6bd79e9d33aa92-fast1.webp","media/previews/altunkaynak-ailesi-icon-fast1.webp","media/previews/file_00000000a5948246b3425bb1e79f3623-fast1.webp","media/previews/Screenshot_20261221-161559-fast1.webp","media/previews/Screenshot_20261221-134437-fast1.webp","media/previews/Screenshot_20261220-232009-fast1.webp","media/previews/Screenshot_20261220-231805-fast1.webp","media/previews/Screenshot_20261220-231942-fast1.webp","media/previews/Screenshot_20261220-231926-fast1.webp","media/previews/Screenshot_20261220-231430-fast1.webp","media/previews/Screenshot_20261220-231325-fast1.webp","media/previews/Screenshot_20261220-231710-fast1.webp","media/previews/Screenshot_20261221-063620-fast1.webp","media/previews/Screenshot_20261221-161544-fast1.webp","media/previews/Screenshot_20261221-161610-fast1.webp","media/previews/Screenshot_20261221-161605-fast1.webp","media/previews/Screenshot_20261221-161617-fast1.webp","media/previews/Screenshot_20261221-161621-fast1.webp","media/previews/Screenshot_20261221-151432-fast1.webp","media/previews/Screenshot_20261221-134443-fast1.webp","media/previews/Screenshot_20261221-134500-fast1.webp","media/previews/Screenshot_20261221-134506-fast1.webp","media/previews/Screenshot_20261221-134513-fast1.webp","media/previews/Screenshot_20261221-134517-fast1.webp","media/previews/Screenshot_20261221-134521-fast1.webp","media/previews/Screenshot_20261221-134039-fast1.webp","media/previews/Screenshot_20261220-232016-fast1.webp","media/previews/Screenshot_20261220-232028-fast1.webp","media/previews/Screenshot_20261220-232037-fast1.webp","media/previews/Screenshot_20261220-232041-fast1.webp","media/previews/Screenshot_20261220-232046-fast1.webp","media/previews/Screenshot_20261220-232051-fast1.webp","media/previews/Screenshot_20261220-232107-fast1.webp","media/previews/Screenshot_20261220-232132-fast1.webp","media/previews/Screenshot_20261220-231815-fast1.webp","media/previews/Screenshot_20261220-231449-fast1.webp","media/previews/Screenshot_20261220-231554-fast1.webp","media/previews/Screenshot_20261220-231617-fast1.webp","media/previews/Screenshot_20261220-231629-fast1.webp","media/previews/Screenshot_20261220-231653-fast1.webp","media/previews/Screenshot_20261220-231329-fast1.webp","media/previews/Screenshot_20261220-231343-fast1.webp","media/previews/Screenshot_20261220-231351-fast1.webp","media/previews/Screenshot_20261221-063627-fast1.webp","media/previews/Screenshot_20261221-060130-fast1.webp","media/previews/Screenshot_20261221-060124-fast1.webp"];
+let mediaWarmStarted=false;
+function preheatMedia(){
+ if(mediaWarmStarted)return;mediaWarmStarted=true;
+ const restricted=navigator.connection&&(navigator.connection.saveData||['slow-2g','2g'].includes(navigator.connection.effectiveType));
+ const urls=restricted?warmMedia.slice(0,22):warmMedia;
+ let cursor=0;function next(){if(cursor>=urls.length)return;const img=new Image();img.fetchPriority='low';img.decoding='async';img.onload=img.onerror=next;img.src=urls[cursor++]}
+ for(let i=0;i<3;i++)next();
+}
+function startMediaCache(){
+ if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.getRegistration().then(reg=>{
+  const existing=reg?.active||reg?.waiting||reg?.installing;
+  if(existing&&!new URL(existing.scriptURL).pathname.endsWith('/media-cache-sw.js'))return;
+  return navigator.serviceWorker.register('./media-cache-sw.js?v=fastmedia1',{scope:'./'});
+ }).catch(()=>{});}
+ const later=()=>{if('requestIdleCallback' in window)requestIdleCallback(preheatMedia,{timeout:1700});else setTimeout(preheatMedia,600)};
+ if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
+ // Start even if an unrelated third-party request delays window.load.
+ setTimeout(()=>{if(document.readyState!=='complete')later()},1800);
+}
+startMediaCache();

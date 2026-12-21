@@ -21,33 +21,56 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261221-161559.png",
-        "caption": "Hologram 1.1 · özgün kontrol merkezi"
+        "caption": "Hologram 1.1 · özgün kontrol merkezi",
+        "preview": "media/previews/Screenshot_20261221-161559-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-161544.png",
-        "caption": "Canlı kamera üzerinde 3B cami hologramı"
+        "caption": "Canlı kamera üzerinde 3B cami hologramı",
+        "preview": "media/previews/Screenshot_20261221-161544-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-161610.png",
-        "caption": "62 hazır model · katalog ve içe aktarma"
+        "caption": "62 hazır model · katalog ve içe aktarma",
+        "preview": "media/previews/Screenshot_20261221-161610-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-161605.png",
-        "caption": "Fotoğraf, video ve saat hologramları"
+        "caption": "Fotoğraf, video ve saat hologramları",
+        "preview": "media/previews/Screenshot_20261221-161605-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-161617.png",
-        "caption": "Türkçe yerel komut asistanı"
+        "caption": "Türkçe yerel komut asistanı",
+        "preview": "media/previews/Screenshot_20261221-161617-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-161621.png",
-        "caption": "Kamera, koleksiyon ve hologram araçları"
+        "caption": "Kamera, koleksiyon ve hologram araçları",
+        "preview": "media/previews/Screenshot_20261221-161621-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-151432.png",
-        "caption": "Önceki ana ekran test görüntüsü"
+        "caption": "Önceki ana ekran test görüntüsü",
+        "preview": "media/previews/Screenshot_20261221-151432-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/hologram-icon-thumb1.webp",
+    "iconPreview": "media/previews/hologram-icon-fast1.webp"
   },
   {
     "id": "hayalet-telefon",
@@ -71,37 +94,63 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261221-134437.png",
-        "caption": "Canlı kontrol · zafer işareti"
+        "caption": "Canlı kontrol · zafer işareti",
+        "preview": "media/previews/Screenshot_20261221-134437-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134443.png",
-        "caption": "Kontrol etkin · el algılama"
+        "caption": "Kontrol etkin · el algılama",
+        "preview": "media/previews/Screenshot_20261221-134443-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134500.png",
-        "caption": "Başparmak yukarı · canlı algılama"
+        "caption": "Başparmak yukarı · canlı algılama",
+        "preview": "media/previews/Screenshot_20261221-134500-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134506.png",
-        "caption": "Kontrol ayarları ve eğitim modu"
+        "caption": "Kontrol ayarları ve eğitim modu",
+        "preview": "media/previews/Screenshot_20261221-134506-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134513.png",
-        "caption": "Hareket kütüphanesi · el işaretleri"
+        "caption": "Hareket kütüphanesi · el işaretleri",
+        "preview": "media/previews/Screenshot_20261221-134513-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134517.png",
-        "caption": "Hareket kütüphanesi · yön hareketleri"
+        "caption": "Hareket kütüphanesi · yön hareketleri",
+        "preview": "media/previews/Screenshot_20261221-134517-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134521.png",
-        "caption": "El hareketleri ve telefon sensörleri"
+        "caption": "El hareketleri ve telefon sensörleri",
+        "preview": "media/previews/Screenshot_20261221-134521-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-134039.png",
-        "caption": "Önceki test ekranı · zafer işareti"
+        "caption": "Önceki test ekranı · zafer işareti",
+        "preview": "media/previews/Screenshot_20261221-134039-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_000000006dc4821291b965c37e55d63a-thumb1.webp",
+    "iconPreview": "media/previews/file_000000006dc4821291b965c37e55d63a-fast1.webp"
   },
   {
     "name": "Navigasyon",
@@ -127,41 +176,70 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-232009.png",
-        "caption": "3B şehir haritası ve konum"
+        "caption": "3B şehir haritası ve konum",
+        "preview": "media/previews/Screenshot_20261220-232009-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232016.png",
-        "caption": "Direksiyon modu · sokak ön izlemesi"
+        "caption": "Direksiyon modu · sokak ön izlemesi",
+        "preview": "media/previews/Screenshot_20261220-232016-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232028.png",
-        "caption": "Sürüş simülasyonu · yol yönlendirmeleri"
+        "caption": "Sürüş simülasyonu · yol yönlendirmeleri",
+        "preview": "media/previews/Screenshot_20261220-232028-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232037.png",
-        "caption": "Sürüş ve GPS ayarları"
+        "caption": "Sürüş ve GPS ayarları",
+        "preview": "media/previews/Screenshot_20261220-232037-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232041.png",
-        "caption": "Navigasyon kontrol merkezi"
+        "caption": "Navigasyon kontrol merkezi",
+        "preview": "media/previews/Screenshot_20261220-232041-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232046.png",
-        "caption": "Sokak, 3B şehir, uydu ve arazi katmanları"
+        "caption": "Sokak, 3B şehir, uydu ve arazi katmanları",
+        "preview": "media/previews/Screenshot_20261220-232046-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232051.png",
-        "caption": "Yaya, bisiklet, trafik ve arşiv haritaları"
+        "caption": "Yaya, bisiklet, trafik ve arşiv haritaları",
+        "preview": "media/previews/Screenshot_20261220-232051-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232107.png",
-        "caption": "Rota oluşturma ve hedef arama"
+        "caption": "Rota oluşturma ve hedef arama",
+        "preview": "media/previews/Screenshot_20261220-232107-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-232132.png",
-        "caption": "Harita noktasına ait rota ve kayıt seçenekleri"
+        "caption": "Harita noktasına ait rota ve kayıt seçenekleri",
+        "preview": "media/previews/Screenshot_20261220-232132-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000c458820aad5d0e740c1909f7-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000c458820aad5d0e740c1909f7-fast1.webp"
   },
   {
     "name": "Gece Görüşü",
@@ -209,13 +287,21 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231805.png",
-        "caption": "Gri gece görüşü · canlı şehir görüntüsü"
+        "caption": "Gri gece görüşü · canlı şehir görüntüsü",
+        "preview": "media/previews/Screenshot_20261220-231805-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231815.png",
-        "caption": "Yeşil gece görüşü · canlı kamera"
+        "caption": "Yeşil gece görüşü · canlı kamera",
+        "preview": "media/previews/Screenshot_20261220-231815-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000a5d8820ab973e0b9b65d740d-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000a5d8820ab973e0b9b65d740d-fast1.webp"
   },
   {
     "name": "Süper Kulak",
@@ -263,9 +349,14 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231942.png",
-        "caption": "Süper Kulak · dinleme ve ses gücü kontrolü"
+        "caption": "Süper Kulak · dinleme ve ses gücü kontrolü",
+        "preview": "media/previews/Screenshot_20261220-231942-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000f288820a939b2b05ea4e6328-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000f288820a939b2b05ea4e6328-fast1.webp"
   },
   {
     "id": "super-tarayici",
@@ -309,9 +400,14 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231926.png",
-        "caption": "Canlı kamera · yapay zekâ tarafından görüntü açıklaması"
+        "caption": "Canlı kamera · yapay zekâ tarafından görüntü açıklaması",
+        "preview": "media/previews/Screenshot_20261220-231926-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000a200821094290b21e4aefd8a-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000a200821094290b21e4aefd8a-fast1.webp"
   },
   {
     "name": "Teleskop",
@@ -334,29 +430,49 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231430.png",
-        "caption": "Ana kamera · 1,0× geniş görüntü"
+        "caption": "Ana kamera · 1,0× geniş görüntü",
+        "preview": "media/previews/Screenshot_20261220-231430-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231449.png",
-        "caption": "Ana kamera · 12,5× dijital yakınlaştırma"
+        "caption": "Ana kamera · 12,5× dijital yakınlaştırma",
+        "preview": "media/previews/Screenshot_20261220-231449-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231554.png",
-        "caption": "Ana kamera · 20,5× dijital yakınlaştırma"
+        "caption": "Ana kamera · 20,5× dijital yakınlaştırma",
+        "preview": "media/previews/Screenshot_20261220-231554-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231617.png",
-        "caption": "Ana kamera · gece şehir manzarası"
+        "caption": "Ana kamera · gece şehir manzarası",
+        "preview": "media/previews/Screenshot_20261220-231617-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231629.png",
-        "caption": "Gece görüş kamerası · 1,0×"
+        "caption": "Gece görüş kamerası · 1,0×",
+        "preview": "media/previews/Screenshot_20261220-231629-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231653.png",
-        "caption": "Gece görüş kamerası · 19,1×"
+        "caption": "Gece görüş kamerası · 19,1×",
+        "preview": "media/previews/Screenshot_20261220-231653-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_000000008780820a8f79f54ab579030e-thumb1.webp",
+    "iconPreview": "media/previews/file_000000008780820a8f79f54ab579030e-fast1.webp"
   },
   {
     "name": "Termal Kamera",
@@ -380,21 +496,35 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231325.png",
-        "caption": "Thermal Pro · tasarım ön izlemesi"
+        "caption": "Thermal Pro · tasarım ön izlemesi",
+        "preview": "media/previews/Screenshot_20261220-231325-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231329.png",
-        "caption": "Beyaz HD · demo palet ayarları"
+        "caption": "Beyaz HD · demo palet ayarları",
+        "preview": "media/previews/Screenshot_20261220-231329-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231343.png",
-        "caption": "Birleşik kamera paneli · demo"
+        "caption": "Birleşik kamera paneli · demo",
+        "preview": "media/previews/Screenshot_20261220-231343-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261220-231351.png",
-        "caption": "Altın Gece · demo renk ve efekt ayarları"
+        "caption": "Altın Gece · demo renk ve efekt ayarları",
+        "preview": "media/previews/Screenshot_20261220-231351-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_0000000093d48210ac5a796b192c9309-thumb1.webp",
+    "iconPreview": "media/previews/file_0000000093d48210ac5a796b192c9309-fast1.webp"
   },
   {
     "id": "metal-dedektoru",
@@ -417,9 +547,14 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261220-231710.png",
-        "caption": "Metal Dedektörü v1.9 · manyetik alan ve hassasiyet"
+        "caption": "Metal Dedektörü v1.9 · manyetik alan ve hassasiyet",
+        "preview": "media/previews/Screenshot_20261220-231710-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000e538820a9c8fe28fede3588e-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000e538820a9c8fe28fede3588e-fast1.webp"
   },
   {
     "name": "Süper Bulut",
@@ -436,7 +571,9 @@ export const apps = [
       "Servis izinleriyle fotoğraf ve dosya erişimi; çevrimdışı erişim geliştirme hedefi."
     ],
     "category": "Üretkenlik",
-    "featureNote": "Geliştirme aşamasındadır; servislerin tamamında çalıştığı veya sınırsız depolama sunduğu garanti edilmez."
+    "featureNote": "Geliştirme aşamasındadır; servislerin tamamında çalıştığı veya sınırsız depolama sunduğu garanti edilmez.",
+    "iconSmall": "media/previews/file_00000000027882108d6bd79e9d33aa92-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000027882108d6bd79e9d33aa92-fast1.webp"
   },
   {
     "name": "Altunkaynak Ailesi",
@@ -463,7 +600,9 @@ export const apps = [
       "Aile arşivinden bağımsız örnek alanı hazırlığı."
     ],
     "category": "Özel uygulamalar",
-    "featureNote": "Gerçek aile verileri özel kalır. Aile üyeliği ve doğrulama gerekir; genel satış ve demo dağıtımı henüz açık değildir."
+    "featureNote": "Gerçek aile verileri özel kalır. Aile üyeliği ve doğrulama gerekir; genel satış ve demo dağıtımı henüz açık değildir.",
+    "iconSmall": "media/previews/altunkaynak-ailesi-icon-thumb1.webp",
+    "iconPreview": "media/previews/altunkaynak-ailesi-icon-fast1.webp"
   },
   {
     "id": "zaman-makinesi",
@@ -488,21 +627,35 @@ export const apps = [
     "screenshots": [
       {
         "src": "Screenshot_20261221-063620.png",
-        "caption": "Altın Zaman Makinesi 1.9 · gerçek ana ekran, GPS ve yakınlaştırma (güncel referans)"
+        "caption": "Altın Zaman Makinesi 1.9 · gerçek ana ekran, GPS ve yakınlaştırma (güncel referans)",
+        "preview": "media/previews/Screenshot_20261221-063620-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-063627.png",
-        "caption": "Altın Zaman Makinesi 1.9 · 1868 yılı seçimi ve geçmişe dönüş animasyonu (güncel referans)"
+        "caption": "Altın Zaman Makinesi 1.9 · 1868 yılı seçimi ve geçmişe dönüş animasyonu (güncel referans)",
+        "preview": "media/previews/Screenshot_20261221-063627-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-060130.png",
-        "caption": "1891 arşivi · üçlü fotoğraf ızgarası ve görsel ayrıntıları"
+        "caption": "1891 arşivi · üçlü fotoğraf ızgarası ve görsel ayrıntıları",
+        "preview": "media/previews/Screenshot_20261221-060130-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       },
       {
         "src": "Screenshot_20261221-060124.png",
-        "caption": "1891 dünya arşivi · tarih ve içerik filtreleri"
+        "caption": "1891 dünya arşivi · tarih ve içerik filtreleri",
+        "preview": "media/previews/Screenshot_20261221-060124-fast1.webp",
+        "previewWidth": 400,
+        "previewHeight": 889
       }
-    ]
+    ],
+    "iconSmall": "media/previews/file_00000000a5948246b3425bb1e79f3623-thumb1.webp",
+    "iconPreview": "media/previews/file_00000000a5948246b3425bb1e79f3623-fast1.webp"
   }
 ];
 
@@ -513,7 +666,7 @@ export function mergeCatalog(items){
   let a=apps.find(v=>v.id===x.id);
   const safeIcon=/^https:\/\/|^[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp)$/i.test(x.icon||'')?x.icon:'file_0000000015e082109133315a9b829206.png';
   const urls=[];try{const u=new URL(x.store);if(u.protocol==='https:'&&u.hostname==='play.google.com'&&u.pathname==='/store/apps/details'&&u.searchParams.get('id'))urls.push(['play-buy','store',u.href,'Google Play'])}catch{}
-  if(a){a.name=x.name;a.desc=x.description;a.compact=x.compact||a.compact;if(x.icon)a.icon=safeIcon;if(urls.length)a.links=[...a.links.filter(l=>l[1]!=='store'),...urls]}
+  if(a){a.name=x.name;a.desc=x.description;a.compact=x.compact||a.compact;/* Built-in artwork is kept authoritative; admin metadata may not replace it silently. */if(urls.length)a.links=[...a.links.filter(l=>l[1]!=='store'),...urls]}
   else apps.push({id:x.id,name:x.name,desc:x.description,compact:x.compact||x.description,category:'Diğer uygulamalar',icon:safeIcon,tag:x.status==='play'?'Google Play':'Geliştirme projesi',links:urls,features:[x.description]});
  }
 }
