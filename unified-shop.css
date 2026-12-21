@@ -134,3 +134,23 @@ main.shell>.hero .hero-visual{height:145px}
 .viewer-actions #viewerPrev,.viewer-actions #viewerNext{font-size:23px;line-height:1;min-width:40px;padding:6px}
 .screenshot-viewer button:disabled{opacity:.35;cursor:not-allowed}
 @media(max-width:650px){.shot-gallery{padding:9px 8px}.shot-rail .shot-tile{flex-basis:110px}.shot-tile .shot-preview{height:222px}.shot-tile .shot-caption{font-size:10px}.shop-detail .showcase-intro{font-size:13px}.viewer-foot{padding-bottom:10px}.viewer-actions{gap:5px}}
+
+/* Large app artwork beside each app's own swipeable screenshots. */
+#details.shop-detail{width:min(640px,calc(100vw - 24px))}
+#details .showcase-media{display:grid;grid-template-columns:minmax(105px,42%) minmax(0,1fr);align-items:start;gap:12px}
+#details .showcase-icon{min-width:0;width:100%;margin:3px 0 0;text-align:center}
+#details .showcase-icon-link{display:block;width:100%;color:inherit;border-radius:19px;overflow:hidden;box-shadow:0 6px 18px #1b3d6330;border:1px solid #fff;background:#fff}
+#details .showcase-icon-link:focus-visible{outline:3px solid #347daf;outline-offset:3px}
+#details .showcase-icon .showcase-icon-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:0;box-shadow:none;background:#fff}
+#details .showcase-icon-caption{font-size:11px;font-weight:700;color:#446380;margin:7px 0}
+#details .showcase-media .shot-rail{width:100%;min-width:0;margin:0}
+#details .showcase-only .showcase-icon{max-width:230px;margin:0 auto}
+@media(max-width:650px){
+ #details .showcase-media{grid-template-columns:minmax(100px,43%) minmax(0,1fr);gap:8px}
+ #details .showcase-icon-link{border-radius:14px}
+ #details .showcase-media .shot-rail .shot-tile{flex-basis:110px}
+}
+@media(max-width:350px){
+ #details .showcase-media{grid-template-columns:minmax(92px,42%) minmax(0,1fr);gap:6px}
+ #details .showcase-media .shot-rail .shot-tile{flex-basis:100px}
+}
