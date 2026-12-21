@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=gold19shots';
+import {apps,mergeCatalog} from './store-catalog.js?v=showcaseicons2';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -7,7 +7,7 @@ const link=(label,href,primary=false)=>{const n=el('a','btn'+(primary?' primary'
 const icon=a=>{const i=el('img','appicon');i.src=a.icon;i.alt='';i.loading='lazy';i.onerror=()=>{i.onerror=null;i.src='file_0000000015e082109133315a9b829206.png'};return i};
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
-const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi']);
+const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon']);
 const sellable=a=>!blocked.has(a.id)&&!!api?.isSellable(config,products[a.id]);
 const price=a=>api.formatMoney(products[a.id].priceCents);
 const playLink=a=>a.links.find(l=>l[0]==='play-buy');
@@ -70,6 +70,13 @@ $('viewerClose').onclick=()=>viewer.close();
 $('viewerZoom').onclick=()=>{viewerZoom=!viewerZoom;renderScreenshot()};
 viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();moveScreenshot(-1)}else if(e.key==='ArrowRight'){e.preventDefault();moveScreenshot(1)}});
 viewer.addEventListener('close',()=>{viewerApp=null;$('viewerImage').removeAttribute('src')});
+function buildLargeIcon(a){
+ const figure=el('figure','showcase-icon');
+ const img=icon(a);img.classList.add('showcase-icon-image');img.alt=a.name+' uygulama ikonu';
+ const full=el('a','showcase-icon-link');full.href=a.icon;full.target='_blank';full.rel='noopener';full.setAttribute('aria-label',a.name+' ikonunu tam boy aç');full.append(img);
+ figure.append(full,el('figcaption','showcase-icon-caption','Uygulama ikonu'));
+ return figure;
+}
 function buildGallery(a){
  const gallery=el('section','shot-gallery'),heading=el('div','shot-heading'),words=el('div'),controls=el('div','shot-controls');
  words.append(el('h3','','Ekran görüntüleri'),el('p','muted',a.screenshots.length+' görsel · Kaydırın, dokunarak büyütün'));
@@ -84,14 +91,16 @@ function buildGallery(a){
  }
  const go=dir=>rail.scrollBy({left:dir*Math.max(140,rail.clientWidth*.75),behavior:'smooth'});
  if(a.screenshots.length>1){for(const [dir,label] of [[-1,'Önceki görseller'],[1,'Sonraki görseller']]){const b=el('button','shot-arrow',dir===-1?'‹':'›');b.type='button';b.setAttribute('aria-label',label);b.onclick=()=>go(dir);controls.append(b)}}
- gallery.append(heading,rail);
+ const layout=el('div','showcase-media');layout.append(buildLargeIcon(a),rail);
+ gallery.append(heading,layout);
  getPreviews().then(map=>{if(!gallery.isConnected)return;for(const [img,path] of imgs)img.src=map[path]||path});
  return gallery;
 }
 function openApp(id){
  const a=apps.find(x=>x.id===id);if(!a)return;selected=id;const u=new URL(location.href);u.searchParams.set('app',id);u.searchParams.delete('view');history.replaceState(null,'',u);const body=$('detailBody');body.replaceChildren();$('detailTitle').textContent=a.name;
- const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(icon(a),name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
+ const head=el('div','apphead'),name=el('div');name.append(el('h2','',a.name),el('p','muted',a.category+' · Android'));head.append(name);body.append(head,el('p','showcase-intro',a.desc),el('div','status',a.tag));
  if(a.screenshots?.length)body.append(buildGallery(a));
+ else {const artwork=el('section','shot-gallery showcase-only');artwork.append(buildLargeIcon(a));body.append(artwork)}
  const play=el('section','purchase-panel');play.append(el('h3','','Google Play'));
  const pl=playLink(a);
  if(pl){play.append(el('p','muted',a.tag.includes('Kapalı test')?'Kapalı test: yalnızca yetkili Google hesapları erişebilir. Fiyat ve yayın durumu Google Play’de gösterilir.':'Fiyat ve yayın durumu Google Play’de gösterilir.'),openPlay(a));}
