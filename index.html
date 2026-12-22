@@ -568,6 +568,7 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 </div>
 <div class="cep-language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M3.5 8.5h17M3.5 15.5h17"/></svg><select id="cepLanguage" aria-label="Dil" title="Dil"><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option></select></div>
 </header>
+<button type="button" id="cepProjectMenu" aria-haspopup="dialog" aria-controls="cepProjectSide" aria-label="Proje menüsünü aç">☰ Projeler</button>
 
 <section class="cep-vision shell" hidden>
  <small>ALTUNKAYNAK TİCARET</small>
@@ -585,7 +586,7 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 
 <section id="uygulamalar" class="unified-shop" aria-label="Uygulamalar ve satın alma">
 <section class="cep-project-gallery" aria-label="Altunkaynak yeni nesil uygulamalar ve proje fikirleri">
-<div class="cep-gallery-controls cep-zone-heading"><button type="button" id="cepProjectMenu" aria-haspopup="dialog" aria-controls="cepProjectSide" aria-label="Proje menüsünü aç">☰ Projeler</button><span id="cepIdeaCount">275 proje</span></div>
+<div class="cep-gallery-controls cep-zone-heading"><span id="cepIdeaCount">275 proje</span></div>
 <div class="cep-project-strip" id="cepProjectStrip" aria-label="Yeni nesil uygulamalar ve proje fikirleri">
 <button type="button" class="cep-project-tile" aria-label="Paralel Evren" title="Paralel Evren" aria-haspopup="dialog" aria-controls="cepProjectPreview" style="--tile-min:134.80px;--tile-fluid:38.98vw;--tile-max:178.65px"><span class="cep-project-art" style="--tile-ratio:229/141;--tile-size:670.74236% 612.76596%;--tile-pos:0.61209% 18.67220%" aria-hidden="true"></span></button>
 <button type="button" class="cep-project-tile" aria-label="Rüya Dünyası" title="Rüya Dünyası" aria-haspopup="dialog" aria-controls="cepProjectPreview" style="--tile-min:130.68px;--tile-fluid:37.79vw;--tile-max:173.19px"><span class="cep-project-art" style="--tile-ratio:222/141;--tile-size:691.89189% 612.76596%;--tile-pos:18.26484% 18.67220%" aria-hidden="true"></span></button>
@@ -1779,6 +1780,39 @@ main.shell>.hero{margin-top:18px}
  function openIdea(e,controller){const tile=e.target.closest('.cep-project-tile');if(!tile||dialog.open)return;const idea=registry.get(tile.dataset.idea);if(!idea)return;controller();const visual=tile.firstElementChild.cloneNode(true);visual.setAttribute('aria-hidden','true');art.replaceChildren(visual);title.textContent=idea.title;category.textContent=idea.category;desc.textContent=idea.description;features.replaceChildren(...idea.features.map(feature=>{const item=document.createElement('li');item.textContent=feature;return item}));note.textContent=originals.has(idea.title)?'Bu kart yeni nesil proje vizyonunu anlatır. Varsa mevcut uygulama ayrı olarak listelenir. Yeni özelliklerin yayın tarihi kesinleşmedi.':'Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.';dialog.showModal();syncFeature()}
  strip.addEventListener('click',e=>openIdea(e,topMotion.stop));lower.addEventListener('click',e=>openIdea(e,lowerMotion.stop));stage.addEventListener('click',e=>openIdea(e,stopFeature));sideStrip.addEventListener('click',e=>openIdea(e,sideMotion.stop));
  dialog.addEventListener('click',()=>{if(dialog.open)dialog.close()});dialog.addEventListener('close',wakeGalleries);
+})();
+</script>
+
+
+<style id="cep-fixed-project-trigger-v6">
+.cep-gallery-controls.cep-zone-heading{min-height:37px;justify-content:flex-end;padding-block:1px 5px}
+#cepProjectMenu{
+ position:fixed!important;z-index:12!important;
+ top:var(--cep-project-top,84px);left:var(--cep-project-left,12px);
+ inset-inline-end:auto;display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:35px;padding:7px 12px!important;max-width:calc(100vw - 24px);
+ border:1px solid #ffffffa8!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#ffffff42,#e4f2fa1a 60%,#d3e7f42b)!important;
+ box-shadow:inset 0 1px 2px #ffffffdc,inset -1px -1px 3px #87aacc3b,0 3px 10px #29496025!important;
+ backdrop-filter:blur(17px) saturate(140%);-webkit-backdrop-filter:blur(17px) saturate(140%);
+ color:#173c55;font:750 12px/1.15 system-ui,sans-serif;white-space:nowrap;
+ touch-action:manipulation;
+}
+#cepProjectMenu::after{display:none!important}
+#cepProjectMenu:focus-visible{outline:2px solid #3868a2;outline-offset:2px}
+#cepProjectMenu:active{transform:scale(.96)}
+@media(max-width:350px){#cepProjectMenu{padding-inline:10px!important;font-size:11px}}
+</style>
+<script id="cep-fixed-project-trigger-position">
+(()=>{
+ const header=document.querySelector('.site-header'),gallery=document.querySelector('.cep-gallery-controls'),root=document.documentElement;
+ if(!header||!gallery)return;
+ let pending=false,lastTop=-1,lastLeft=-1;
+ function position(){pending=false;const r=header.getBoundingClientRect(),g=gallery.getBoundingClientRect();const top=Math.max(8,Math.round(r.bottom+6));const left=Math.max(8,Math.round((g.width?g.left:r.left)+3));if(top!==lastTop){root.style.setProperty('--cep-project-top',top+'px');lastTop=top}if(left!==lastLeft){root.style.setProperty('--cep-project-left',left+'px');lastLeft=left}}
+ function queue(){if(!pending){pending=true;requestAnimationFrame(position)}}
+ if('ResizeObserver' in window){const observer=new ResizeObserver(queue);observer.observe(header);observer.observe(gallery)}
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});window.addEventListener('orientationchange',queue,{passive:true});
+ window.visualViewport?.addEventListener('resize',queue,{passive:true});position();
 })();
 </script>
 
