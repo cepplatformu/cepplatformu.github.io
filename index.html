@@ -1421,4 +1421,42 @@ html,body{overscroll-behavior-y:none}
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!reloading)reset()});
 })();
 </script>
+
+<style id="cep-red-glass-close-v1">
+/* Consistent ruby glass close controls in every application, menu and media window. */
+dialog.drawer button[data-close],
+#details button#closeDetail,
+#screenshotViewer button#viewerClose{
+ color:#96162e!important;
+ background:radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.98) 0%,rgba(255,233,237,.88) 27%,transparent 60%),linear-gradient(145deg,rgba(255,224,231,.86),rgba(239,116,141,.55) 58%,rgba(255,223,229,.88))!important;
+ border:1px solid rgba(255,191,204,.98)!important;
+ box-shadow:inset 0 2px 3px #fff9,inset 1px 1px 3px #fff,inset -2px -3px 5px #b52d4b38,0 3px 9px #a71e3b26!important;
+ -webkit-backdrop-filter:blur(13px) saturate(145%);
+ backdrop-filter:blur(13px) saturate(145%);
+ font-weight:750!important;
+ flex:none;
+}
+dialog.drawer button[data-close]::after,
+#details button#closeDetail::after,
+#screenshotViewer button#viewerClose::after{
+ display:block!important;
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ padding:1.5px;
+ pointer-events:none;
+ background:linear-gradient(145deg,#fff,#ffc1ce 25%,#fff3 48%,#db53757c 73%,#fff);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+}
+dialog.drawer button[data-close]:focus-visible,
+#details button#closeDetail:focus-visible,
+#screenshotViewer button#viewerClose:focus-visible{outline:2px solid #c53653!important;outline-offset:2px}
+dialog.drawer button[data-close]:active,
+#details button#closeDetail:active,
+#screenshotViewer button#viewerClose:active{transform:scale(.95)}
+</style>
 </body></html>
