@@ -1309,14 +1309,20 @@ white-space:normal!important;
 /* The account button stays in the DOM only as the existing account drawer/auth hook. */
 .site-header #homeAccountButton{display:none!important}
 #cepBottomSearchPanel[hidden]{display:none!important}
-.cep-bottom-search{position:fixed;z-index:991;left:50%;bottom:calc(83px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:6px;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#dcebf4bd);border:1px solid #fff;box-shadow:inset 1px 1px 3px #fff,0 6px 20px #25446535;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-sizing:border-box}
+.cep-bottom-search{position:fixed;z-index:991;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 65px);transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:6px;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#dcebf4bd);border:1px solid #fff;box-shadow:inset 1px 1px 3px #fff,0 6px 20px #25446535;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-sizing:border-box}
 .cep-bottom-search .shop-search{width:100%;min-width:0;max-width:none;background:#fff9;border:1px solid #b4cde0;border-radius:14px;padding-inline:10px}
 .cep-bottom-search input{height:44px;font-size:16px!important;outline:0}
 .cep-bottom-search .shop-search:focus-within{outline:2px solid #7fa8cf}
-body:has(#cepBottomSearchPanel:not([hidden])){padding-bottom:calc(145px + env(safe-area-inset-bottom,0px))}
-@media(max-width:650px){body:has(#cepBottomSearchPanel:not([hidden])) .cep-whatsapp{bottom:calc(155px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px))}}
+body:has(#cepBottomSearchPanel:not([hidden])){padding-bottom:145px}
+:root{--cep-edge-gap:6px;--cep-visible-bottom:0px}
+/* On iOS the safe area protects the physical home indicator. Android browser chrome
+   is already accounted for by the visual viewport, so don't add its inset twice. */
+@supports (-webkit-touch-callout:none){:root{--cep-edge-gap:max(6px,env(safe-area-inset-bottom,0px))}}
+#cepViewportProbe{position:fixed!important;left:0;bottom:0!important;top:auto!important;width:1px;height:0;visibility:hidden;pointer-events:none}
+.cep-whatsapp{position:fixed!important;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px))!important;right:12px;z-index:999}
 
-.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(13px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
+
+.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
 html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
 .cep-bottom-nav button{position:relative;display:grid;place-items:center;width:54px;height:54px;min-width:48px;min-height:48px;padding:0;border:1px solid #ffffffcf;border-radius:19px;background:linear-gradient(145deg,#ffffffb8,#e4f1fab0 51%,#f7faffb0)!important;color:#203a55;backdrop-filter:blur(17px) saturate(155%);-webkit-backdrop-filter:blur(17px) saturate(155%);box-shadow:inset 1px 1px 2px #fff,inset -2px -2px 5px #8aafcd65,0 5px 16px #203e6336!important;touch-action:manipulation}
 .cep-bottom-nav button::after{padding:1.5px}
@@ -1326,9 +1332,10 @@ html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
 #cepNavHome[aria-pressed=true] .home-mark{stroke:#fff}
 .cep-bottom-nav button:focus-visible{outline:3px solid #3868c9;outline-offset:4px}
 .cep-bottom-nav button:active{transform:scale(.95)}
-body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-@media(max-width:650px){.cep-bottom-nav{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px))}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
-@media(max-width:420px){.cep-whatsapp{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:12px;width:46px;height:46px}.cep-whatsapp svg{width:28px;height:28px}}
+body{padding-bottom:calc(72px + var(--cep-edge-gap,6px))}
+@media(max-width:650px){.cep-bottom-nav{gap:8px}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
+@media(max-width:650px){.cep-whatsapp{right:12px;width:50px;height:50px}.cep-whatsapp svg{width:28px;height:28px}}
+@media(max-width:350px){.cep-whatsapp{right:8px;width:44px;height:44px}.cep-bottom-nav{gap:6px}.cep-bottom-nav button{width:48px;height:48px}}
 </style>
 <script id="cep-bottom-glass-controls">
 (()=>{
@@ -1342,10 +1349,23 @@ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
  search.addEventListener('click',()=>{ensureBrowse();if(!panel.hidden){closeSearch();select(home);return}panel.hidden=false;search.setAttribute('aria-expanded','true');select(search);document.getElementById('uygulamalar').scrollIntoView({block:'start',behavior:'instant'});field.focus({preventScroll:true})});
  field.addEventListener('focus',()=>{if(!account.open)select(search)});
  field.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();select(home);search.focus()}});
- // Mobile soft keyboards shrink the visual viewport; keep the search field accessible above them.
+ // Align to the actual visible browser edge, even when Android Chrome expands or collapses its bars.
  const viewport=window.visualViewport;
- const fitKeyboard=()=>{const inset=viewport?Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop):0;document.documentElement.style.setProperty('--cep-keyboard-inset',inset+'px')};
- if(viewport){viewport.addEventListener('resize',fitKeyboard);viewport.addEventListener('scroll',fitKeyboard);fitKeyboard()}
+ const probe=document.createElement('span');probe.id='cepViewportProbe';probe.setAttribute('aria-hidden','true');document.body.append(probe);
+ let queued=false,lastBottom=null;
+ const alignBottom=()=>{queued=false;const visibleEnd=viewport?viewport.offsetTop+viewport.height:document.documentElement.clientHeight;
+  if(!Number.isFinite(visibleEnd)||visibleEnd<=0)return;
+  // Compare the browser's real CSS fixed edge against the visual viewport; this
+  // works both for browser chrome and keyboards without double-counting offsets.
+  const adjustment=Math.round(probe.getBoundingClientRect().bottom-visibleEnd);
+  if(adjustment!==lastBottom){lastBottom=adjustment;document.documentElement.style.setProperty('--cep-visible-bottom',adjustment+'px')}
+ };
+ const queueAlign=()=>{if(!queued){queued=true;requestAnimationFrame(alignBottom)}};
+ window.addEventListener('resize',queueAlign,{passive:true});
+ window.addEventListener('scroll',queueAlign,{passive:true});
+ window.addEventListener('orientationchange',queueAlign,{passive:true});
+ if(viewport){viewport.addEventListener('resize',queueAlign,{passive:true});viewport.addEventListener('scroll',queueAlign,{passive:true})}
+ alignBottom();
  person.addEventListener('click',()=>{document.getElementById('homeAccountButton').click();if(account.open)activate(person)});
  new MutationObserver(()=>activate(account.open?person:current)).observe(account,{attributes:true,attributeFilter:['open']});
  const languages={tr:['Alt gezinme menüsü','Ana sayfa','Ara','Hesabım'],en:['Bottom navigation','Home','Search','My account'],ar:['التنقل السفلي','الرئيسية','بحث','حسابي']};
