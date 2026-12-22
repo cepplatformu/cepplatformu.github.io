@@ -1373,4 +1373,51 @@ body{padding-bottom:calc(72px + var(--cep-edge-gap,6px))}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',localize,{once:true});else localize();
 })();
 </script>
+
+<style id="cep-triple-pull-refresh-style">
+/* The site handles intentional triple pull-to-refresh instead of the browser's
+   single pull. Standard in-page scrolling and horizontal galleries remain enabled. */
+html,body{overscroll-behavior-y:none}
+#cepPullRefreshNotice{position:fixed;z-index:992;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 68px);transform:translateX(-50%);max-width:calc(100vw - 34px);padding:8px 14px;border:1px solid #ffffffdf;border-radius:14px;background:linear-gradient(145deg,#fffdf3f2,#dcebf8e8);box-shadow:inset 1px 1px 2px #fff,0 4px 16px #203e6330;backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);color:#183d5c;font:700 12px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}
+#cepPullRefreshNotice[hidden]{display:none!important}
+</style>
+<script id="cep-triple-pull-refresh">
+(()=>{
+ const MAX_GAP=3000,MAX_DURATION=1400,MIN_DISTANCE=72,TOP_LIMIT=3;
+ let gesture=null,count=0,last=0,expiry=0,reloading=false;
+ const notice=document.createElement('div');notice.id='cepPullRefreshNotice';notice.hidden=true;notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice);
+ const clock=()=>performance.now();
+ const atTop=()=>Math.max(0,window.scrollY||document.scrollingElement?.scrollTop||0)<=TOP_LIMIT;
+ const reset=()=>{gesture=null;count=0;last=0;clearTimeout(expiry);notice.hidden=true};
+ const showProgress=()=>{const lang=document.documentElement.lang;const remaining=3-count;
+  notice.textContent=count===3?(lang==='en'?'Refreshing…':lang==='ar'?'جارٍ التحديث…':'Yenileniyor…'):(lang==='en'?'Pull down '+remaining+' more '+(remaining===1?'time':'times')+' to refresh':lang==='ar'?'اسحب للأسفل '+remaining+' مرة أخرى للتحديث':'Yenilemek için '+remaining+' kez daha aşağı çekin');
+  notice.hidden=false;
+ };
+ const blocked=target=>!!document.querySelector('dialog[open],#cepBottomSearchPanel:not([hidden])')||!!target?.closest?.('input,textarea,select,[contenteditable=true],#cepBottomNav,.cep-whatsapp');
+ document.addEventListener('touchstart',e=>{
+  if(reloading)return;
+  if(e.touches.length!==1||!atTop()||blocked(e.target)){reset();return}
+  const t=e.touches[0];gesture={id:t.identifier,x:t.clientX,y:t.clientY,start:clock()};
+ },{passive:true});
+ document.addEventListener('touchmove',e=>{
+  if(!gesture)return;
+  if(e.touches.length!==1||!atTop()){reset();return}
+  const t=e.touches[0];if(t.identifier!==gesture.id||t.clientY-gesture.y<-18){reset()}
+ },{passive:true});
+ document.addEventListener('touchcancel',reset,{passive:true});
+ document.addEventListener('touchend',e=>{
+  const g=gesture;gesture=null;
+  if(!g||reloading)return;
+  const t=Array.from(e.changedTouches).find(t=>t.identifier===g.id);
+  if(!t||e.touches.length||!atTop()||blocked(e.target)){reset();return}
+  const dy=t.clientY-g.y,dx=Math.abs(t.clientX-g.x),now=clock();
+  if(dy<MIN_DISTANCE||dx>dy*.65||now-g.start>MAX_DURATION){reset();return}
+  count=last&&now-last<=MAX_GAP?count+1:1;last=now;clearTimeout(expiry);showProgress();
+  if(count===3){reloading=true;setTimeout(()=>location.reload(),100);return}
+  expiry=setTimeout(reset,MAX_GAP);
+ },{passive:true});
+ window.addEventListener('scroll',()=>{if(!atTop()&&(gesture||count))reset()},{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&!reloading)reset()});
+})();
+</script>
 </body></html>
