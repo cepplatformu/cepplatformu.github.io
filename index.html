@@ -637,7 +637,7 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 <div class="cep-idea-details">
 <span id="cepIdeaCategory" class="cep-idea-category"></span>
 <h2 id="cepIdeaTitle"></h2>
-<p class="cep-idea-state"><span aria-hidden="true">●</span> Yapım aşamasında · Çok yakında</p>
+<p class="cep-idea-state" id="cepIdeaState"><span aria-hidden="true">●</span> <span id="cepIdeaStateText">Yapım aşamasında · Çok yakında</span></p>
 <p id="cepIdeaDescription"></p>
 <h3>Planlanan özellikler</h3>
 <ul id="cepIdeaFeatures"></ul>
@@ -1785,7 +1785,7 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
    const tile=document.createElement('button');tile.type='button';tile.className='cep-project-tile cep-smart-tile';tile.dataset.idea=idea.id;tile.dataset.variant=String(idea.variant);tile.setAttribute('aria-label',idea.title+' — Ayrıntılar');tile.title=idea.title;tile.setAttribute('aria-haspopup','dialog');tile.setAttribute('aria-controls','cepProjectPreview');
    const face=document.createElement('span');face.className='cep-smart-face';face.dataset.variant=String(idea.variant);face.setAttribute('aria-hidden','true');
    const photo=document.createElement('span');photo.className='cep-smart-photo';photo.style.backgroundImage='url("media/previews/smart-home/smart-'+idea.sheet+'.webp")';photo.style.backgroundPosition=(idea.cell%5)*25+'% '+Math.floor(idea.cell/5)*25+'%';
-   const brand=document.createElement('span');brand.className='cep-smart-brand';brand.textContent='ALTUNKAYNAK';
+   const brand=document.createElement('span');brand.className='cep-smart-brand';const emblem=document.createElement('span');emblem.className='cep-smart-emblem';const brandCopy=document.createElement('span');brandCopy.className='cep-smart-brand-copy';const brandName=document.createElement('strong');brandName.textContent='ALTUNKAYNAK';const brandSubtitle=document.createElement('small');brandSubtitle.textContent='AKILLI EV';brandCopy.append(brandName,brandSubtitle);brand.append(emblem,brandCopy);
    const label=document.createElement('span');label.className='cep-smart-label';label.textContent=idea.title;
    face.append(photo,brand,label);tile.append(face);return tile;
   }
@@ -1864,7 +1864,7 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
  document.addEventListener('close',wakeGalleries,true);
  $('cepProjectMenu').addEventListener('click',()=>{topMotion.suspend();lowerMotion.suspend();suspendFeature();if(!side.open){renderSide();side.showModal();sideMotion.run()}});
  $('cepSideClose').addEventListener('click',()=>side.close());side.addEventListener('click',e=>{if(e.target===side)side.close()});side.addEventListener('close',()=>{sideMotion.suspend();wakeGalleries()});filter.addEventListener('change',()=>{sideMotion.stop();renderSide()});sideSearch.addEventListener('input',()=>{sideMotion.suspend();renderSide()});sideSearch.addEventListener('focus',sideMotion.suspend);sideSearch.addEventListener('blur',()=>{sideMotion.stop()});
- function openIdea(e,controller){const tile=e.target.closest('.cep-project-tile');if(!tile||dialog.open)return;const idea=registry.get(tile.dataset.idea);if(!idea)return;controller();const visual=tile.firstElementChild.cloneNode(true);visual.setAttribute('aria-hidden','true');art.replaceChildren(visual);title.textContent=idea.title;category.textContent=idea.category;desc.textContent=idea.description;features.replaceChildren(...idea.features.map(feature=>{const item=document.createElement('li');item.textContent=feature;return item}));note.textContent=idea.smart?'Akıllı Ev projesinin planlanan özelliğidir. Uyumlu cihaz, gerekli bağlantı ve kullanıcı izinleri gerekir. Henüz yayınlanmadı.':originals.has(idea.title)?'Bu kart yeni nesil proje vizyonunu anlatır. Varsa mevcut uygulama ayrı olarak listelenir. Yeni özelliklerin yayın tarihi kesinleşmedi.':'Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.';dialog.showModal();syncFeature()}
+ function openIdea(e,controller){const tile=e.target.closest('.cep-project-tile');if(!tile||dialog.open)return;const idea=registry.get(tile.dataset.idea);if(!idea)return;controller();const visual=tile.firstElementChild.cloneNode(true);visual.setAttribute('aria-hidden','true');art.replaceChildren(visual);title.textContent=idea.title;category.textContent=idea.category;desc.textContent=idea.description;$('cepIdeaStateText').textContent=idea.smart?'Altunkaynak Rahat Yaşam':'Yapım aşamasında · Çok yakında';$('cepIdeaState').classList.toggle('cep-smart-state',!!idea.smart);features.replaceChildren(...idea.features.map(feature=>{const item=document.createElement('li');item.textContent=feature;return item}));note.textContent=idea.smart?'Akıllı Ev projesinin planlanan özelliğidir. Uyumlu cihaz, gerekli bağlantı ve kullanıcı izinleri gerekir. Henüz yayınlanmadı.':originals.has(idea.title)?'Bu kart yeni nesil proje vizyonunu anlatır. Varsa mevcut uygulama ayrı olarak listelenir. Yeni özelliklerin yayın tarihi kesinleşmedi.':'Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.';dialog.showModal();syncFeature()}
  strip.addEventListener('click',e=>openIdea(e,topMotion.stop));lower.addEventListener('click',e=>openIdea(e,lowerMotion.stop));stage.addEventListener('click',e=>openIdea(e,stopFeature));sideStrip.addEventListener('click',e=>openIdea(e,sideMotion.stop));
  dialog.addEventListener('click',()=>{if(dialog.open)dialog.close()});dialog.addEventListener('close',wakeGalleries);
 })();
@@ -1934,5 +1934,19 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
 @media(min-width:651px){.cep-smart-label{font-size:13px}.cep-smart-brand{font-size:10px}}
 @media(max-width:350px){#cepProjectStrip .cep-smart-tile{--tile-min:127px}.cep-smart-label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#cepProjectStrip .cep-smart-tile{transition:none}}
+</style>
+<style id="cep-smart-home-brand-v2">
+.cep-smart-brand{display:inline-flex;align-self:flex-start;align-items:center;justify-content:flex-start;gap:4px;max-width:calc(100% - 10px);box-sizing:border-box;margin:5px 0 0 5px;padding:3px 5px 3px 3px;border-radius:10px;border:1px solid #f5dfa9b3;background:linear-gradient(145deg,#1d4661d8,#132c46ba 65%,#8b6b3e91);box-shadow:0 2px 5px #0004,inset 0 1px 2px #ffefbe60;backdrop-filter:blur(10px) saturate(125%);-webkit-backdrop-filter:blur(10px) saturate(125%);text-align:left;white-space:nowrap}
+.cep-smart-emblem{display:block;flex:none;width:25px;height:23.2px;border-radius:6px;background-image:url("media/previews/altunkaynak-akilli-ev-banner.webp");background-size:1285.714% 461.538%;background-position:8.0723% 22.766%;background-repeat:no-repeat;box-shadow:0 1px 3px #0a192d5e}
+.cep-smart-brand-copy{display:flex;min-width:0;flex-direction:column;gap:2px;line-height:1.04;color:#ffe8ad;text-shadow:0 1px 2px #122331;letter-spacing:.005em}
+.cep-smart-brand-copy strong{font-size:8px;line-height:1;letter-spacing:0;font-weight:850}
+.cep-smart-brand-copy small{font-size:7.5px;line-height:1;font-weight:750;letter-spacing:.06em}
+#cepProjectArt>.cep-smart-face .cep-smart-brand{margin:9px 0 0 9px;padding:5px 10px 5px 5px;gap:7px;border-radius:13px}
+#cepProjectArt>.cep-smart-face .cep-smart-emblem{width:43px;height:39.93px;border-radius:8px}
+#cepProjectArt>.cep-smart-face .cep-smart-brand-copy strong{font-size:14px}
+#cepProjectArt>.cep-smart-face .cep-smart-brand-copy small{font-size:12px}
+.cep-idea-state #cepIdeaStateText{color:inherit}
+.cep-idea-state.cep-smart-state{border-color:#a9d6ee;background:linear-gradient(140deg,#f3fbffca,#d1e9f3b0);color:#234f69;box-shadow:inset 0 1px 2px #fff9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cep-idea-state.cep-smart-state>span:first-child{color:#30949f}
 </style>
 </body></html>
