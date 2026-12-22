@@ -627,8 +627,8 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 </div>
 </section>
 <dialog id="cepProjectSide" aria-labelledby="cepSideTitle">
-<div class="cep-side-heading"><div class="cep-sidebar-heading-text"><h2 id="cepSideTitle">Proje menüsü</h2><p id="cepSideTotal" aria-live="polite">275 proje</p></div><button class="cep-project-dismiss" id="cepSideClose" type="button" aria-label="Menüyü kapat">×</button></div>
-<div class="cep-side-tools"><label class="cep-side-search-wrap"><span class="cep-side-search-icon" aria-hidden="true"></span><input type="search" id="cepSideSearch" autocomplete="off" aria-label="Proje ara" placeholder="Proje ara"></label><label class="cep-side-select-wrap"><select id="cepSideFilter" aria-label="Proje kategorisi"><option value="all">Tüm kategoriler</option></select><span class="cep-side-select-arrow" aria-hidden="true"></span></label></div>
+<div class="cep-side-heading"><div class="cep-sidebar-heading-text"><h2 id="cepSideTitle">Proje menüsü</h2><p id="cepSideTotal" aria-live="polite">Projeler</p></div><button class="cep-project-dismiss" id="cepSideClose" type="button" aria-label="Menüyü kapat">×</button></div>
+<div class="cep-side-tools"><div id="cepSideSections" role="group" aria-label="Proje bölümleri"><button type="button" data-section="smart" aria-pressed="true">Altunkaynak<br>Akıllı Yaşam</button><button type="button" data-section="ai" aria-pressed="false">Yeni Nesil<br>Yapay Zekâ Uygulamaları</button></div><label class="cep-side-search-wrap"><span class="cep-side-search-icon" aria-hidden="true"></span><input type="search" id="cepSideSearch" autocomplete="off" aria-label="Cihaz veya proje ara" placeholder="Cihaz veya proje ara"></label><label class="cep-side-select-wrap"><select id="cepSideFilter" aria-label="Proje kategorisi"><option value="all">Tüm kategoriler</option></select><span class="cep-side-select-arrow" aria-hidden="true"></span></label><label id="cepSideBrandWrap" class="cep-side-select-wrap"><select id="cepSideBrand" aria-label="Cihaz markası"><option value="all">Tüm markalar</option></select><span class="cep-side-select-arrow" aria-hidden="true"></span></label><a id="cepSideSmartLink" href="akilli-ev.html">Akıllı Ev merkezini aç <span aria-hidden="true">›</span></a></div>
 <div id="cepSideStrip" aria-label="Dikey proje kartları"></div>
 </dialog>
 <dialog id="cepProjectPreview" aria-labelledby="cepIdeaTitle">
@@ -637,11 +637,11 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 <div class="cep-idea-details">
 <span id="cepIdeaCategory" class="cep-idea-category"></span>
 <h2 id="cepIdeaTitle"></h2>
-<p class="cep-idea-state" id="cepIdeaState"><span aria-hidden="true">●</span> <span id="cepIdeaStateText">Yapım aşamasında · Çok yakında</span></p>
+<p class="cep-idea-state" id="cepIdeaState"><span aria-hidden="true">●</span> <span id="cepIdeaStateText">Proje konsepti</span></p>
 <p id="cepIdeaDescription"></p>
 <h3>Planlanan özellikler</h3>
 <ul id="cepIdeaFeatures"></ul>
-<p id="cepIdeaNote">Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.</p>
+<p id="cepIdeaNote">Konsept tanıtımıdır. Özellikler planlanmaktadır.</p><a id="cepIdeaProductLink" class="btn btn-primary" hidden target="_blank" rel="noopener noreferrer">Resmî ürün sayfası ›</a>
 </div>
 </dialog>
 
@@ -1781,6 +1781,10 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
  existing.forEach((tile,i)=>{const idea=originalIdeas[i];originals.set(idea.title,tile);registry.set(idea.title,idea);tile.dataset.idea=idea.title});
  extraIdeas.forEach(idea=>registry.set(idea.title,idea));
  function tileFor(idea){
+  if(idea.product){
+   const tile=document.createElement('button');tile.type='button';tile.className='cep-project-tile cep-product-tile';tile.dataset.idea=idea.id;tile.setAttribute('aria-label',idea.title+' — Ayrıntılar');tile.setAttribute('aria-haspopup','dialog');tile.setAttribute('aria-controls','cepProjectPreview');
+   const visual=document.createElement('span');visual.className='cep-product-visual';const img=document.createElement('img');img.src=idea.image;img.alt=idea.title;img.loading='lazy';img.decoding='async';img.addEventListener('error',()=>{img.hidden=true;visual.classList.add('cep-photo-unavailable')},{once:true});visual.append(img);tile.append(visual);return tile;
+  }
   if(idea.smart){
    const tile=document.createElement('button');tile.type='button';tile.className='cep-project-tile cep-smart-tile';tile.dataset.idea=idea.id;tile.dataset.variant=String(idea.variant);tile.setAttribute('aria-label',idea.title+' — Ayrıntılar');tile.title=idea.title;tile.setAttribute('aria-haspopup','dialog');tile.setAttribute('aria-controls','cepProjectPreview');
    const face=document.createElement('span');face.className='cep-smart-face';face.dataset.variant=String(idea.variant);face.setAttribute('aria-hidden','true');
@@ -1810,10 +1814,9 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
   const content=document.createElement('span');content.className='cep-side-copy';
   const heading=document.createElement('strong');heading.className='cep-side-title';heading.textContent=idea.title;
   const description=document.createElement('span');description.className='cep-side-description';description.textContent=idea.description;
-  const status=document.createElement('span');status.className='cep-side-status';
-  const clock=document.createElement('span');clock.className='cep-side-clock';clock.setAttribute('aria-hidden','true');status.append(clock,document.createTextNode('Çok yakında'));
+
   const arrow=document.createElement('span');arrow.className='cep-side-detail-arrow';arrow.setAttribute('aria-hidden','true');
-  content.append(heading,description,status);tile.append(content,arrow);
+  if(idea.product){const brand=document.createElement("small");brand.className="cep-side-product-brand";brand.textContent=idea.brand+" · "+idea.category;content.append(brand)}content.append(heading,description);tile.append(content,arrow);
   tile.setAttribute('aria-label',idea.title+' — '+idea.description+' — Ayrıntılar');
   return tile;
  }
@@ -1821,11 +1824,33 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
  const topIdeas=smartIdeas,lowerIdeas=extraIdeas.filter(x=>x.zone==='lower'),featureIdeas=extraIdeas.filter(x=>x.zone==='middle'),sideIdeas=extraIdeas.filter(x=>x.zone==='side');
  mount(strip,topIdeas);strip.classList.add('cep-smart-ready');mount(lower,lowerIdeas);count.textContent=topIdeas.length+' Akıllı Ev projesi';
  // No duplicated idea data: the panel can also browse every category through its filter.
- const groups=[...new Set([...originalIdeas,...extraIdeas].map(x=>x.category))];for(const g of groups){const opt=document.createElement('option');opt.value=g;opt.textContent=g;filter.append(opt)}
+ const aiGroups=[...new Set([...originalIdeas,...extraIdeas].map(x=>x.category))];
  function searchKey(text){return String(text).toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i')}
  const sideOrder=[...sideIdeas,...[...registry.values()].filter(x=>!sideIdeas.includes(x))];
  smartIdeas.forEach(idea=>registry.set(idea.id,idea));
- function renderSide(){const selected=filter.value,query=searchKey(sideSearch.value.trim());const list=sideOrder.filter(x=>(selected==='all'||x.category===selected)&&(!query||searchKey([x.title,x.description,x.category,...x.features].join(' ')).includes(query)));mount(sideStrip,list);$('cepSideTotal').textContent=list.length+' proje';if(!list.length){const empty=document.createElement('p');empty.className='cep-side-empty';empty.textContent='Aramana uygun proje bulunamadı.';sideStrip.append(empty)}sideStrip.scrollTop=0}
+ const brandFilter=$('cepSideBrand'),brandWrap=$('cepSideBrandWrap'),sectionTabs=$('cepSideSections'),smartLink=$('cepSideSmartLink');
+ let sideSection='smart',productIdeas=[],catalogReady=false,catalogPending=null,catalogFailed=false;
+ function setOptions(el,values,label,preserve=false){const old=el.value;el.replaceChildren(new Option(label,'all'),...values.map(x=>new Option(x,x)));if(preserve&&values.includes(old))el.value=old;}
+ function configureSideFilters(preserve=false){const smart=sideSection==='smart';brandWrap.hidden=!smart;smartLink.hidden=!smart;setOptions(filter,smart?[...new Set(['Akıllı Yaşam fikirleri',...productIdeas.map(x=>x.category)])]:aiGroups,'Tüm kategoriler',preserve);if(smart)setOptions(brandFilter,[...new Set(['Altunkaynak',...productIdeas.map(x=>x.brand)])],'Tüm markalar',preserve);}
+ function loadSmartCatalog(){
+  if(catalogReady)return Promise.resolve();if(catalogPending)return catalogPending;catalogFailed=false;
+  catalogPending=new Promise((resolve,reject)=>{if(window.SMART_HOME?.products){resolve();return}const script=document.createElement('script');script.src='smart-home-catalog.js';script.async=true;script.onload=()=>window.SMART_HOME?.products?resolve():reject(new Error('catalog missing'));script.onerror=()=>{script.remove();reject(new Error('catalog unavailable'))};document.head.append(script)})
+  .then(()=>{productIdeas=window.SMART_HOME.products.map(p=>({...p,id:'device-'+p.id,product:true,features:[p.app?'Uygulama / sistem: '+p.app:'',...(p.protocol||[]).map(t=>'Bağlantı: '+t)].filter(Boolean)}));productIdeas.forEach(p=>registry.set(p.id,p));catalogReady=true})
+  .catch(()=>{catalogFailed=true}).finally(()=>{catalogPending=null;if(sideSection==='smart'&&side.open){configureSideFilters(true);renderSide();sideMotion.run()}});
+  return catalogPending;
+ }
+ function renderSide(){const smart=sideSection==='smart',selected=filter.value,brand=brandFilter.value,query=searchKey(sideSearch.value.trim());
+  const source=smart?[...productIdeas,...smartIdeas]:sideOrder;
+  const list=source.filter(x=>(selected==='all'||(x.smart?selected==='Akıllı Yaşam fikirleri':x.category===selected))&&(!smart||brand==='all'||(x.smart?'Altunkaynak':x.brand)===brand)&&(!query||query.split(/\s+/).every(w=>searchKey([x.title,x.description,x.category,x.brand||'',...(x.features||[])].join(' ')).includes(w))));
+  mount(sideStrip,list);
+  $('cepSideTotal').textContent=smart?list.length+' cihaz ve fikir':list.length+' proje';
+  if(smart&&!catalogReady){const msg=document.createElement('p');msg.className='cep-side-empty';msg.textContent=catalogFailed?'Cihaz kataloğu yüklenemedi. Akıllı Ev merkezinden tekrar deneyin.':'Cihaz kataloğu yükleniyor…';sideStrip.prepend(msg)}
+  else if(!list.length){const empty=document.createElement('p');empty.className='cep-side-empty';empty.textContent='Aramana uygun sonuç bulunamadı.';sideStrip.append(empty)}
+  sideStrip.scrollTop=0;
+ }
+ configureSideFilters();
+ sectionTabs.addEventListener('click',e=>{const button=e.target.closest('[data-section]');if(!button||button.dataset.section===sideSection)return;sideSection=button.dataset.section;for(const item of sectionTabs.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===button));sideSearch.value='';sideSearch.placeholder=sideSection==='smart'?'Cihaz veya proje ara':'Proje ara';sideSearch.setAttribute('aria-label',sideSearch.placeholder);configureSideFilters();sideMotion.stop();renderSide();if(sideSection==='smart')loadSmartCatalog()});
+ brandFilter.addEventListener('change',()=>{sideMotion.stop();renderSide()});
  // Independently pauseable, gentle scrolling; only visible galleries run.
  function holdInteraction(el,pause,resume){
   let pointer=false,touch=false,cooling=false,timer=null;
@@ -1862,11 +1887,11 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
  function stopFeature(){featureMotion.stop()}
  function wakeGalleries(){topMotion.run();lowerMotion.run();sideMotion.run();syncFeature()}
  document.addEventListener('close',wakeGalleries,true);
- $('cepProjectMenu').addEventListener('click',()=>{topMotion.suspend();lowerMotion.suspend();suspendFeature();if(!side.open){renderSide();side.showModal();sideMotion.run()}});
+ $('cepProjectMenu').addEventListener('click',()=>{topMotion.suspend();lowerMotion.suspend();suspendFeature();if(!side.open){renderSide();side.showModal();sideMotion.run();if(sideSection==='smart')loadSmartCatalog()}});
  $('cepSideClose').addEventListener('click',()=>side.close());side.addEventListener('click',e=>{if(e.target===side)side.close()});side.addEventListener('close',()=>{sideMotion.suspend();wakeGalleries()});filter.addEventListener('change',()=>{sideMotion.stop();renderSide()});sideSearch.addEventListener('input',()=>{sideMotion.suspend();renderSide()});sideSearch.addEventListener('focus',sideMotion.suspend);sideSearch.addEventListener('blur',()=>{sideMotion.stop()});
- function openIdea(e,controller){const tile=e.target.closest('.cep-project-tile');if(!tile||dialog.open)return;const idea=registry.get(tile.dataset.idea);if(!idea)return;controller();const visual=tile.firstElementChild.cloneNode(true);visual.setAttribute('aria-hidden','true');art.replaceChildren(visual);title.textContent=idea.title;category.textContent=idea.category;desc.textContent=idea.description;$('cepIdeaStateText').textContent=idea.smart?'Altunkaynak Rahat Yaşam':'Yapım aşamasında · Çok yakında';$('cepIdeaState').classList.toggle('cep-smart-state',!!idea.smart);features.replaceChildren(...idea.features.map(feature=>{const item=document.createElement('li');item.textContent=feature;return item}));note.textContent=idea.smart?'Akıllı Ev projesinin planlanan özelliğidir. Uyumlu cihaz, gerekli bağlantı ve kullanıcı izinleri gerekir. Henüz yayınlanmadı.':originals.has(idea.title)?'Bu kart yeni nesil proje vizyonunu anlatır. Varsa mevcut uygulama ayrı olarak listelenir. Yeni özelliklerin yayın tarihi kesinleşmedi.':'Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.';dialog.showModal();syncFeature()}
+ function openIdea(e,controller){const tile=e.target.closest('.cep-project-tile');if(!tile||dialog.open)return;const idea=registry.get(tile.dataset.idea);if(!idea)return;controller();const visual=tile.firstElementChild.cloneNode(true);if(idea.product){const img=visual.querySelector('img');if(img){img.loading='eager';img.addEventListener('error',()=>{img.hidden=true;visual.classList.add('cep-photo-unavailable')},{once:true})}}else visual.setAttribute('aria-hidden','true');art.replaceChildren(visual);title.textContent=idea.title;category.textContent=idea.category;desc.textContent=idea.description;$('cepIdeaStateText').textContent=idea.product?idea.brand:idea.smart?'Altunkaynak Rahat Yaşam':'Proje konsepti';$('cepIdeaState').classList.toggle('cep-smart-state',!!idea.smart);features.replaceChildren(...(idea.features||[]).map(feature=>{const item=document.createElement('li');item.textContent=feature;return item}));const productLink=$('cepIdeaProductLink');productLink.hidden=!idea.product;if(idea.product){productLink.href=idea.url;features.previousElementSibling.textContent='Uygulama ve bağlantı';}else{productLink.removeAttribute('href');features.previousElementSibling.textContent='Planlanan özellikler';}note.textContent=idea.product?'Model özelliklerini ve uyumlu sistemleri üreticinin resmî sayfasından doğrulayın.':idea.smart?'Akıllı Ev projesinin planlanan özelliğidir. Uyumlu cihaz, gerekli bağlantı ve kullanıcı izinleri gerekir. Henüz yayınlanmadı.':originals.has(idea.title)?'Bu kart yeni nesil proje vizyonunu anlatır. Varsa mevcut uygulama ayrı olarak listelenir. Yeni özelliklerin yayın tarihi kesinleşmedi.':'Konsept tanıtımıdır. Özellikler planlanmaktadır; yayın tarihi henüz belirlenmedi.';dialog.showModal();syncFeature()}
  strip.addEventListener('click',e=>openIdea(e,topMotion.stop));lower.addEventListener('click',e=>openIdea(e,lowerMotion.stop));stage.addEventListener('click',e=>openIdea(e,stopFeature));sideStrip.addEventListener('click',e=>openIdea(e,sideMotion.stop));
- dialog.addEventListener('click',()=>{if(dialog.open)dialog.close()});dialog.addEventListener('close',wakeGalleries);
+ dialog.addEventListener('click',e=>{if(e.target.closest('#cepIdeaProductLink'))return;if(dialog.open)dialog.close()});dialog.addEventListener('close',wakeGalleries);
 })();
 </script>
 
@@ -1949,5 +1974,30 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
 .cep-idea-state #cepIdeaStateText{color:inherit}
 .cep-idea-state.cep-smart-state{border-color:#a9d6ee;background:linear-gradient(140deg,#f3fbffca,#d1e9f3b0);color:#234f69;box-shadow:inset 0 1px 2px #fff9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .cep-idea-state.cep-smart-state>span:first-child{color:#30949f}
+</style>
+<style id="cep-project-sections-v1">
+#cepProjectSide{background:radial-gradient(ellipse at 0 0,#f4fcff70,transparent 54%),linear-gradient(145deg,#d8eff47a,#adc9dc77);backdrop-filter:blur(32px) saturate(135%);-webkit-backdrop-filter:blur(32px) saturate(135%);gap:9px}
+#cepProjectSide[open]{gap:9px}
+#cepSideSections{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#cepSideSections button{white-space:normal!important;font-size:11px;line-height:1.2;min-height:46px;padding:7px 4px;border-radius:15px;background:linear-gradient(140deg,#ffffffad,#d2e8f354)!important;backdrop-filter:blur(18px);border:1px solid #ffffffcd}
+#cepSideSections button[aria-pressed=true]{background:linear-gradient(145deg,#1d668bcc,#194b71bb)!important;color:#fff;border-color:#d6edf9;box-shadow:0 2px 8px #18405a35,inset 0 1px 2px #ffffff80!important}
+#cepSideBrandWrap[hidden],#cepSideSmartLink[hidden],#cepIdeaProductLink[hidden]{display:none!important}
+#cepSideSmartLink{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid #f7fcffcc;border-radius:12px;background:#f3fbff48;color:#193f5b;text-decoration:none;font-size:11px;font-weight:750;backdrop-filter:blur(18px)}
+.cep-side-tools{gap:6px}
+#cepSideStrip .cep-project-tile.cep-side-row{background:linear-gradient(140deg,#ffffff55,#d2eaf02c 65%,#b9d8e62a)!important;border-color:#ffffff9c!important;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);min-height:78px}
+#cepSideStrip .cep-side-row>.cep-smart-face{width:100%;height:auto;aspect-ratio:1;border:1px solid #ffffffc0;box-shadow:0 2px 5px #153b552e}
+#cepSideStrip .cep-side-row .cep-smart-brand{transform:scale(.72);transform-origin:top left;margin:3px 0 0 3px;max-width:none}
+#cepSideStrip .cep-side-row .cep-smart-label{display:none}
+#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{opacity:.94}
+.cep-side-product-brand{display:block;color:#235776;font-size:9px;font-weight:750;overflow-wrap:anywhere}
+.cep-product-visual{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border:1px solid #fff9;border-radius:11px;background:radial-gradient(ellipse,#ffffffa8,#d9eaf44a);box-shadow:0 2px 6px #253e6021,inset 0 1px 2px #fff8}
+.cep-product-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;padding:4px}
+.cep-product-visual img[hidden]{display:none}
+.cep-product-visual.cep-photo-unavailable:after{content:"Fotoğraf mevcut değil";font-size:9px;color:#345770;text-align:center;padding:4px}
+#cepProjectArt>.cep-product-visual{width:min(100%,340px);margin:7px auto;aspect-ratio:1.3}
+#cepProjectArt>.cep-product-visual img{padding:12px}
+#cepProjectPreview{background:linear-gradient(145deg,#eff9ffc9,#bcd7e9ad);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%)}
+#cepIdeaProductLink{display:inline-flex;align-items:center;margin:8px 0 4px}
+@media(max-height:650px){#cepProjectSide[open]{gap:6px}.cep-side-tools{gap:4px}#cepSideSections button{min-height:40px}}
 </style>
 </body></html>
