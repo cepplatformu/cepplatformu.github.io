@@ -1384,7 +1384,9 @@ html,body{overscroll-behavior-y:none}
 </style>
 <script id="cep-triple-pull-refresh">
 (()=>{
- const MAX_GAP=3000,MAX_DURATION=1400,MIN_DISTANCE=72,TOP_LIMIT=3;
+ // A native Android 1.2+ app owns the gesture; avoid double counting.
+ if(/CepPlatformuNativeRefresh\//i.test(navigator.userAgent||''))return;
+ const MAX_GAP=4000,MAX_DURATION=2000,MIN_DISTANCE=56,TOP_LIMIT=3;
  let gesture=null,count=0,last=0,expiry=0,reloading=false;
  const notice=document.createElement('div');notice.id='cepPullRefreshNotice';notice.hidden=true;notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');document.body.append(notice);
  const clock=()=>performance.now();
@@ -1403,8 +1405,11 @@ html,body{overscroll-behavior-y:none}
  document.addEventListener('touchmove',e=>{
   if(!gesture)return;
   if(e.touches.length!==1||!atTop()){reset();return}
-  const t=e.touches[0];if(t.identifier!==gesture.id||t.clientY-gesture.y<-18){reset()}
- },{passive:true});
+  const t=e.touches[0],dy=t.clientY-gesture.y,dx=Math.abs(t.clientX-gesture.x);
+  if(t.identifier!==gesture.id||dy<-18){reset();return}
+  // Capture only a clearly downward pull at the top, without changing normal scroll.
+  if(dy>12&&dy>dx*1.4&&e.cancelable)e.preventDefault();
+ },{passive:false});
  document.addEventListener('touchcancel',reset,{passive:true});
  document.addEventListener('touchend',e=>{
   const g=gesture;gesture=null;
