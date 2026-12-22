@@ -37,15 +37,19 @@ function render(){
  if(signature===catalogSignature)return;catalogSignature=signature;
  $('catalog').replaceChildren();
  for(const a of list){
-  const card=el('article','card'),top=el('div','card-top'),f=el('button','fav',favorites.has(a.id)?'♥':'♡');f.type='button';f.setAttribute('aria-label',a.name+' favori');f.setAttribute('aria-pressed',String(favorites.has(a.id)));f.onclick=()=>toggleFavorite(a.id,f);top.append(icon(a),f);
-  const title=el('button','app-name',a.name);title.type='button';title.onclick=()=>openApp(a.id);
-  const titleWrap=el('h3');titleWrap.append(title);
-  card.id=a.id;card.append(top,titleWrap,el('p','muted',a.compact),el('div','status'+(sellable(a)?' live':''),isFree(a)?(requestedFree[a.id]?'Ücretsiz · APK':'Ücretsiz · APK hazırlanıyor'):sellable(a)?'Site satışına açık':a.tag));
-  const actions=el('div','purchase-options');if(isFree(a)){actions.classList.add('free-apk-actions');actions.append(freeDownload(a));}else{actions.append(openPlay(a));
-  if(sellable(a))actions.append(btn('Siteden al · '+price(a),()=>openApp(a.id),true));
-  else {const purchase=btn(saleLabel(a),()=>openApp(a.id));purchase.classList.add('pending-sale');purchase.setAttribute('aria-label',a.name+' site satış bilgisi; henüz satışa açık değil');actions.append(purchase)}}
-  const inspect=btn(a.screenshots?.length?'Ayrıntılar · '+a.screenshots.length+' görsel':'Ayrıntılar ve seçenekler',()=>openApp(a.id));inspect.classList.add('inspect');
-  card.append(actions,inspect);$('catalog').append(card);
+  const card=el('article','card compact-card');
+  const overview=el('button','compact-open');overview.type='button';overview.setAttribute('aria-haspopup','dialog');overview.setAttribute('aria-controls','details');overview.setAttribute('aria-label',a.name+' — Ayrıntılar');overview.onclick=()=>openApp(a.id);
+  const top=el('span','compact-top');top.append(icon(a));
+  const title=el('span','app-name',a.name);
+  const status=el('span','status'+(sellable(a)?' live':''),isFree(a)?(requestedFree[a.id]?'Ücretsiz · APK':'Ücretsiz · APK hazırlanıyor'):sellable(a)?'Site satışına açık':a.tag);
+  overview.append(top,title,el('span','muted compact-description',a.compact),status);
+  const f=el('button','fav',favorites.has(a.id)?'♥':'♡');f.type='button';f.setAttribute('aria-label',a.name+' favori');f.setAttribute('aria-pressed',String(favorites.has(a.id)));f.onclick=()=>toggleFavorite(a.id,f);
+  const actions=el('div','compact-actions');
+  const inspect=btn('Ayrıntılar',()=>openApp(a.id));inspect.classList.add('inspect');inspect.setAttribute('aria-haspopup','dialog');inspect.setAttribute('aria-controls','details');
+  if(isFree(a)&&requestedFree[a.id]){const download=freeDownload(a);actions.append(download);inspect.classList.add('compact-secondary');}
+  else if(playLink(a)){actions.append(openPlay(a));inspect.classList.add('compact-secondary');}
+  actions.append(inspect);
+  card.id=a.id;card.append(overview,f,actions);$('catalog').append(card);
  }
  if(!list.length)$('catalog').append(el('div','empty','Aramanıza uygun uygulama bulunamadı.'));
 }
@@ -159,6 +163,7 @@ function openApp(id){
  if(a.featureNote)body.append(el('p','feature-note',a.featureNote));
  if(a.privacy)body.append(link('Uygulama gizliliği',a.privacy));
  if(!$('details').open)$('details').showModal();
+ body.scrollTop=0;
 }
 function checkout(a){
  if(!sellable(a))return;const body=$('detailBody');body.replaceChildren(el('h2','','Sipariş oluştur'),el('p','',a.name+' · '+price(a)));
