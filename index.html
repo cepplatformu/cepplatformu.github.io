@@ -594,7 +594,7 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 <div class="shop-heading"><div><h2>Uygulamalar</h2><p>İstediğiniz uygulamayı ve satın alma yöntemini seçin.</p></div><div class="shop-tabs" aria-label="Uygulama bölümleri"><button type="button" id="browseNav" class="active" aria-pressed="true">Keşfet</button><button type="button" id="libraryNav" aria-pressed="false">Uygulamalarım</button></div></div>
 <div id="browseView">
 <div id="shopStatus" class="notice" role="status">Google Play bağlantılarını kullanabilirsiniz. Site satış durumu kontrol ediliyor…</div>
-<div class="shop-tools"><label class="shop-search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Uygulama veya özellik ara" aria-label="Uygulama veya özellik ara"></label><select id="sort" aria-label="Sırala"><option value="featured">Önerilen</option><option value="name">İsme göre</option><option value="sale">Site satışına açık</option></select><button type="button" id="favorites" class="shop-favorites" aria-pressed="false" aria-label="Favorileri göster">♡ Favoriler</button></div>
+<div class="shop-tools"><select id="sort" aria-label="Sırala"><option value="featured">Önerilen</option><option value="name">İsme göre</option><option value="sale">Site satışına açık</option></select><button type="button" id="favorites" class="shop-favorites" aria-pressed="false" aria-label="Favorileri göster">♡ Favoriler</button></div>
 <div class="chips" id="categories" aria-label="Kategoriler"></div>
 <p id="catalogCount" class="shop-count" aria-live="polite"></p>
 <div class="shop-grid" id="catalog"></div>
@@ -608,11 +608,14 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 <section class="info-section" aria-labelledby="infoTitle"><h2 id="infoTitle">Altunkaynak Technologies</h2><p>Teknolojiyi yalnızca bir araç değil, yeni imkânlar keşfetmenin yolu olarak görüyoruz. Fikri, tasarımı ve yazılımı aynı çatı altında geliştiriyoruz.</p><div class="info-grid"><button type="button" id="hakkinda" class="mini-link" data-open="aboutDrawer"><strong>Hakkımızda <span class="chevron" aria-hidden="true"></span></strong><span>Hikâyemiz ve vizyonumuz</span></button><button type="button" class="mini-link" data-open="techDrawer"><strong>Teknoloji ve inovasyon <span class="chevron" aria-hidden="true"></span></strong><span>Yapay zekâdan görüntü işlemeye</span></button><button type="button" id="iletisim" class="mini-link" data-open="contactDrawer"><strong>İletişim <span class="chevron" aria-hidden="true"></span></strong><span>Fikir, destek ve iş birliği</span></button></div></section>
 </main>
 
+<div id="cepBottomSearchPanel" class="cep-bottom-search" hidden>
+ <label class="shop-search"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Uygulama veya özellik ara" aria-label="Uygulama veya özellik ara"></label>
+</div>
 <nav id="cepBottomNav" aria-label="Alt gezinme menüsü" class="cep-bottom-nav">
  <button id="cepNavHome" type="button" aria-label="Ana sayfa" title="Ana sayfa" aria-pressed="true">
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="home-shape" d="M3 10.5 10.6 4a2.2 2.2 0 0 1 2.8 0l7.6 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path class="home-mark" d="M9 15.5c1.8 1.7 4.2 1.7 6 0"/></svg>
  </button>
- <button id="cepNavSearch" type="button" aria-label="Ara" title="Ara" aria-controls="search" aria-pressed="false">
+ <button id="cepNavSearch" type="button" aria-label="Ara" title="Ara" aria-controls="cepBottomSearchPanel" aria-expanded="false" aria-pressed="false">
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m15.4 15.4 5.1 5.1"/></svg>
  </button>
  <button id="cepNavPerson" type="button" aria-label="Hesabım" title="Hesabım" aria-haspopup="dialog" aria-controls="cepAccountDrawer" aria-pressed="false">
@@ -1303,7 +1306,17 @@ white-space:normal!important;
 <script type="module" src="store.js?v=compact-cards1"></script>
 
 <style id="cep-bottom-glass-v1">
-.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(13px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
+/* The account button stays in the DOM only as the existing account drawer/auth hook. */
+.site-header #homeAccountButton{display:none!important}
+#cepBottomSearchPanel[hidden]{display:none!important}
+.cep-bottom-search{position:fixed;z-index:991;left:50%;bottom:calc(83px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:6px;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#dcebf4bd);border:1px solid #fff;box-shadow:inset 1px 1px 3px #fff,0 6px 20px #25446535;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-sizing:border-box}
+.cep-bottom-search .shop-search{width:100%;min-width:0;max-width:none;background:#fff9;border:1px solid #b4cde0;border-radius:14px;padding-inline:10px}
+.cep-bottom-search input{height:44px;font-size:16px!important;outline:0}
+.cep-bottom-search .shop-search:focus-within{outline:2px solid #7fa8cf}
+body:has(#cepBottomSearchPanel:not([hidden])){padding-bottom:calc(145px + env(safe-area-inset-bottom,0px))}
+@media(max-width:650px){body:has(#cepBottomSearchPanel:not([hidden])) .cep-whatsapp{bottom:calc(155px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px))}}
+
+.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(13px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
 html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
 .cep-bottom-nav button{position:relative;display:grid;place-items:center;width:54px;height:54px;min-width:48px;min-height:48px;padding:0;border:1px solid #ffffffcf;border-radius:19px;background:linear-gradient(145deg,#ffffffb8,#e4f1fab0 51%,#f7faffb0)!important;color:#203a55;backdrop-filter:blur(17px) saturate(155%);-webkit-backdrop-filter:blur(17px) saturate(155%);box-shadow:inset 1px 1px 2px #fff,inset -2px -2px 5px #8aafcd65,0 5px 16px #203e6336!important;touch-action:manipulation}
 .cep-bottom-nav button::after{padding:1.5px}
@@ -1314,19 +1327,25 @@ html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
 .cep-bottom-nav button:focus-visible{outline:3px solid #3868c9;outline-offset:4px}
 .cep-bottom-nav button:active{transform:scale(.95)}
 body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
-@media(max-width:650px){.cep-bottom-nav{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
+@media(max-width:650px){.cep-bottom-nav{gap:8px;bottom:calc(10px + env(safe-area-inset-bottom,0px) + var(--cep-keyboard-inset,0px))}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
 @media(max-width:420px){.cep-whatsapp{bottom:calc(76px + env(safe-area-inset-bottom,0px));right:12px;width:46px;height:46px}.cep-whatsapp svg{width:28px;height:28px}}
 </style>
 <script id="cep-bottom-glass-controls">
 (()=>{
- const home=document.getElementById('cepNavHome'),search=document.getElementById('cepNavSearch'),person=document.getElementById('cepNavPerson'),account=document.getElementById('cepAccountDrawer'),field=document.getElementById('search'),browse=document.getElementById('browseView');
+ const home=document.getElementById('cepNavHome'),search=document.getElementById('cepNavSearch'),person=document.getElementById('cepNavPerson'),account=document.getElementById('cepAccountDrawer'),field=document.getElementById('search'),browse=document.getElementById('browseView'),panel=document.getElementById('cepBottomSearchPanel');
  let current=home;
  const activate=button=>{for(const b of [home,search,person])b.setAttribute('aria-pressed',String(b===button))};
  const select=button=>{current=button;activate(button)};
  const ensureBrowse=()=>{if(browse.hidden)document.getElementById('browseNav').click()};
- home.addEventListener('click',()=>{ensureBrowse();select(home);const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'instant'})});
- search.addEventListener('click',()=>{ensureBrowse();select(search);document.getElementById('uygulamalar').scrollIntoView({block:'start',behavior:'instant'});field.focus({preventScroll:true})});
+ const closeSearch=()=>{field.blur();panel.hidden=true;search.setAttribute('aria-expanded','false');if(field.value){field.value='';field.dispatchEvent(new Event('input',{bubbles:true}))}};
+ home.addEventListener('click',()=>{ensureBrowse();closeSearch();select(home);const url=new URL(location.href);url.hash='';history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'instant'})});
+ search.addEventListener('click',()=>{ensureBrowse();if(!panel.hidden){closeSearch();select(home);return}panel.hidden=false;search.setAttribute('aria-expanded','true');select(search);document.getElementById('uygulamalar').scrollIntoView({block:'start',behavior:'instant'});field.focus({preventScroll:true})});
  field.addEventListener('focus',()=>{if(!account.open)select(search)});
+ field.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();select(home);search.focus()}});
+ // Mobile soft keyboards shrink the visual viewport; keep the search field accessible above them.
+ const viewport=window.visualViewport;
+ const fitKeyboard=()=>{const inset=viewport?Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop):0;document.documentElement.style.setProperty('--cep-keyboard-inset',inset+'px')};
+ if(viewport){viewport.addEventListener('resize',fitKeyboard);viewport.addEventListener('scroll',fitKeyboard);fitKeyboard()}
  person.addEventListener('click',()=>{document.getElementById('homeAccountButton').click();if(account.open)activate(person)});
  new MutationObserver(()=>activate(account.open?person:current)).observe(account,{attributes:true,attributeFilter:['open']});
  const languages={tr:['Alt gezinme menüsü','Ana sayfa','Ara','Hesabım'],en:['Bottom navigation','Home','Search','My account'],ar:['التنقل السفلي','الرئيسية','بحث','حسابي']};
