@@ -170,3 +170,27 @@ main.shell>.hero .hero-visual{height:145px}
 #details .showcase-commerce{display:contents}
 .unified-shop .appicon.image-unavailable,.shop-detail .appicon.image-unavailable{object-fit:contain;background:#edf3fa;color:#31546d;font-size:10px}
 @media(max-width:350px){#details #detailBody>.showcase-icon{width:min(142px,52%)}#details .shot-rail .shot-tile{flex-basis:118px}#details .shot-rail .shot-preview{height:236px}}
+
+/* Compact catalogue: full card overview opens the original app detail.
+   Only valid, immediate actions remain in the catalogue. */
+.shop-grid .compact-card{position:relative;padding:10px;gap:6px;border-radius:17px}
+.shop-grid .compact-open{display:flex;flex:1;flex-direction:column;gap:4px;align-items:stretch;width:100%;min-width:0;text-align:start;background:none!important;border:0!important;box-shadow:none!important;padding:0;color:inherit;min-height:0}
+.shop-grid .compact-open::before,.shop-grid .compact-open::after{display:none!important}
+.shop-grid .compact-top{display:flex;align-items:center;min-height:42px;padding-inline-end:40px;margin-bottom:2px}
+.shop-grid .compact-card .appicon{width:43px;height:43px;border-radius:12px;flex:none}
+.shop-grid .compact-card .fav{position:absolute;inset-block-start:9px;inset-inline-end:9px;width:34px;height:34px;min-height:34px;font-size:19px}
+.shop-grid .compact-card .app-name{font-size:15px;line-height:1.2;text-align:start;font-weight:850}
+.shop-grid .compact-description{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3;font-size:12px;min-height:0;text-align:start}
+.shop-grid .compact-card .status{min-height:0;margin-top:auto;padding-top:3px;font-size:11px;line-height:1.25;text-align:start}
+.shop-grid .compact-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:auto}
+.unified-shop .compact-actions .btn{min-height:34px;padding:6px 8px;font-size:12px;border-radius:9px;overflow-wrap:anywhere}
+.unified-shop .compact-actions .inspect{display:flex;justify-content:space-between;text-decoration:none;background:#e9f2fa!important;border:1px solid #d1e0ec!important;font-weight:800}
+.unified-shop .compact-actions .inspect::after{position:static;content:"›";font-size:19px;line-height:1;padding:0;background:none;-webkit-mask:none;mask:none}
+html[dir=rtl] .compact-actions .inspect::after{transform:rotate(180deg)}
+.unified-shop .compact-actions .compact-secondary{min-height:30px;background:transparent!important;border-color:transparent!important}
+.unified-shop .compact-actions .free-apk-button{min-height:34px}
+.shop-grid .compact-card:focus-within{outline:2px solid #3876ae;outline-offset:2px}
+.shop-grid .compact-open:focus-visible{outline:2px solid #3876ae;outline-offset:2px;border-radius:8px}
+@media(min-width:651px){.shop-grid{gap:10px}.shop-grid .compact-card{padding:11px}.shop-grid .compact-top{min-height:43px}}
+@media(max-width:650px){.shop-grid{gap:8px}.shop-grid .compact-card{padding:9px;gap:5px}.shop-grid .compact-card .app-name{font-size:14px}.shop-grid .compact-card .appicon{width:40px;height:40px}.shop-grid .compact-top{min-height:40px}.unified-shop .shop-grid .compact-actions .btn{min-height:34px;font-size:12px;padding:5px 6px}}
+@media(max-width:310px){.shop-grid{grid-template-columns:1fr}}
