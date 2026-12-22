@@ -10,6 +10,7 @@ import android.net.http.SslError;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -38,6 +39,14 @@ public final class MainActivity extends Activity {
     private String retryUrl = HOME;
     private boolean failed;
     private volatile boolean offlineMode;
+
+    private final PullRefreshDetector pullDetector = new PullRefreshDetector();
+    private boolean trackingPull;
+    private boolean nativeRefreshing;
+    private float pullX, pullY, maxDown, maxSide;
+    private long pullStarted;
+    private int pullPointerId = -1, pullEpoch;
+    private Toast pullToast;
 
     private final java.util.concurrent.ExecutorService sync =
         java.util.concurrent.Executors.newSingleThreadExecutor();
@@ -204,8 +213,9 @@ public final class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setJavaScriptCanOpenWindowsAutomatically(false);
         settings.setSupportMultipleWindows(false);
-        settings.setSupportZoom(true);
-        settings.setBuiltInZoomControls(true);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setUserAgentString(settings.getUserAgentString() + " CepPlatformuNativeRefresh/1.2");
         settings.setDisplayZoomControls(false);
         if (Build.VERSION.SDK_INT >= 26) settings.setSafeBrowsingEnabled(true);
         CookieManager.getInstance().setAcceptCookie(true);
@@ -250,12 +260,18 @@ public final class MainActivity extends Activity {
             }
             @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 if (allowed(Uri.parse(url))) retryUrl = url;
+                resetPullSequence();
                 failed = false;
                 error.setVisibility(View.GONE);
                 progress.setVisibility(View.VISIBLE);
             }
             @Override public void onPageFinished(WebView view, String url) {
                 progress.setVisibility(View.GONE);
+                if (nativeRefreshing) {
+                    nativeRefreshing = false;
+                    view.getSettings().setCacheMode(offlineMode
+                        ? WebSettings.LOAD_CACHE_ELSE_NETWORK : WebSettings.LOAD_DEFAULT);
+                }
                 if (!failed) error.setVisibility(View.GONE);
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError problem) {
@@ -286,6 +302,117 @@ public final class MainActivity extends Activity {
         });
 
         if (state == null || web.restoreState(state) == null) load(HOME);
+    }
+
+
+    // Observe the actual Android touch stream, not JavaScript touchend events.
+    // Never consume the event: scroll, taps, galleries and the WebView remain normal.
+    @Override public boolean dispatchTouchEvent(MotionEvent event) {
+        observePull(event);
+        return super.dispatchTouchEvent(event);
+    }
+
+    private boolean isWebAtTop() {
+        return web != null && !failed && !web.canScrollVertically(-1)
+                && web.getScrollY() <= dp(3);
+    }
+
+    private boolean inWebBounds(MotionEvent event) {
+        int[] position = new int[2];
+        web.getLocationOnScreen(position);
+        float x = event.getRawX(), y = event.getRawY();
+        return x >= position[0] && x < position[0] + web.getWidth()
+                && y >= position[1] && y < position[1] + web.getHeight();
+    }
+
+    private void stopTrackingPull() {
+        trackingPull = false;
+        pullPointerId = -1;
+    }
+
+    private void resetPullSequence() {
+        stopTrackingPull();
+        pullDetector.reset();
+        pullEpoch++;
+        if (pullToast != null) {
+            pullToast.cancel();
+            pullToast = null;
+        }
+    }
+
+    private void observePull(MotionEvent event) {
+        if (web == null || nativeRefreshing) return;
+        int action = event.getActionMasked();
+        if (action == MotionEvent.ACTION_DOWN) {
+            stopTrackingPull();
+            if (!isWebAtTop() || !inWebBounds(event) || event.getPointerCount() != 1) {
+                resetPullSequence();
+                return;
+            }
+            trackingPull = true;
+            pullPointerId = event.getPointerId(0);
+            pullX = event.getRawX();
+            pullY = event.getRawY();
+            maxDown = maxSide = 0;
+            pullStarted = event.getEventTime();
+            return;
+        }
+        if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_CANCEL) {
+            resetPullSequence();
+            return;
+        }
+        if (!trackingPull) return;
+        if (event.findPointerIndex(pullPointerId) < 0 || !isWebAtTop()) {
+            resetPullSequence();
+            return;
+        }
+        float dy = event.getRawY() - pullY;
+        float dx = Math.abs(event.getRawX() - pullX);
+        maxDown = Math.max(maxDown, dy);
+        maxSide = Math.max(maxSide, dx);
+        if (action == MotionEvent.ACTION_MOVE) {
+            if (dy < -dp(24) || (maxSide > dp(38) && maxSide > maxDown * 0.85f)) {
+                resetPullSequence();
+            }
+            return;
+        }
+        if (action != MotionEvent.ACTION_UP) return;
+        stopTrackingPull();
+        long ended = event.getEventTime();
+        if (dy < dp(56) || maxSide > maxDown * 0.75f
+                || ended - pullStarted > 2000L) {
+            resetPullSequence();
+            return;
+        }
+        final int epoch = pullEpoch;
+        // The document check only prevents refresh in a modal or the search box.
+        // The gesture itself is measured entirely in native Android.
+        web.evaluateJavascript("(function(){try{return !document.querySelector('dialog[open],#cepBottomSearchPanel:not([hidden])')&&Math.max(window.scrollY||0,document.scrollingElement?document.scrollingElement.scrollTop:0)<=4}catch(e){return false}})()", result -> {
+            if (web == null || nativeRefreshing || epoch != pullEpoch) return;
+            if (!"true".equals(result)) { resetPullSequence(); return; }
+            int number = pullDetector.record(ended);
+            if (pullToast != null) pullToast.cancel();
+            if (number == 3) {
+                resetPullSequence();
+                refreshFromPull();
+            } else {
+                pullToast = Toast.makeText(this, "Yenilemek için " + (3 - number)
+                    + " kez daha aşağı çekin", Toast.LENGTH_SHORT);
+                pullToast.show();
+            }
+        });
+    }
+
+    private void refreshFromPull() {
+        if (web == null) return;
+        nativeRefreshing = true;
+        offlineMode = !hasInternet();
+        web.getSettings().setCacheMode(offlineMode
+            ? WebSettings.LOAD_CACHE_ELSE_NETWORK : WebSettings.LOAD_NO_CACHE);
+        Toast.makeText(this, "Sayfa yenileniyor…", Toast.LENGTH_SHORT).show();
+        progress.setVisibility(View.VISIBLE);
+        web.reload();
+        if (!offlineMode) syncOfflineFiles();
     }
 
     private static boolean allowed(Uri url) {
@@ -351,6 +478,7 @@ public final class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        resetPullSequence();
         sync.shutdownNow();
         if (web != null) {
             web.stopLoading();
