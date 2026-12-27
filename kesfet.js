@@ -19,7 +19,7 @@ const extras=[
   {id:'cep-platformu',name:'Cep Platformu',short:'Cep Platformu',kind:'app',icon:logo,tag:'Android uygulaması',desc:'Altunkaynak uygulamalarını, oyunlarını ve projelerini tek bir merkezde keşfedin.',action:apk('https://github.com/cepplatformu/cepplatformu.github.io/releases/download/cep-platformu-android-1.2-51024694835/CepPlatformu-1.2.apk')},
   {id:'altunkaynak-akilli-ev',name:'Altunkaynak Akıllı Ev',short:'Akıllı Ev',kind:'app',icon:'media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp',tag:'Web projesi',desc:'Akıllı yaşam cihazlarını ve ev otomasyonu projelerini keşfedin.',action:web('akilli-ev.html','Web sayfasını aç')}
 ];
-const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.map(a=>{
+const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.filter(a=>a.id!=='altunkaynak-ailesi').map(a=>{
   const play=a.links?.find(x=>x[1]==='store');
   return {...a,kind:'app',short:shortNames[a.id]||a.name.replace(/^Altunkaynak /,''),
     icon:a.iconSmall||a.icon||logo,action:publicApks[a.id]?apk(publicApks[a.id]):play?{kind:'store',url:play[2],label:'Google Play'}:null};
