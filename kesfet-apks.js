@@ -22,5 +22,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-metal-dedektoru-10-50e18e4a7685/metal-dedektoru-10-50e18e4a7685.apk",
     "versionCode": 10,
     "versionName": "1.9"
+  },
+  "navigasyon": {
+    "certificate": "2875cc2ee553137431e1b4bee1aa2a7924d6a95285ed676881ac4e9643e8f823",
+    "hasDiscover": false,
+    "sha256": "d3848091b35dd9402a4dcb0affdfb704aa4974b108ce404d2044dfab18d3d81e",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-navigasyon-44-d3848091b35d/navigasyon-44-d3848091b35d.apk",
+    "versionCode": 44,
+    "versionName": "0.38.4"
   }
 };
