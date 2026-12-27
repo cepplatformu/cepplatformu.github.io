@@ -1,10 +1,18 @@
 export const publishedApks = {
   "altunkaynak-akilli-ev": {
-    "url": "downloads/Altunkaynak-Akilli-Ev-1.1.apk",
-    "versionName": "1.1",
-    "versionCode": 2,
+    "certificate": "257e5633b10eb5397934535c69b9d7877f844840d4dc430020e131333abe9557",
     "hasDiscover": false,
     "sha256": "cef0db76d010788391acad1ef6fc0ef50efac0e83f56135b437b08706ea7f95f",
-    "certificate": "257e5633b10eb5397934535c69b9d7877f844840d4dc430020e131333abe9557"
+    "url": "downloads/Altunkaynak-Akilli-Ev-1.1.apk",
+    "versionCode": 2,
+    "versionName": "1.1"
+  },
+  "gece-gorusu": {
+    "certificate": "597460274174f4afc6f5393e731274644e66aaa74824a679c838a35321a4b85c",
+    "hasDiscover": false,
+    "sha256": "4020b0fbaad0183641efac0c72e652c0c03cb51a960d22bcc8a51f06b68a527b",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-gece-gorusu-2-4020b0fbaad0/gece-gorusu-2-4020b0fbaad0.apk",
+    "versionCode": 2,
+    "versionName": "1.0.1"
   }
 };
