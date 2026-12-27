@@ -38,5 +38,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-renkli-kareler-29-5505c65362d2/renkli-kareler-29-5505c65362d2.apk",
     "versionCode": 29,
     "versionName": "1.27"
+  },
+  "super-kulak": {
+    "certificate": "73428c16f2e132fe890ecf133df9e4496a92bb67d22b72abf919e0b104290ffe",
+    "hasDiscover": false,
+    "sha256": "10f375e803dbf41923db05d3ff52b1ea6b14e7da2a017e308015f29e8313e4af",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-super-kulak-1-10f375e803db/super-kulak-1-10f375e803db.apk",
+    "versionCode": 1,
+    "versionName": "1.0"
   }
 };
