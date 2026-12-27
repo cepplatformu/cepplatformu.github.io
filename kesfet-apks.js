@@ -46,5 +46,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-super-kulak-1-10f375e803db/super-kulak-1-10f375e803db.apk",
     "versionCode": 1,
     "versionName": "1.0"
+  },
+  "super-tarayici": {
+    "certificate": "c3ebe9334262959ca4bb389aa1a72ec9b691c03b47df3b866b67018bde570f85",
+    "hasDiscover": false,
+    "sha256": "ca85ef432c442a56f0b1f9b6f35b1a99286d5de89f8b11f6175b5f5c62fa3fbf",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-super-tarayici-20-ca85ef432c44/super-tarayici-20-ca85ef432c44.apk",
+    "versionCode": 20,
+    "versionName": "1.5.8"
   }
 };
