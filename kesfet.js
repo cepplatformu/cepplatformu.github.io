@@ -1,0 +1,91 @@
+import { apps as shopApps } from './store-catalog.js';
+const $ = id => document.getElementById(id);
+const logo='Mahmut-Altunkaynak-CPF-logo.webp';
+const apk=(path,label='APK indir')=>({kind:'apk',url:path,label});
+const web=(path,label='Aç')=>({kind:'web',url:path,label});
+const publicApks={
+  'evrensel-kumanda':'downloads/Evrensel-Kumanda-1.1.apk',
+  'hologram':'downloads/Altunkaynak-Hologram-1.2.apk',
+  'hayalet-telefon':'downloads/Hayalet-Telefon-1.3.apk',
+  'zaman-makinesi':'downloads/Altunkaynak-Zaman-Makinesi-v1.9.apk',
+  'teleskop':'https://github.com/cepplatformu/cepplatformu.github.io/releases/download/teleskop-v1.0-free/teleskop.apk'
+};
+const shortNames={'evrensel-kumanda':'Evrensel Kumanda','hologram':'Hologram','altunkaynak-ailesi':'Altunkaynak Ailesi','gece-gorusu':'Gece Görüşü'};
+const extras=[
+  {id:'renkli-kareler',name:'Altunkaynak Renkli Kareler',short:'Renkli Kareler',kind:'game',icon:'discover-media/renkli-icon.svg',tag:'Bulmaca · Reklamsız',desc:'Fotoğraflı 6×7 bulmaca oyununda parçaları yerleştirin, yatay ve dikey sıraları tamamlayın ve yeni fotoğrafları keşfedin.',features:['397 fotoğraf ve binlerce fotoğraf karesi.','Seviye ilerledikçe artan zorluk, rekor ve can hedefleri.','Nazik cam efektleri ve çevrimdışı Türkçe sesli kutlamalar.','Oyun durumunu saklayıp kaldığınız yerden devam etme.'],screenshots:[{src:'discover-media/renkli-screen.webp',caption:'Gerçek oyun ekranı · 397 fotoğraf ve CPF keşfet butonu'}]},
+  {id:'black-crush',name:'Altunkaynak Süper Black Crush',short:'Black Crush',kind:'game',icon:'discover-media/black-icon.svg',tag:'Bulmaca · Reklamsız',desc:'Renkli bloklarla satır ve sütunları tamamlayın. Zorlu yerleşimler, seri hamle ödülleri ve yüksek skor hedefleri.',features:['Üç parçalı oyun alanı.','Çoklu sıra temizleme ve bomba ödülleri.','Türkçe sesli oyun geri bildirimleri.'],screenshots:[]},
+  {id:'grand-city',name:'Altunkaynak Grand City',short:'Grand City',kind:'game',icon:'discover-media/grand-icon.png',tag:'3B şehir · Reklamsız',desc:'Sanal kıyı şehrinde dolaşın, araç kullanın, binaları ve alışveriş noktalarını keşfedin.',features:['Yaya hareketleri ve araç kullanımı.','Şehir, binalar, iç mekânlar, parklar ve mağazalar.','Grafik ayarları ve kayıtlı oyuna devam.'],screenshots:[{src:'discover-media/grand-coast.jpg',caption:'Geliştirme önizlemesi · kıyı bölgesi',wide:true},{src:'discover-media/grand-motion.png',caption:'Geliştirme önizlemesi · hareket',wide:true}],featureNote:'Görseller geliştirme önizlemeleridir; güncel Android oyun ekranı cihazda ayrıca doğrulanacaktır.'},
+  {id:'altunkaynak-chat',name:'Altunkaynak Chat',short:'Altunkaynak Chat',kind:'app',icon:logo,tag:'Geliştirme',desc:'Siyah ve altın CPF tasarımlı bağımsız sohbet uygulaması projesi.',features:['Profil ve güvenli oturum hedefleri.','Özel mesajlaşma ve sesli/görüntülü görüşme planı.'],featureNote:'Geliştirme aşamasındadır; üretim sürümü henüz yayımlanmadı.'},
+  {id:'cep-platformu',name:'Cep Platformu',short:'Cep Platformu',kind:'app',icon:logo,tag:'Android uygulaması',desc:'Altunkaynak uygulamalarını, oyunlarını ve projelerini tek bir merkezde keşfedin.',action:apk('https://github.com/cepplatformu/cepplatformu.github.io/releases/download/cep-platformu-android-1.2-51024694835/CepPlatformu-1.2.apk')},
+  {id:'altunkaynak-akilli-ev',name:'Altunkaynak Akıllı Ev',short:'Akıllı Ev',kind:'app',icon:'media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp',tag:'Web projesi',desc:'Akıllı yaşam cihazlarını ve ev otomasyonu projelerini keşfedin.',action:web('akilli-ev.html','Web sayfasını aç')}
+];
+const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.map(a=>{
+  const play=a.links?.find(x=>x[1]==='store');
+  return {...a,kind:'app',short:shortNames[a.id]||a.name.replace(/^Altunkaynak /,''),
+    icon:a.iconSmall||a.icon||logo,action:publicApks[a.id]?apk(publicApks[a.id]):play?{kind:'store',url:play[2],label:'Google Play'}:null};
+}),...extras.filter(a=>a.kind==='app')];
+const byId=new Map(catalog.map(a=>[a.id,a]));
+let filter='all', opened=null, requestedByClick=false, lastDetailTrigger=null;
+const grid=$('grid'),detail=$('detail'),viewer=$('viewer');
+function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function image(src,alt=''){const e=element('img');e.src=src||logo;e.alt=alt;e.loading='lazy';e.decoding='async';e.addEventListener('error',()=>{if(e.src!==new URL(logo,location.href).href)e.src=logo},{once:true});return e;}
+function actionLink(action,short=false){
+ const a=element('a',(short?'app-action ':'')+action.kind,short?(action.kind==='apk'?'İndir':action.kind==='web'?'Aç':'Play Store'):action.label);
+ a.href=action.url;
+ if(action.kind==='apk'&&!/^https:/.test(action.url))a.setAttribute('download','');
+ return a;
+}
+function render(){
+ const q=$('q').value.trim().toLocaleLowerCase('tr');
+ const items=catalog.filter(a=>(filter==='all'||a.kind===filter)&&(!q||[a.name,a.short,a.category,a.desc].join(' ').toLocaleLowerCase('tr').includes(q)));
+ $('heading').textContent=filter==='game'?'Oyunlar':filter==='app'?'Uygulamalar':'Uygulamalar ve oyunlar';$('count').textContent=items.length+' içerik';
+ const frag=document.createDocumentFragment();
+ for(const a of items){
+  const card=element('article','app');
+  const btn=element('button','app-open');btn.type='button';btn.setAttribute('aria-label',a.name+' ayrıntıları');btn.append(image(a.icon),element('span','app-name',a.short||a.name));btn.onclick=()=>navigateDetail(a,btn);
+  card.append(btn);
+  if(a.action){const link=actionLink(a.action,true);link.setAttribute('aria-label',a.name+' '+a.action.label);card.append(link);}
+  else {const unavailable=element('button','app-action unavailable','Ayrıntı');unavailable.type='button';unavailable.setAttribute('aria-label',a.name+' yayımlanma bilgisi');unavailable.onclick=()=>navigateDetail(a,unavailable);card.append(unavailable);}
+  frag.append(card);
+ }
+ grid.replaceChildren(frag);$('empty').hidden=items.length>0;
+}
+function navigateDetail(a,trigger){
+ lastDetailTrigger=trigger;requestedByClick=true;
+ if(location.hash==='#'+a.id)showDetail(a);else location.hash=a.id;
+}
+function showDetail(a){
+ if(opened?.id===a.id&&detail.open)return;
+ opened=a;const content=$('detail-content');content.replaceChildren();
+ const head=element('div','detail-top');head.append(image(a.icon));const copy=element('div');const title=element('h2',null,a.name);title.id='detail-name';copy.append(title,element('p',null,a.tag||'Android uygulaması'));head.append(copy);content.append(head);
+ const actions=element('div','detail-actions');
+ if(a.action)actions.append(actionLink(a.action));
+ else actions.append(element('p','availability','İndirilebilir APK henüz yayımlanmadı.'));
+ for(const link of a.links||[]){
+  if(link[1]==='join'||(link[0]==='play-volunteer'&&!a.action)){const el=actionLink({kind:'web',url:link[2],label:link[3]});el.className='secondary';actions.append(el);}
+ }
+ content.append(actions);
+ if(a.screenshots?.length){content.append(element('h3','section-title','Ekran görüntüleri'));const rail=element('div','shots');for(const shot of a.screenshots){
+  const b=element('button','shot'+(shot.wide?' wide':''));b.type='button';const caption=shot.caption||a.name;b.setAttribute('aria-label',caption+' büyüt');b.append(image(shot.preview||shot.src,caption),element('span',null,caption));b.onclick=()=>{$('viewer-img').src=shot.src||shot.preview;$('viewer-img').alt=caption;$('viewer-caption').textContent=caption;viewer.showModal();};rail.append(b);
+ }content.append(rail)}else content.append(element('p','availability','Ekran görüntüleri henüz eklenmedi.'));
+ content.append(element('h3','section-title','Hakkında'),element('p','detail-description',a.desc));
+ if(a.features?.length){const list=element('ul','features');for(const feature of a.features)list.append(element('li',null,feature));content.append(list);}
+ if(a.featureNote)content.append(element('p','note',a.featureNote));
+ if(!detail.open)detail.showModal();detail.scrollTop=0;$('back').focus({preventScroll:true});
+}
+function syncHash(){
+ const id=location.hash.slice(1);const a=byId.get(id);
+ if(a){showDetail(a);}else{if(viewer.open)viewer.close();if(detail.open)detail.close();opened=null;lastDetailTrigger?.focus({preventScroll:true});}
+}
+function closeDetail(){
+ if(viewer.open)viewer.close();
+ if(requestedByClick){requestedByClick=false;history.back();}
+ else{history.replaceState(null,'',location.pathname+location.search);syncHash();}
+}
+$('back').onclick=closeDetail;$('close').onclick=closeDetail;
+detail.addEventListener('cancel',e=>{e.preventDefault();closeDetail()});
+$('viewer-close').onclick=()=>viewer.close();viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+$('q').addEventListener('input',render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+window.addEventListener('hashchange',()=>{if(!location.hash)requestedByClick=false;syncHash()});
+render();syncHash();

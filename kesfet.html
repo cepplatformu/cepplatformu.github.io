@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1423">
+<meta name="description" content="Mahmut Altunkaynak'ın reklamsız oyunlarını ve Android uygulamalarını keşfedin.">
+<meta name="robots" content="noindex">
+<title>Keşfet · Mahmut Altunkaynak</title>
+<link rel="icon" href="Mahmut-Altunkaynak-CPF-logo.webp">
+<link rel="stylesheet" href="kesfet.css?v=1">
+<script type="module" src="kesfet.js?v=1"></script>
+</head>
+<body>
+<main class="phone">
+  <header class="brand">
+    <img src="Mahmut-Altunkaynak-CPF-logo.webp" width="56" height="56" alt="CPF" decoding="async" fetchpriority="high">
+    <div><h1>MAHMUT ALTUNKAYNAK</h1><p>Tüm oyunlar reklamsızdır.</p></div>
+  </header>
+  <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Uygulama veya oyun ara" autocomplete="off" aria-label="Uygulama veya oyun ara"></div>
+  <nav class="filters" aria-label="Katalog filtreleri"><button data-filter="all" aria-pressed="true">Tümü</button><button data-filter="game" aria-pressed="false">Oyunlar</button><button data-filter="app" aria-pressed="false">Uygulamalar</button></nav>
+  <div class="catalog-meta"><h2 id="heading">Uygulamalar ve oyunlar</h2><span id="count" aria-live="polite"></span></div>
+  <section class="grid" id="grid" aria-label="Uygulamalar ve oyunlar"></section>
+  <p id="empty" hidden>Aramanıza uygun sonuç bulunamadı.</p>
+  <noscript>Uygulamaları görüntülemek için tarayıcınızda JavaScript'i etkinleştirin.</noscript>
+  <footer><img src="Mahmut-Altunkaynak-CPF-logo.webp" alt="" width="22" height="22" loading="lazy"><span>Altunkaynak Technologies</span></footer>
+</main>
+<dialog id="detail" aria-labelledby="detail-name">
+  <div class="detail-shell"><div class="detail-bar"><button id="back" class="back" aria-label="Kataloğa dön">‹</button><span>Uygulama ayrıntıları</span><button id="close" class="close" aria-label="Kapat">×</button></div><div id="detail-content"></div></div>
+</dialog>
+<dialog id="viewer" aria-label="Ekran görüntüsü"><button id="viewer-close" class="close" aria-label="Görüntüyü kapat">×</button><img id="viewer-img" alt=""><p id="viewer-caption"></p></dialog>
+</body>
+</html>
