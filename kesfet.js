@@ -20,11 +20,13 @@ const extras=[
   {id:'cep-platformu',name:'Cep Platformu',short:'Cep Platformu',kind:'app',icon:logo,tag:'Android uygulaması',desc:'Altunkaynak uygulamalarını, oyunlarını ve projelerini tek bir merkezde keşfedin.',action:apk('https://github.com/cepplatformu/cepplatformu.github.io/releases/download/cep-platformu-android-1.2-51024694835/CepPlatformu-1.2.apk')},
   {id:'altunkaynak-akilli-ev',name:'Altunkaynak Akıllı Ev',short:'Akıllı Ev',kind:'app',icon:'media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp',tag:'Web projesi',desc:'Akıllı yaşam cihazlarını ve ev otomasyonu projelerini keşfedin.',action:web('akilli-ev.html','Web sayfasını aç')}
 ];
-const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.filter(a=>a.id!=='altunkaynak-ailesi').map(a=>{
+const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.map(a=>{
+  if(a.id==='altunkaynak-ailesi')return {...a,kind:'app',short:'Altunkaynak Ailesi',icon:a.iconSmall||a.icon||logo,tag:'Özel · Şifreli APK',links:[],screenshots:[],action:{kind:'protected',url:'aile-indir.html',label:'Şifreli APK indir'},featureNote:'İndirme şifresi yalnızca APK dosyasını açar. Uygulamadaki aile arşivine erişim için ayrıca yetkili üyelik gerekir.'};
   const play=a.links?.find(x=>x[1]==='store');
   return {...a,kind:'app',short:shortNames[a.id]||a.name.replace(/^Altunkaynak /,''),
     icon:a.iconSmall||a.icon||logo,action:publicApks[a.id]?apk(publicApks[a.id]):play?{kind:'store',url:play[2],label:'Google Play'}:null};
 }),...extras.filter(a=>a.kind==='app')].map(a=>{
+  if(a.id==='altunkaynak-ailesi')return a; // Never take a public APK override for the family.
   const update=publishedApks[a.id];
   if(!update||typeof update.url!=='string'||!(/^(downloads\/[A-Za-z0-9._-]+\.apk|https:\/\/github\.com\/cepplatformu\/cepplatformu\.github\.io\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.apk)$/.test(update.url)))return a;
   return {...a,previousAction:a.action,action:apk(update.url),releaseInfo:update};
@@ -35,7 +37,7 @@ const grid=$('grid'),detail=$('detail'),viewer=$('viewer');
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function image(src,alt=''){const e=element('img');e.src=src||logo;e.alt=alt;e.loading='lazy';e.decoding='async';e.addEventListener('error',()=>{if(e.src!==new URL(logo,location.href).href)e.src=logo},{once:true});return e;}
 function actionLink(action,short=false){
- const a=element('a',(short?'app-action ':'')+action.kind,short?(action.kind==='apk'?'İndir':action.kind==='web'?'Aç':'Play Store'):action.label);
+ const a=element('a',(short?'app-action ':'')+action.kind,short?(action.kind==='apk'?'İndir':action.kind==='protected'?'Şifreli indir':action.kind==='web'?'Aç':'Play Store'):action.label);
  a.href=action.url;
  if(action.kind==='apk'&&!/^https:/.test(action.url))a.setAttribute('download','');
  return a;
@@ -98,3 +100,4 @@ $('q').addEventListener('input',render);
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
 window.addEventListener('hashchange',()=>{if(!location.hash)requestedByClick=false;syncHash()});
 render();syncHash();
+

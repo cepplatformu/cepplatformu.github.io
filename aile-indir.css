@@ -1,0 +1,16 @@
+.family-download{max-width:450px;padding-top:calc(23px + env(safe-area-inset-top))}
+.family-back{display:inline-flex;min-height:42px;align-items:center;padding:0 7px;color:var(--gold);font-weight:700}
+.family-panel{border:1px solid #b7975c66;border-radius:27px;background:linear-gradient(150deg,#251c2c,#182337 62%,#111b2a);padding:24px;box-shadow:0 12px 36px #0005}
+.family-icon{width:84px;height:84px;border-radius:21px;border:1px solid #c8a46b;margin:0 auto 17px;object-fit:cover}
+.family-panel h1{text-align:center;color:var(--gold);font-size:24px;margin:0 0 6px}
+.family-sub{text-align:center;color:#d6cad9;margin:0 0 20px;font-size:14px}
+.family-panel label{display:block;font-weight:700;margin:20px 0 8px}
+.family-password{display:flex;border:1px solid #c7a26768;border-radius:13px;background:#0e1826;overflow:hidden}
+.family-password:focus-within{border-color:var(--gold)}
+.family-password input{min-width:0;flex:1;padding:14px 11px;background:transparent;border:0;color:var(--ink);font-size:16px;outline:0}
+.family-password button{background:#243149;border:0;color:var(--gold);padding:0 13px;font-size:13px}
+#unlock,.family-save{display:block;text-align:center;width:100%;padding:15px 10px;margin:14px 0 0;border:0;border-radius:14px;background:linear-gradient(120deg,#fce2aa,#c69a55);color:#201708;font-weight:800;min-height:47px}
+#unlock:disabled{opacity:.45}.family-save[hidden],progress[hidden]{display:none}
+#progress{width:100%;accent-color:#8ae5b1;margin-top:20px}
+#status{font-size:14px;line-height:1.5;min-height:1em;color:var(--green);overflow-wrap:anywhere}
+.family-note{font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid #fff2;padding-top:14px;margin:20px 0 0}
