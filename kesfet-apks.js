@@ -54,5 +54,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-super-tarayici-20-ca85ef432c44/super-tarayici-20-ca85ef432c44.apk",
     "versionCode": 20,
     "versionName": "1.5.8"
+  },
+  "termal-kamera": {
+    "certificate": "30605167bd65132eafe436311fa021a77d32e6d1280033dc2d68e54c5a1b23ff",
+    "hasDiscover": false,
+    "sha256": "8762393fb8a29e43f30819e52bad2198a0c3877e7115a34c920be731e030cdc9",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-termal-kamera-140-8762393fb8a2/termal-kamera-140-8762393fb8a2.apk",
+    "versionCode": 140,
+    "versionName": "1.140"
   }
 };
