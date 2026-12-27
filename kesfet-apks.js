@@ -14,5 +14,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-gece-gorusu-2-4020b0fbaad0/gece-gorusu-2-4020b0fbaad0.apk",
     "versionCode": 2,
     "versionName": "1.0.1"
+  },
+  "metal-dedektoru": {
+    "certificate": "6072ce29a7f3aaa5ff10546064221863569f69292027e83d4a4e679b973d92bb",
+    "hasDiscover": false,
+    "sha256": "50e18e4a768517ca3ebbad7a7ab6873c0a3c771c41b3eabd2f5bd86673a50324",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-metal-dedektoru-10-50e18e4a7685/metal-dedektoru-10-50e18e4a7685.apk",
+    "versionCode": 10,
+    "versionName": "1.9"
   }
 };
