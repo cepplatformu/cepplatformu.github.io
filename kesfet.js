@@ -1,4 +1,5 @@
 import { apps as shopApps } from './store-catalog.js';
+import { publishedApks } from './kesfet-apks.js';
 const $ = id => document.getElementById(id);
 const logo='Mahmut-Altunkaynak-CPF-logo.webp';
 const apk=(path,label='APK indir')=>({kind:'apk',url:path,label});
@@ -23,7 +24,11 @@ const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.filter(a=>a.id!=
   const play=a.links?.find(x=>x[1]==='store');
   return {...a,kind:'app',short:shortNames[a.id]||a.name.replace(/^Altunkaynak /,''),
     icon:a.iconSmall||a.icon||logo,action:publicApks[a.id]?apk(publicApks[a.id]):play?{kind:'store',url:play[2],label:'Google Play'}:null};
-}),...extras.filter(a=>a.kind==='app')];
+}),...extras.filter(a=>a.kind==='app')].map(a=>{
+  const update=publishedApks[a.id];
+  if(!update||typeof update.url!=='string'||!(/^(downloads\/[A-Za-z0-9._-]+\.apk|https:\/\/github\.com\/cepplatformu\/cepplatformu\.github\.io\/releases\/download\/[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+\.apk)$/.test(update.url)))return a;
+  return {...a,previousAction:a.action,action:apk(update.url),releaseInfo:update};
+});
 const byId=new Map(catalog.map(a=>[a.id,a]));
 let filter='all', opened=null, requestedByClick=false, lastDetailTrigger=null;
 const grid=$('grid'),detail=$('detail'),viewer=$('viewer');
@@ -60,7 +65,11 @@ function showDetail(a){
  const head=element('div','detail-top');head.append(image(a.icon));const copy=element('div');const title=element('h2',null,a.name);title.id='detail-name';copy.append(title,element('p',null,a.tag||'Android uygulaması'));head.append(copy);content.append(head);
  const actions=element('div','detail-actions');
  if(a.action)actions.append(actionLink(a.action));
- else actions.append(element('p','availability','İndirilebilir APK henüz yayımlanmadı.'));
+ if(a.releaseInfo){
+  const v=a.releaseInfo;actions.append(element('p','availability','Sürüm '+v.versionName+(v.hasDiscover?' · Keşfet butonlu':' · Önceki sürüm; yeni Keşfet butonu henüz eklenmedi.')));
+  if(a.previousAction?.kind==='web'||a.previousAction?.kind==='store'){const other=actionLink(a.previousAction);other.className='secondary';actions.append(other);}
+ }
+ if(!a.action)actions.append(element('p','availability','İndirilebilir APK henüz yayımlanmadı.'));
  for(const link of a.links||[]){
   if(link[1]==='join'||(link[0]==='play-volunteer'&&!a.action)){const el=actionLink({kind:'web',url:link[2],label:link[3]});el.className='secondary';actions.append(el);}
  }
