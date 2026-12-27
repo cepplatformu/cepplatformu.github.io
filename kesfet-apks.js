@@ -30,5 +30,13 @@ export const publishedApks = {
     "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-navigasyon-44-d3848091b35d/navigasyon-44-d3848091b35d.apk",
     "versionCode": 44,
     "versionName": "0.38.4"
+  },
+  "renkli-kareler": {
+    "certificate": "2a4703081b565164a4c7d83bd3c5a86a27f509ec2a3f3b17241a6ad2486df777",
+    "hasDiscover": true,
+    "sha256": "5505c65362d275f3fa6fcfd0d624478311e80a1876cbb5cd9f4e5d64aac61c57",
+    "url": "https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-renkli-kareler-29-5505c65362d2/renkli-kareler-29-5505c65362d2.apk",
+    "versionCode": 29,
+    "versionName": "1.27"
   }
 };
