@@ -1185,7 +1185,26 @@ body .site-header.crystal-header .cep-language{color:#17334c!important}
 <style id="first-paint-stability">html,body{max-width:100%;overflow-x:clip}#cepSmartHomeLink{width:100%;max-width:100%;min-width:0}#cepSmartHomeBanner{width:calc(100% - 6px);aspect-ratio:3/1;overflow:hidden}#cepSmartHomeBanner img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;display:block}body .site-header.crystal-header{backdrop-filter:blur(8px) saturate(115%)!important;-webkit-backdrop-filter:blur(8px) saturate(115%)!important}body .site-header .cpf-brand-logo{border-radius:50%!important;flex-shrink:0} .cep-project-strip .cep-project-tile{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
 <link rel="preload" as="image" href="media/previews/altunkaynak-akilli-ev-banner.webp" fetchpriority="high">
 <link rel="preload" as="image" href="Mahmut-Altunkaynak-CPF-logo.webp">
-</head>
+<style id="compact-mobile-header-v1">
+@media(max-width:700px){
+body .site-header.crystal-header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;padding:7px 8px!important;min-height:54px!important;height:auto!important;border-radius:18px!important;width:calc(100% - 12px)!important;box-sizing:border-box!important}
+body .crystal-header .brand{order:0!important;flex:1 1 0!important;min-width:0!important;gap:5px!important;overflow:hidden}
+body .site-header .cpf-brand-logo{width:34px!important;height:34px!important}
+body .crystal-header .brand-text{font-size:9px!important;line-height:1.1!important;letter-spacing:0!important}
+body .crystal-header .brand-sub{font-size:8px!important;white-space:nowrap}
+body .crystal-header .cep-top-actions{order:1!important;display:flex!important;flex:0 0 auto!important;width:auto!important;gap:4px!important;padding:0!important;margin:0!important;border:0!important}
+body .crystal-header .header-nav{order:2!important;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important}
+body .crystal-header .header-link{display:none!important}
+body .crystal-header .cep-top-actions button,body .crystal-header #openSiteMenu,body .crystal-header .cep-language{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;max-width:36px!important;flex:0 0 36px!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;background:linear-gradient(145deg,#ffffffb8,#c5dfef65)!important;border:1px solid #fff!important;box-shadow:inset 0 1px 2px #fff,0 2px 5px #345a7826!important;backdrop-filter:none!important}
+body .crystal-header .cep-top-actions button[hidden]{display:none!important}
+body .crystal-header .cep-top-actions button span{display:none!important}
+body .crystal-header .cep-top-actions svg{width:20px!important;height:20px!important;display:block!important}
+body .crystal-header .cep-language{order:3!important}
+body .crystal-header .cep-language select{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important}
+body .crystal-header .menu-lines{width:17px!important}
+}
+@media(max-width:340px){body .crystal-header .brand-text{font-size:8px!important}body .crystal-header .brand-sub{display:none!important}body .site-header .cpf-brand-logo{width:29px!important;height:29px!important}}
+</style></head>
 <body>
 
 
@@ -1197,11 +1216,11 @@ body .site-header.crystal-header .cep-language{color:#17334c!important}
 
 <div class="cep-top-actions">
 
-<button id="homeAccountButton" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
+<button id="homeAccountButton" aria-label="Hesap ve yönetici paneli" title="Hesap ve yönetici paneli" type="button" data-open="cepAccountDrawer" aria-haspopup="dialog">
 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>
 <span id="homeAccountLabel">Giriş yap</span>
 </button>
-<button type="button" data-open="cepSupportDrawer" aria-haspopup="dialog">
+<button type="button" data-open="cepSupportDrawer" aria-label="Canlı destek" title="Canlı destek" aria-haspopup="dialog">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v6H3zM18 13h3v6h-3zM18 19c0 3-3 3-6 3"/></svg>
 <span>Canlı Destek</span><i class="crystal-online"></i>
 </button>
