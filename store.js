@@ -5,7 +5,7 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const btn=(label,fn,primary=false)=>{const n=el('button','btn'+(primary?' primary':''),label);n.type='button';n.onclick=fn;return n};
 const link=(label,href,primary=false)=>{const n=el('a','btn'+(primary?' primary':''),label);n.href=href;return n};
 const icon=(a,large=false)=>{
- const i=el('img','appicon');i.alt=a.name+' uygulama ikonu';i.loading='eager';i.decoding='async';i.width=large?320:144;i.height=large?320:144;
+ const i=el('img','appicon');i.alt=a.name+' uygulama ikonu';i.loading=large?'eager':'lazy';i.decoding='async';i.width=large?320:144;i.height=large?320:144;
  const optimized=large?(a.iconPreview||a.icon):(a.iconSmall||a.iconPreview||a.icon);
  // A network failure must never show another application's icon.
  i.onerror=()=>{if(i.getAttribute('src')!==a.icon){i.src=a.icon}else{i.onerror=null;i.removeAttribute('src');i.classList.add('image-unavailable')}};
@@ -114,7 +114,7 @@ function buildGallery(a){
  const rail=el('div','shot-rail');rail.setAttribute('aria-label',a.name+' ekran görüntüleri; yatay kaydır');
  for(const [i,shot] of a.screenshots.entries()){
   const tile=el('button','shot-tile');if(shot.wide||shot.square){tile.style.width='min(80vw,345px)';tile.style.flex='0 0 auto';}tile.type='button';tile.setAttribute('aria-label',shot.caption+' — büyük görüntü');
-  const img=el('img','shot-preview');img.alt=shot.caption;img.width=shot.previewWidth||400;img.height=shot.previewHeight||890;img.decoding='async';img.loading='eager';img.fetchPriority=i<2?'high':'auto';
+  const img=el('img','shot-preview');img.alt=shot.caption;img.width=shot.previewWidth||400;img.height=shot.previewHeight||890;img.decoding='async';img.loading=i<2?'eager':'lazy';img.fetchPriority=i<2?'high':'low';
   img.onerror=()=>{if(img.getAttribute('src')!==shot.src)img.src=shot.src;else img.onerror=null};
   img.src=shot.preview||shot.src;if(shot.wide||shot.square){img.style.aspectRatio=shot.square?'1 / 1':'16 / 9';img.style.width='100%';img.style.height='auto';img.style.objectFit='contain';}
   tile.append(img,el('span','shot-caption',shot.caption));tile.onclick=()=>showScreenshot(a,i);rail.append(tile);
@@ -202,15 +202,15 @@ let mediaWarmStarted=false;
 function preheatMedia(){
  if(mediaWarmStarted)return;mediaWarmStarted=true;
  const restricted=navigator.connection&&(navigator.connection.saveData||['slow-2g','2g'].includes(navigator.connection.effectiveType));
- const urls=restricted?warmMedia.slice(0,22):warmMedia;
+ if(restricted)return;const urls=warmMedia.slice(0,8);
  let cursor=0;function next(){if(cursor>=urls.length)return;const img=new Image();img.fetchPriority='low';img.decoding='async';img.onload=img.onerror=next;img.src=urls[cursor++]}
- for(let i=0;i<3;i++)next();
+ next();
 }
 function startMediaCache(){
  if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.getRegistration().then(reg=>{
   const existing=reg?.active||reg?.waiting||reg?.installing;
   if(existing&&!new URL(existing.scriptURL).pathname.endsWith('/media-cache-sw.js'))return;
-  return navigator.serviceWorker.register('./media-cache-sw.js?v=remote11',{scope:'./'});
+  return navigator.serviceWorker.register('./media-cache-sw.js?v=turbo2',{scope:'./'});
  }).catch(()=>{});}
  const later=()=>{if('requestIdleCallback' in window)requestIdleCallback(preheatMedia,{timeout:1700});else setTimeout(preheatMedia,600)};
  if(document.readyState==='complete')later();else window.addEventListener('load',later,{once:true});
