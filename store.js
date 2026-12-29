@@ -4,8 +4,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 const btn=(label,fn,primary=false)=>{const n=el('button','btn'+(primary?' primary':''),label);n.type='button';n.onclick=fn;return n};
 const link=(label,href,primary=false)=>{const n=el('a','btn'+(primary?' primary':''),label);n.href=href;return n};
-const icon=(a,large=false)=>{
- const i=el('img','appicon');i.alt=a.name+' uygulama ikonu';i.loading=large?'eager':'lazy';i.decoding='async';i.width=large?320:144;i.height=large?320:144;
+const icon=(a,large=false,priority=false)=>{
+ const i=el('img','appicon');i.alt=a.name+' uygulama ikonu';i.loading=large||priority?'eager':'lazy';i.fetchPriority=priority?'high':'auto';i.decoding='async';i.width=large?320:144;i.height=large?320:144;
  const optimized=large?(a.iconPreview||a.icon):(a.iconSmall||a.iconPreview||a.icon);
  // A network failure must never show another application's icon.
  i.onerror=()=>{if(i.getAttribute('src')!==a.icon){i.src=a.icon}else{i.onerror=null;i.removeAttribute('src');i.classList.add('image-unavailable')}};
@@ -37,10 +37,10 @@ function render(){
  const signature=JSON.stringify(list.map(a=>[a.id,a.name,a.compact,a.tag,a.iconSmall||a.icon,a.links,a.screenshots?.length,sellable(a),sellable(a)?price(a):'',favorites.has(a.id)]));
  if(signature===catalogSignature)return;catalogSignature=signature;
  $('catalog').replaceChildren();
- for(const a of list){
+ for(const [cardIndex,a] of list.entries()){
   const card=el('article','card compact-card');
   const overview=el('button','compact-open');overview.type='button';overview.setAttribute('aria-haspopup','dialog');overview.setAttribute('aria-controls','details');overview.setAttribute('aria-label',a.name+' — Ayrıntılar');overview.onclick=()=>openApp(a.id);
-  const top=el('span','compact-top');top.append(icon(a));
+  const top=el('span','compact-top');top.append(icon(a,false,cardIndex<6));
   const title=el('span','app-name',a.name);
   const status=el('span','status'+(sellable(a)?' live':''),isFree(a)?(requestedFree[a.id]?'Ücretsiz · APK':'Ücretsiz · APK hazırlanıyor'):sellable(a)?'Site satışına açık':a.tag);
   overview.append(top,title,el('span','muted compact-description',a.compact),status);
@@ -202,7 +202,7 @@ let mediaWarmStarted=false;
 function preheatMedia(){
  if(mediaWarmStarted)return;mediaWarmStarted=true;
  const restricted=navigator.connection&&(navigator.connection.saveData||['slow-2g','2g'].includes(navigator.connection.effectiveType));
- if(restricted)return;const urls=warmMedia.slice(0,8);
+ if(restricted)return;const urls=[];
  let cursor=0;function next(){if(cursor>=urls.length)return;const img=new Image();img.fetchPriority='low';img.decoding='async';img.onload=img.onerror=next;img.src=urls[cursor++]}
  next();
 }
