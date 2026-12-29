@@ -783,3 +783,8 @@ const discoverGames=[
   {id:'grand-city',name:'Altunkaynak Grand City',short:'Grand City',kind:'game',icon:'discover-media/grand-icon.png',tag:'3B şehir · Reklamsız',desc:'Sanal kıyı şehrinde dolaşın, araç kullanın, binaları ve alışveriş noktalarını keşfedin.',features:['Yaya hareketleri ve araç kullanımı.','Şehir, binalar, iç mekânlar, parklar ve mağazalar.','Grafik ayarları ve kayıtlı oyuna devam.'],screenshots:[{src:'discover-media/grand-coast.jpg',caption:'Geliştirme önizlemesi · kıyı bölgesi',wide:true},{src:'discover-media/grand-motion.png',caption:'Geliştirme önizlemesi · hareket',wide:true}],featureNote:'Görseller geliştirme önizlemeleridir; güncel Android oyun ekranı cihazda ayrıca doğrulanacaktır.'},
 ];
 apps.push(...discoverGames.map(g=>({...g,category:'Oyunlar',compact:g.tag,links:g.action?[['test-apk','download',g.action.url,'Ücretsiz APK indir']]:g.id==='renkli-kareler'?[['test-apk','download','https://github.com/cepplatformu/cepplatformu.github.io/releases/download/kesfet-renkli-kareler-29-5505c65362d2/renkli-kareler-29-5505c65362d2.apk','Ücretsiz APK indir']]:[],screenshots:[...g.screenshots,...(g.snakeGallery||[])]})));
+
+// Preferred homepage order; all other entries retain their relative order.
+const homepageOrder=["kobra-yilan","grand-city","renkli-kareler","zaman-makinesi","termal-kamera","gece-gorusu","super-kulak","teleskop","black-crush","super-tarayici"];
+const homepageRank=id=>{const i=homepageOrder.indexOf(id);return i<0?homepageOrder.length:i;};
+apps.sort((a,b)=>homepageRank(a.id)-homepageRank(b.id));
