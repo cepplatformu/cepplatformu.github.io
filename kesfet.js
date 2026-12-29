@@ -21,7 +21,7 @@ const extras=[
   {id:'cep-platformu',name:'Cep Platformu',short:'Cep Platformu',kind:'app',icon:logo,tag:'Android uygulaması',desc:'Altunkaynak uygulamalarını, oyunlarını ve projelerini tek bir merkezde keşfedin.',action:apk('https://github.com/cepplatformu/cepplatformu.github.io/releases/download/cep-platformu-android-1.2-51024694835/CepPlatformu-1.2.apk')},
   {id:'altunkaynak-akilli-ev',name:'Altunkaynak Akıllı Ev',short:'Akıllı Ev',kind:'app',icon:'media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp',tag:'Web projesi',desc:'Akıllı yaşam cihazlarını ve ev otomasyonu projelerini keşfedin.',action:web('akilli-ev.html','Web sayfasını aç')}
 ];
-const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.map(a=>{
+const catalog=[...extras.filter(a=>a.kind==='game'),...shopApps.filter(a=>!extras.some(e=>e.id===a.id)).map(a=>{
   if(a.id==='altunkaynak-ailesi')return {...a,kind:'app',short:'Altunkaynak Ailesi',icon:a.iconSmall||a.icon||logo,tag:'Özel · Şifreli APK',links:[],screenshots:[],action:{kind:'protected',url:'aile-indir.html',label:'Şifreli APK indir'},featureNote:'İndirme şifresi yalnızca APK dosyasını açar. Uygulamadaki aile arşivine erişim için ayrıca yetkili üyelik gerekir.'};
   const play=a.links?.find(x=>x[1]==='store');
   return {...a,kind:'app',short:shortNames[a.id]||a.name.replace(/^Altunkaynak /,''),
