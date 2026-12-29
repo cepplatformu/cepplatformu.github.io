@@ -13,3 +13,6 @@ dialog{color:var(--ink);background:#111d2e;border:0;padding:0;max-width:540px;wi
 
 
 .app-action.protected,.detail-actions .protected{background:#402d42;color:#ffe1a5;border:1px solid #a58b5b}.app-action.protected{font-size:clamp(9px,2.5vw,12px)}
+
+.shot.square{width:min(85%,345px)}
+.shot.square img{aspect-ratio:1/1;object-fit:contain}
