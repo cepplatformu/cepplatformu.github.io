@@ -508,7 +508,7 @@ inset 0 -1px 2px rgba(255,255,255,.65),
 
 
 <link rel="modulepreload" href="store-catalog.js?v=order1">
-<link rel="modulepreload" href="store.js?v=glassfast3">
+<link rel="modulepreload" href="store.js?v=stable4">
 <style id="cep-language-and-free-download-v1">
 .cep-language{position:relative;display:grid;place-items:center;order:4;flex:none;width:clamp(35px,10vw,58px);height:clamp(35px,10vw,58px);border-radius:50%;color:#10243d;border:1.5px solid #fff;background:radial-gradient(ellipse at 27% 10%,#fff 0%,#ffffff88 15%,transparent 40%),linear-gradient(145deg,#ffffffb0,#b8d9ed80 55%,#f8f9ffbc);box-shadow:inset 0 2px 3px #fff,inset -2px -3px 5px #9fc9eb88,0 3px 8px #6489ae44}
 .cep-language svg{width:58%;height:58%;pointer-events:none}
@@ -527,7 +527,665 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 }
 </style><script defer src="site-language.js?v=1"></script>
 <link rel="stylesheet" href="shared/cpf-discover.css">
-<style id="cep-fast-glass">.compact-card,.card,.app{--liquid-lens:blur(5px) saturate(120%);}.compact-card{content-visibility:auto;contain-intrinsic-size:auto 220px;} .glass-moving .compact-card,.glass-moving .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;} </style><style id="header-glass-fast">body .site-header.crystal-header{backdrop-filter:blur(8px) saturate(115%)!important;-webkit-backdrop-filter:blur(8px) saturate(115%)!important;}body .site-header .cpf-brand-logo{border-radius:50%!important;clip-path:circle(50%);}body .drawer-brand img[src="Mahmut-Altunkaynak-CPF-logo.webp"]{border-radius:50%!important;}</style></head>
+<style id="cep-fast-glass">.compact-card,.card,.app{--liquid-lens:blur(5px) saturate(120%);}.compact-card{content-visibility:auto;contain-intrinsic-size:auto 220px;} .glass-moving .compact-card,.glass-moving .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;} </style><style id="header-glass-fast">body .site-header.crystal-header{backdrop-filter:blur(8px) saturate(115%)!important;-webkit-backdrop-filter:blur(8px) saturate(115%)!important;}body .site-header .cpf-brand-logo{border-radius:50%!important;clip-path:circle(50%);}body .drawer-brand img[src="Mahmut-Altunkaynak-CPF-logo.webp"]{border-radius:50%!important;}</style>
+<style id="premium-glass-v35">
+body{
+background:
+radial-gradient(ellipse at 15% 20%,#ffffff 0%,transparent 42%),
+radial-gradient(ellipse at 85% 35%,#c4cfdf 0%,transparent 48%),
+radial-gradient(ellipse at 20% 80%,#e8dfcb 0%,transparent 45%),
+linear-gradient(145deg,#edf1f6,#bfcbd9,#faf8f3)
+!important;
+background-attachment:fixed!important;
+}
+
+.app,.glass,.mini-link,
+.filter-option,.btn,.icon-btn,
+button{
+position:relative;
+}
+
+.app::after,
+.mini-link::after,
+.filter-option::after,
+.btn::after,
+.icon-btn::after,
+.glass::after,
+.drawer-menu-list a::after,
+button::after{
+content:"";
+position:absolute;
+inset:0;
+padding:2px;
+border-radius:inherit;
+pointer-events:none;
+background:conic-gradient(
+from var(--glass-angle,45deg),
+#ffffff,
+#b8dfffaa 15%,
+#ffffff88 28%,
+#ffe9bbaa 42%,
+#ffffffee 55%,
+#f4c6e4aa 72%,
+#d5eaff99 88%,
+#ffffff
+);
+-webkit-mask:
+linear-gradient(#fff 0 0) content-box,
+linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;
+mask-composite:exclude;
+}
+</style>
+<style id="performance-v36">
+html{
+scroll-behavior:auto!important;
+}
+.app,.mini-link,.filter-option,
+.btn,.icon-btn,button,a{
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+.app,.mini-link,.filter-option,
+.btn,.icon-btn,button{
+transition-duration:.10s!important;
+}
+.app{
+contain:layout style;
+}
+.app img{
+decoding:async;
+}
+</style>
+<style id="compact-glass-v41">
+dialog.drawer{
+position:fixed!important;
+inset:0!important;
+margin:auto!important;
+width:min(390px,calc(100vw - 38px))!important;
+height:fit-content!important;
+max-height:76dvh!important;
+min-height:0!important;
+border-radius:26px!important;
+overflow:hidden!important;
+}
+
+dialog.drawer[open]{
+display:flex!important;
+flex-direction:column!important;
+}
+
+.drawer-head{
+flex:none!important;
+padding:12px 16px!important;
+gap:8px!important;
+}
+
+.drawer-head h2{
+font-size:18px!important;
+line-height:1.2!important;
+}
+
+.drawer-body{
+min-height:0!important;
+overflow-y:auto!important;
+overscroll-behavior:contain;
+padding:14px 16px!important;
+font-size:13px!important;
+line-height:1.5!important;
+}
+
+.drawer-body h3{
+font-size:16px!important;
+margin:12px 0 8px!important;
+}
+
+.drawer-body p{
+margin:8px 0!important;
+}
+
+.drawer-body .btn,
+.drawer-menu-list button,
+.drawer-menu-list a{
+min-height:36px!important;
+padding:9px 13px!important;
+border-radius:18px!important;
+font-size:12px!important;
+line-height:1.3!important;
+margin-bottom:6px!important;
+}
+
+.drawer-head .close-drawer{
+width:32px!important;
+height:32px!important;
+min-height:32px!important;
+border-radius:50%!important;
+font-size:21px!important;
+}
+
+.drawer-brand img{
+width:48px!important;
+height:48px!important;
+object-fit:contain;
+}
+
+dialog.drawer::backdrop{
+background:rgba(20,30,45,.06)!important;
+}
+
+#cepAccountDrawer{
+height:min(520px,76dvh)!important;
+}
+
+#cepAccountDrawer .drawer-body{
+flex:1;
+padding:0!important;
+}
+
+#cepSupportDrawer{
+height:min(540px,76dvh)!important;
+}
+
+#cepSupportDrawer .drawer-body{
+flex:1;
+}
+</style>
+<style id="turbo-performance-v42">
+
+html{
+scroll-behavior:auto!important;
+}
+
+*,*::before,*::after{
+animation-duration:0s!important;
+transition-duration:0s!important;
+transition-delay:0s!important;
+}
+
+button,a,.app,.btn,.icon-btn{
+touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+}
+
+dialog.drawer[open]{
+animation:none!important;
+transform:none!important;
+}
+
+
+
+</style>
+<style id="compact-actions-v46">
+#detailActions{
+display:grid!important;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px!important;
+margin:12px 0!important;
+}
+#detailActions .btn{
+width:100%!important;
+min-width:0!important;
+min-height:48px!important;
+height:auto!important;
+box-sizing:border-box!important;
+margin:0!important;
+padding:10px 7px!important;
+border-radius:17px!important;
+font-size:11px!important;
+line-height:1.3!important;
+display:flex!important;
+align-items:center!important;
+justify-content:center!important;
+text-align:center!important;
+white-space:normal!important;
+}
+</style>
+<link rel="stylesheet" href="unified-shop.css?v=compact-cards1">
+<style id="cep-bottom-glass-v1">
+/* The account button stays in the DOM only as the existing account drawer/auth hook. */
+.site-header #homeAccountButton{display:none!important}
+#cepBottomSearchPanel[hidden]{display:none!important}
+.cep-bottom-search{position:fixed;z-index:991;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 65px);transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:6px;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#dcebf4bd);border:1px solid #fff;box-shadow:inset 1px 1px 3px #fff,0 6px 20px #25446535;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-sizing:border-box}
+.cep-bottom-search .shop-search{width:100%;min-width:0;max-width:none;background:#fff9;border:1px solid #b4cde0;border-radius:14px;padding-inline:10px}
+.cep-bottom-search input{height:44px;font-size:16px!important;outline:0}
+.cep-bottom-search .shop-search:focus-within{outline:2px solid #7fa8cf}
+body:has(#cepBottomSearchPanel:not([hidden])){padding-bottom:145px}
+:root{--cep-edge-gap:6px;--cep-visible-bottom:0px}
+/* On iOS the safe area protects the physical home indicator. Android browser chrome
+   is already accounted for by the visual viewport, so don't add its inset twice. */
+@supports (-webkit-touch-callout:none){:root{--cep-edge-gap:max(6px,env(safe-area-inset-bottom,0px))}}
+#cepViewportProbe{position:fixed!important;left:0;bottom:0!important;top:auto!important;width:1px;height:0;visibility:hidden;pointer-events:none}
+.cep-whatsapp{position:fixed!important;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px))!important;right:12px;z-index:999}
+
+
+.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
+html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
+.cep-bottom-nav button{position:relative;display:grid;place-items:center;width:54px;height:54px;min-width:48px;min-height:48px;padding:0;border:1px solid #ffffff96;border-radius:19px;background:linear-gradient(145deg,#ffffff42 0%,#ffffff12 48%,#d6eaff26 100%)!important;color:#203a55;backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);box-shadow:inset 0 1px 2px #ffffffcc,inset 1px 0 2px #ffffff70,inset -1px -2px 5px #6e98b92b,0 4px 12px #203e6326!important;touch-action:manipulation}
+.cep-bottom-nav button::after{padding:1px;background:linear-gradient(145deg,#ffffffdf 0%,#ffffff32 42%,#91b4d14d 77%,#ffffffa3 100%)}
+.cep-bottom-nav button svg{width:28px;height:28px;pointer-events:none}
+.cep-bottom-nav button[aria-pressed=true]{color:#16476c;background:linear-gradient(145deg,#ffffff59,#b8dbf22b 55%,#ffffff26)!important;border-color:#ffffffb3;box-shadow:inset 0 1px 3px #ffffffdc,inset -1px -2px 5px #5a91c43b,0 4px 14px #254f7d2c!important}
+#cepNavHome[aria-pressed=true] .home-shape{fill:currentColor}
+#cepNavHome[aria-pressed=true] .home-mark{stroke:#fff}
+.cep-bottom-nav button:focus-visible{outline:3px solid #3868c9;outline-offset:4px}
+.cep-bottom-nav button:active{transform:scale(.95)}
+body{padding-bottom:calc(72px + var(--cep-edge-gap,6px))}
+@media(max-width:650px){.cep-bottom-nav{gap:8px}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
+@media(max-width:650px){.cep-whatsapp{right:12px;width:50px;height:50px}.cep-whatsapp svg{width:28px;height:28px}}
+@media(max-width:350px){.cep-whatsapp{right:8px;width:44px;height:44px}.cep-bottom-nav{gap:6px}.cep-bottom-nav button{width:48px;height:48px}}
+</style>
+<style id="cep-triple-pull-refresh-style">
+/* The site handles intentional triple pull-to-refresh instead of the browser's
+   single pull. Standard in-page scrolling and horizontal galleries remain enabled. */
+html,body{overscroll-behavior-y:none}
+#cepPullRefreshNotice{position:fixed;z-index:992;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 68px);transform:translateX(-50%);max-width:calc(100vw - 34px);padding:8px 14px;border:1px solid #ffffffdf;border-radius:14px;background:linear-gradient(145deg,#fffdf3f2,#dcebf8e8);box-shadow:inset 1px 1px 2px #fff,0 4px 16px #203e6330;backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);color:#183d5c;font:700 12px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}
+#cepPullRefreshNotice[hidden]{display:none!important}
+</style>
+<style id="cep-red-glass-close-v1">
+/* Consistent ruby glass close controls in every application, menu and media window. */
+dialog.drawer button[data-close],
+#details button#closeDetail,
+#screenshotViewer button#viewerClose{
+ color:#96162e!important;
+ background:radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.98) 0%,rgba(255,233,237,.88) 27%,transparent 60%),linear-gradient(145deg,rgba(255,224,231,.86),rgba(239,116,141,.55) 58%,rgba(255,223,229,.88))!important;
+ border:1px solid rgba(255,191,204,.98)!important;
+ box-shadow:inset 0 2px 3px #fff9,inset 1px 1px 3px #fff,inset -2px -3px 5px #b52d4b38,0 3px 9px #a71e3b26!important;
+ -webkit-backdrop-filter:blur(13px) saturate(145%);
+ backdrop-filter:blur(13px) saturate(145%);
+ font-weight:750!important;
+ flex:none;
+}
+dialog.drawer button[data-close]::after,
+#details button#closeDetail::after,
+#screenshotViewer button#viewerClose::after{
+ display:block!important;
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ padding:1.5px;
+ pointer-events:none;
+ background:linear-gradient(145deg,#fff,#ffc1ce 25%,#fff3 48%,#db53757c 73%,#fff);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+}
+dialog.drawer button[data-close]:focus-visible,
+#details button#closeDetail:focus-visible,
+#screenshotViewer button#viewerClose:focus-visible{outline:2px solid #c53653!important;outline-offset:2px}
+dialog.drawer button[data-close]:active,
+#details button#closeDetail:active,
+#screenshotViewer button#viewerClose:active{transform:scale(.95)}
+</style>
+<style id="cep-modern-single-row-v1">
+/* The original project artwork is reused as one preloaded sprite: no extra images or downloads. */
+#uygulamalar{padding-top:0}
+.cep-project-gallery{min-width:0;margin:0 0 5px}
+.cep-project-strip{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 9px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a1b8cd transparent;-webkit-overflow-scrolling:touch}
+.cep-project-tile{flex:0 0 clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));width:clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));min-width:0;padding:0!important;border:0!important;border-radius:13px;background:transparent!important;box-shadow:0 2px 7px #243b6130!important;scroll-snap-align:start;overflow:hidden;touch-action:pan-x pan-y}
+.cep-project-tile::before,.cep-project-tile::after,.cep-project-dismiss::after{display:none!important}
+.cep-project-art{display:block;width:100%;aspect-ratio:var(--tile-ratio);background-image:url("media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp");background-size:var(--tile-size);background-position:var(--tile-pos);background-repeat:no-repeat;background-color:#081225;border-radius:inherit}
+.cep-project-tile .cep-project-art{width:100%;height:auto}
+.cep-project-tile:focus-visible{outline-offset:-3px}
+.cep-project-tile:active{transform:scale(.98)}
+#cepProjectPreview{position:fixed;inset:0;margin:auto;padding:0;width:min(92vw,620px,125dvh);max-width:none;max-height:90dvh;overflow:visible;border:1px solid #ffffffb8;border-radius:17px;background:#101927;box-shadow:0 22px 70px #08122588;cursor:zoom-out}
+#cepProjectPreview[open]{animation:cepProjectIn .18s ease-out}
+#cepProjectPreview::backdrop{background:#12233978;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#cepProjectArt{border-radius:16px}
+.cep-project-dismiss{position:absolute;z-index:1;inset-inline-end:7px;top:7px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid #ffd2da;border-radius:50%;background:#8e1e39b8!important;color:white;font-size:24px;line-height:1;box-shadow:0 2px 10px #0005!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@keyframes cepProjectIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+#uygulamalar:has(#browseView[hidden])>.cep-project-gallery,#uygulamalar:has(#browseView[hidden])>#categories{display:none!important}
+#browseView>#categories{display:flex!important;flex-flow:row nowrap;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;gap:7px;margin:0 0 11px;padding:3px 2px 8px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a1b8cd transparent}
+#categories .chip{flex:0 0 auto;white-space:nowrap;border-radius:999px;min-height:36px;padding:8px 14px;font-size:12px;background:linear-gradient(145deg,#ffffffb8,#ffffff45);box-shadow:inset 0 1px 2px #fff,0 2px 5px #284d6c14!important}
+#categories .chip.active{box-shadow:0 2px 6px #194d8133!important}
+#uygulamalar .shop-grid{gap:10px}
+#uygulamalar .shop-grid .compact-card{padding:12px;gap:7px;border-radius:22px;background:linear-gradient(151deg,#ffffffd6,#e7f0f78c);border:1px solid #ffffffe0;box-shadow:inset 0 1px 2px #fff,0 4px 14px #233f6220!important}
+#uygulamalar .compact-top{min-height:78px;padding-inline-end:35px;margin-bottom:4px}
+#uygulamalar .compact-card .appicon{width:78px;height:78px;border-radius:19px;box-shadow:0 4px 12px #26466333;object-fit:cover}
+#uygulamalar .compact-card .fav{inset-block-start:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:12px}
+#uygulamalar .compact-card .app-name{font-size:15px;line-height:1.22;font-weight:800}
+#uygulamalar .compact-description{line-height:1.35}
+#uygulamalar .compact-actions .btn{border-radius:12px}
+main.shell>.hero{margin-top:18px}
+@media(max-width:650px){
+ #uygulamalar .shop-grid{gap:8px}
+ #uygulamalar .shop-grid .compact-card{padding:10px;gap:6px;border-radius:19px}
+ #uygulamalar .compact-top{min-height:64px;padding-inline-end:30px}
+ #uygulamalar .compact-card .appicon{width:64px;height:64px;border-radius:16px}
+ #uygulamalar .compact-card .fav{inset-block-start:10px;inset-inline-end:10px;width:30px;height:30px;min-height:30px}
+ #uygulamalar .compact-card .app-name{font-size:14px}
+}
+@media(min-width:390px) and (max-width:650px){#uygulamalar .compact-top{min-height:74px}#uygulamalar .compact-card .appicon{width:74px;height:74px;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){#cepProjectPreview[open]{animation:none}}
+</style>
+<style id="cep-project-expansion-v2">
+.cep-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 3px 4px;color:#324d67;font-size:11px;font-weight:700}
+#cepGalleryMotion{padding:5px 10px;border:1px solid #ffffffaa;border-radius:99px;background:#ffffff40;color:#264969;font:inherit;min-height:28px;box-shadow:inset 0 1px 2px #fff!important}
+#cepGalleryMotion::after{display:none!important}
+#cepProjectStrip{direction:ltr;scroll-behavior:auto!important;scroll-snap-type:none!important}
+.cep-project-strip.cep-auto-moving{scroll-snap-type:none!important}
+.cep-idea-tile{--tile-min:136px;--tile-fluid:39vw;--tile-max:180px}
+.cep-idea-art{display:flex;aspect-ratio:1.64;align-items:center;justify-content:center;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% -15%,#ffffff3f,transparent 66%),linear-gradient(145deg,var(--idea-a),var(--idea-b));border:1px solid #ffffff78;border-radius:13px;color:#fff;padding:5px 8px;gap:3px;overflow:hidden;box-sizing:border-box;text-align:center}
+.cep-idea-art:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(125deg,transparent 0 17px,#ffffff09 18px 19px);pointer-events:none}
+.cep-idea-glyph{font-size:clamp(24px,8vw,37px);line-height:1.05;filter:drop-shadow(0 3px 6px #0006)}
+.cep-idea-art strong{font-size:clamp(10px,3vw,13px);line-height:1.15;font-weight:800;max-width:100%;text-wrap:balance;text-shadow:0 1px 3px #0008}
+#cepProjectPreview{width:min(92vw,510px);max-height:min(86dvh,740px);overflow-y:auto;overflow-x:hidden;background:linear-gradient(155deg,#f6fbfff2,#d4e5f3ed);border-radius:22px;box-shadow:0 22px 70px #08122566,inset 0 1px 3px #fff;cursor:pointer;color:#17354c}
+#cepProjectArt{border-radius:20px 20px 0 0;overflow:hidden;margin:0;background:#101927}
+#cepProjectArt>.cep-project-art,#cepProjectArt>.cep-idea-art{width:100%;border-radius:0}
+#cepProjectArt>.cep-idea-art{aspect-ratio:2.1;min-height:142px;padding:15px;gap:9px}
+#cepProjectArt .cep-idea-glyph{font-size:clamp(44px,15vw,76px)}
+#cepProjectArt .cep-idea-art strong{font-size:clamp(16px,5vw,25px)}
+.cep-project-dismiss{position:sticky;top:8px;float:inline-end;margin:8px 8px -44px 0;z-index:3}
+.cep-idea-details{padding:17px 18px 20px;text-align:start}
+.cep-idea-category{font-size:11px;font-weight:700;color:#53728c}
+.cep-idea-details h2{font-size:clamp(21px,5.5vw,28px);line-height:1.15;margin:5px 0 8px}
+.cep-idea-state{display:inline-flex;align-items:center;gap:6px;color:#825009;background:#fff4d3b8;border:1px solid #dfc17588;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:10px}
+.cep-idea-state span{color:#cf8a1e}
+#cepIdeaDescription{font-size:14px;color:#29475f;line-height:1.55}
+.cep-idea-details h3{font-size:14px;margin:13px 0 5px}
+#cepIdeaFeatures{margin:0 0 12px;padding-inline-start:20px;font-size:13px;line-height:1.55;color:#29475f}
+#cepIdeaNote{font-size:11px;line-height:1.45;color:#566f84;border-top:1px solid #9eb6c94d;padding-top:9px}
+@media(prefers-reduced-motion:reduce){#cepProjectStrip{scroll-behavior:auto!important}}
+</style>
+<style id="cep-glass-project-layout-v3">
+.cep-zone-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;color:#203d55;margin:0 0 6px;padding:0 2px}
+.cep-zone-heading h2{font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0}
+.cep-zone-count{font-size:11px;color:#4a657b;white-space:nowrap}
+.cep-zone-heading button,.cep-feature-controls button,.cep-side-tools button{border:1px solid #ffffffa6;border-radius:12px;min-height:30px;padding:5px 11px;background:linear-gradient(145deg,#ffffff73,#d3e7f32b)!important;color:#234862;font:700 11px/1.2 system-ui,sans-serif;box-shadow:inset 0 1px 2px #fff,0 3px 9px #2548631c!important;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);white-space:nowrap}
+.cep-zone-heading button:after,.cep-feature-controls button:after,.cep-side-tools button:after{display:none!important}
+.cep-gallery-controls #cepProjectMenu{border-radius:12px;font-size:11px}
+.cep-gallery-controls #cepIdeaCount{white-space:nowrap;font-size:11px}
+.cep-project-strip{gap:8px;padding:4px 3px 10px;max-width:100%;min-width:0}
+.cep-project-strip .cep-project-tile,.cep-project-tile{position:relative;display:block;border:1px solid #ffffffab!important;padding:3px!important;border-radius:16px;background:linear-gradient(140deg,#ffffff7d,#e6f1f52e 48%,#aabfd52b)!important;box-shadow:inset 0 1px 2px #fff,0 3px 10px #24435d24!important;backdrop-filter:blur(17px) saturate(130%);-webkit-backdrop-filter:blur(17px) saturate(130%);overflow:hidden;box-sizing:border-box}
+.cep-project-tile .cep-project-art,.cep-project-tile .cep-idea-art{border-radius:12px;opacity:.87;filter:saturate(.91);transition:opacity .15s;box-shadow:inset 0 1px 1px #ffffff94}
+.cep-project-tile:before{content:"";position:absolute;inset:3px;display:block!important;pointer-events:none;z-index:1;border-radius:12px;background:linear-gradient(145deg,#ffffff21 0%,#ffffff08 32%,transparent 55%,#ffffff09 100%);box-shadow:inset 0 1px 2px #ffffff70}
+.cep-project-tile:active .cep-project-art,.cep-project-tile:focus-visible .cep-project-art{opacity:1}
+#cepProjectStrip{align-items:center}
+#cepProjectStrip .cep-project-tile:not(.cep-photo-tile){--tile-min:150px;--tile-fluid:37vw;--tile-max:180px}
+.cep-gallery-zone{min-width:0;max-width:100%;border:1px solid #ffffffab;border-radius:21px;padding:12px;margin:14px 0;background:linear-gradient(140deg,#ffffff75,#c6d8e72b 60%,#f6faff47);box-shadow:inset 0 1px 2px #fff,0 5px 16px #24435d1b;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);box-sizing:border-box}
+#catalog>.cep-feature-zone{grid-column:1/-1;margin:3px 0}
+#cepFeatureStage{display:flex;justify-content:center;align-items:center;min-width:0}
+#cepFeatureStage .cep-project-tile{width:min(100%,310px);max-width:100%;flex:none;border-radius:19px;padding:4px!important;animation:cepFeatureFade .3s ease}
+#cepFeatureStage .cep-project-art{width:100%;height:auto;border-radius:15px}
+#cepFeatureStage .cep-idea-art{aspect-ratio:1;min-height:0}
+#cepFeatureStage .cep-idea-glyph{font-size:50px}
+#cepFeatureStage .cep-idea-art strong{font-size:17px}
+.cep-feature-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.cep-feature-controls button:first-child,.cep-feature-controls button:last-child{min-width:42px;font-size:22px;padding:3px 12px}
+@keyframes cepFeatureFade{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+#cepLowerStrip{scroll-behavior:auto!important;scroll-snap-type:none!important;direction:ltr;align-items:center;gap:7px}
+#cepLowerStrip .cep-project-tile{flex:0 0 104px;width:104px;min-width:104px;border-radius:13px;padding:2px!important}
+#cepLowerStrip .cep-project-art,#cepLowerStrip .cep-idea-art{border-radius:10px}
+.cep-fallback-brand{font:800 9px/1.1 system-ui,sans-serif;color:#ffe4a3;letter-spacing:.06em}
+#cepProjectSide{position:fixed;inset:0 auto 0 0;margin:0;width:min(78vw,350px);height:100dvh;max-height:100dvh;max-width:none;padding:14px 11px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;border:1px solid #ffffffb8;border-radius:0 25px 25px 0;background:linear-gradient(145deg,#ecf5f9e6,#c3d8e7d4);color:#17364f;overflow:hidden;box-shadow:10px 0 38px #25446360;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#cepProjectSide[open]{display:flex;flex-direction:column;gap:8px;animation:cepSideIn .22s ease-out}
+#cepProjectSide::backdrop{background:#233b5266;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@keyframes cepSideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.cep-side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
+.cep-side-heading h2{font-size:18px;margin:0}
+#cepSideClose{position:relative;inset:auto;float:none;margin:0;flex:none;color:#ab2446;background:linear-gradient(145deg,#fff2f4e0,#ef97b3b0)!important}
+.cep-side-tools{display:flex;gap:6px;flex:none}
+#cepSideFilter{height:38px;flex:1;min-width:0;width:100%;border:1px solid #fff;background:#ffffff9c;border-radius:12px;padding:6px;color:#23465e;font-size:12px}
+#cepSideMotion{min-width:38px}
+#cepSideStrip{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;align-items:center;flex-direction:column;gap:9px;padding:4px 4px 14px;overscroll-behavior:contain;scrollbar-width:thin;scroll-behavior:auto!important}
+#cepSideStrip .cep-project-tile{width:min(100%,230px);flex:0 0 auto;min-width:0;border-radius:15px}
+#cepSideStrip .cep-project-art,#cepSideStrip .cep-idea-art{width:100%;height:auto}
+#cepSideStrip .cep-idea-art{aspect-ratio:1.25}
+#cepProjectPreview{background:linear-gradient(145deg,#f3faffed,#c7daeadb);border:1px solid #fff8;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#cepProjectArt{display:flex;justify-content:center;background:transparent}
+#cepProjectArt>.cep-project-art{width:min(100%,340px);opacity:1;filter:none;margin:0 auto;border-radius:12px}
+#cepProjectArt>.cep-uploaded-art{aspect-ratio:var(--tile-ratio)}
+#cepProjectArt>.cep-idea-art{width:100%;aspect-ratio:2.1}
+@media(max-width:650px){.cep-gallery-zone{padding:9px;margin:10px 0;border-radius:18px}.cep-zone-heading h2{font-size:14px}#cepFeatureStage .cep-project-tile{width:min(100%,255px)}#cepLowerStrip .cep-project-tile{flex-basis:92px;width:92px;min-width:92px}}
+@media(max-width:350px){.cep-gallery-controls{gap:4px}.cep-gallery-controls button{padding:5px 7px}.cep-gallery-controls #cepIdeaCount{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#cepFeatureStage .cep-project-tile,#cepProjectSide[open]{animation:none}}
+</style>
+<style id="cep-compact-project-side-v4">
+#cepProjectSide{width:min(86vw,365px);padding:12px 10px max(9px,env(safe-area-inset-bottom));gap:8px;background:linear-gradient(145deg,#f4f9fbdc,#bfd4e4bd);backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%)}
+.cep-side-heading{padding:0 3px}.cep-side-heading h2{font-size:17px;letter-spacing:-.02em}
+#cepSideFilter{height:38px;font-size:12px;border-radius:12px;background:linear-gradient(145deg,#ffffffb5,#e3f1fa65);box-shadow:inset 0 1px 2px #fff}
+#cepSideStrip{align-items:stretch;gap:7px;padding:3px 2px 10px;min-width:0;width:100%;box-sizing:border-box}
+#cepSideStrip .cep-project-tile.cep-side-row{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;justify-content:start;gap:9px;text-align:start;width:100%;min-width:0;max-width:none;flex:0 0 auto;border-radius:15px;padding:8px!important;border:1px solid #ffffffae!important;background:linear-gradient(145deg,#ffffff93,#e5eff659 53%,#c2d7e652)!important;box-shadow:inset 0 1px 2px #ffffffd9,0 3px 9px #2848631c!important;backdrop-filter:blur(19px) saturate(130%);-webkit-backdrop-filter:blur(19px) saturate(130%)}
+#cepSideStrip .cep-side-row:before,#cepSideStrip .cep-side-row:after{display:none!important}
+#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{display:block;width:100%;height:auto;min-height:0;border-radius:10px;border:1px solid #ffffff9c;box-shadow:0 2px 6px #233a5d25,inset 0 1px 2px #fff;opacity:.91}
+#cepSideStrip .cep-side-row>.cep-idea-art{display:flex;justify-content:center;aspect-ratio:1;padding:4px;gap:2px}
+#cepSideStrip .cep-side-row .cep-idea-glyph{font-size:25px}
+#cepSideStrip .cep-side-row .cep-idea-art strong{display:none}
+#cepSideStrip .cep-side-row .cep-fallback-brand{font-size:7px;letter-spacing:0}
+.cep-side-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px}
+.cep-side-title{display:block;width:100%;font-size:13px;line-height:1.2;font-weight:800;color:#17354d;overflow-wrap:anywhere}
+.cep-side-description{display:block;font-size:11.5px;line-height:1.32;font-weight:500;color:#496175;overflow-wrap:anywhere}
+.cep-side-features{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;line-height:1.3;color:#5c7487;max-width:100%}
+.cep-side-action{font-size:11px;line-height:1.15;color:#24638b;font-weight:800}
+#cepSideStrip .cep-side-row:focus-visible{outline-offset:-2px}
+@media(max-width:350px){#cepProjectSide{width:min(89vw,365px);padding:10px 8px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:60px minmax(0,1fr);gap:7px;padding:7px!important}.cep-side-title{font-size:12px}.cep-side-description{font-size:11px}}
+</style>
+<style id="cep-three-projects-below-apks-v5">
+#browseView>#categories{margin:2px 0 8px;padding:3px 2px 8px;scroll-behavior:auto!important}
+#cepFeatureZone{margin:14px 0 10px;padding:10px}
+#cepFeatureStage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;min-width:0;width:min(100%,490px);margin:0 auto;opacity:1;transition:opacity .75s ease-in-out}
+#cepFeatureStage.cep-feature-changing{opacity:.15;pointer-events:none}
+#cepFeatureStage .cep-project-tile{width:100%;max-width:100%;min-width:0;padding:3px!important;border-radius:13px;animation:none!important;box-sizing:border-box}
+#cepFeatureStage .cep-project-art,#cepFeatureStage .cep-idea-art{width:100%;height:auto;border-radius:10px}
+#cepFeatureStage .cep-idea-glyph{font-size:24px}
+#cepFeatureStage .cep-idea-art strong{font-size:11px}
+@media(max-width:650px){#cepFeatureZone{margin:9px 0;padding:8px}#cepFeatureStage{gap:6px}#cepFeatureStage .cep-project-tile{width:100%;padding:2px!important;border-radius:12px}}
+@media(prefers-reduced-motion:reduce){#cepFeatureStage{transition:none;opacity:1}}
+</style>
+<style id="cep-approved-liquid-project-menu-v7">
+#cepProjectSide{
+ width:min(87vw,372px);padding:18px 12px max(12px,env(safe-area-inset-bottom));gap:12px;
+ border:1px solid #ffffffb5;border-inline-start:0;border-radius:0 25px 25px 0;
+ background:radial-gradient(ellipse at 3% 2%,#f7fbffce 0%,transparent 52%),radial-gradient(ellipse at 93% 95%,#a4c5dba8,transparent 65%),linear-gradient(145deg,#dcebf5dc,#b9d4e4d1);
+ box-shadow:10px 0 36px #24435d38,inset -1px 1px 1px #fff8;
+ backdrop-filter:blur(28px) saturate(118%);-webkit-backdrop-filter:blur(28px) saturate(118%);
+ color:#0e2946;
+}
+#cepProjectSide::backdrop{background:#24415846;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.cep-side-heading{padding:2px 2px 1px 5px;gap:8px;align-items:flex-start}
+.cep-sidebar-heading-text{display:flex;flex-direction:column;gap:2px;min-width:0;padding-inline-start:11px;position:relative}
+.cep-sidebar-heading-text:before{content:"";position:absolute;inset-inline-start:0;top:3px;height:28px;width:3px;border-radius:3px;background:linear-gradient(#4c89b6,#153f69);box-shadow:0 1px 2px #fff}
+.cep-side-heading h2{font-size:19px;line-height:1.15;letter-spacing:-.025em;font-weight:800;color:#0b2847;margin:0}
+#cepSideTotal{color:#4c6279;font:500 11.5px/1.3 system-ui,sans-serif;margin:0}
+#cepSideClose{width:32px;height:32px;min-height:32px;min-width:32px;border-radius:50%;border:1px solid #ffffff82;color:#ae1730;font:750 24px/1 system-ui,sans-serif;padding:0;background:radial-gradient(circle at 30% 20%,#fff5,#f8cad28a 58%,#dea8b465)!important;box-shadow:inset 0 1px 2px #fff9,0 2px 10px #b7607820!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#cepSideClose:focus-visible{outline:2px solid #b95266;outline-offset:2px}
+#cepSideClose:after{display:none!important}
+.cep-side-tools{display:flex;flex-direction:column;gap:9px;padding:0 1px 1px;flex:none}
+.cep-side-search-wrap,.cep-side-select-wrap{display:flex;align-items:center;position:relative;min-width:0;height:38px;border-radius:22px;border:1px solid #ffffffbf;background:linear-gradient(130deg,#ffffff71,#ffffff22 75%);box-shadow:inset 0 1px 2px #ffffffc7,0 2px 5px #ffffff16;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden}
+.cep-side-search-icon{width:12px;height:12px;border:1.6px solid #567186;border-radius:50%;margin:0 13px 0 13px;position:relative;flex:none}
+.cep-side-search-icon:after{content:"";position:absolute;width:6px;height:1.6px;border-radius:3px;background:#567186;right:-5px;bottom:-3px;transform:rotate(45deg)}
+html[dir=rtl] .cep-side-search-icon{margin-inline:13px}
+#cepSideSearch,#cepSideFilter{font:500 13px/1.25 system-ui,sans-serif;color:#102a46;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;min-width:0;height:100%;width:100%;padding:0 11px}
+#cepSideSearch{padding-inline-start:0;flex:1;font-size:16px}
+#cepSideSearch::placeholder{color:#546a7e;opacity:1;font-size:13px}
+#cepSideFilter{appearance:none;-webkit-appearance:none;padding-inline:13px 32px;font-size:13px}
+.cep-side-select-arrow{pointer-events:none;position:absolute;inset-inline-end:15px;top:calc(50% - 5px);width:8px;height:8px;border-right:1.5px solid #385872;border-bottom:1.5px solid #385872;transform:rotate(45deg)}
+.cep-side-search-wrap:focus-within,.cep-side-select-wrap:focus-within{outline:2px solid #6f9ab9;outline-offset:1px}
+#cepSideStrip{align-items:stretch;gap:8px;padding:3px 0 9px;min-width:0;scrollbar-width:thin}
+#cepSideStrip .cep-project-tile.cep-side-row{
+ display:grid;grid-template-columns:72px minmax(0,1fr) 9px;align-items:center;gap:10px;
+ width:100%;min-width:0;max-width:none;flex:0 0 auto;min-height:84px;
+ padding:8px 10px!important;border:1px solid #ffffffb5!important;border-radius:19px;
+ background:linear-gradient(145deg,#ffffff63,#e6f0f72b 62%,#c4d9e73d)!important;
+ box-shadow:inset 0 1px 2px #ffffffae,0 2px 5px #365c7b12!important;
+ backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%);
+ text-align:start;touch-action:pan-y;
+}
+#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{width:100%;height:auto;border-radius:11px;border:1px solid #e6cb84;opacity:1;filter:none;box-shadow:0 2px 6px #253e6033,inset 0 1px 1px #fff}
+#cepSideStrip .cep-side-row>.cep-idea-art{aspect-ratio:1;min-height:0}
+.cep-side-copy{gap:3px;align-self:center;min-width:0}
+.cep-side-title{font-size:13px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#0c2a4b}
+.cep-side-description{font-size:11.7px;line-height:1.28;font-weight:500;color:#40576e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cep-side-status{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;max-width:100%;margin-top:2px;padding:3px 7px;border:1px solid #f4fbffad;border-radius:99px;color:#264e70;background:linear-gradient(145deg,#f5fbff66,#a5c6df3b);box-shadow:inset 0 1px 1px #ffffffb5,0 1px 3px #24496c18;font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap}
+.cep-side-clock{width:11px;height:11px;border:1.1px solid #285477;border-radius:50%;display:inline-block;position:relative;flex:none}
+.cep-side-clock:after{content:"";position:absolute;left:4px;top:2px;width:3px;height:3px;border-left:1px solid #285477;border-bottom:1px solid #285477}
+.cep-side-detail-arrow{justify-self:center;width:7px;height:7px;transform:rotate(-45deg);border-right:1.5px solid #234e73;border-bottom:1.5px solid #234e73}
+html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
+.cep-side-empty{padding:15px;color:#45647c;text-align:center;font-size:13px}
+@media(max-width:350px){#cepProjectSide{width:89vw;padding:14px 10px max(10px,env(safe-area-inset-bottom));gap:10px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:65px minmax(0,1fr) 7px;gap:8px;padding:7px 9px!important;min-height:77px}.cep-side-title{font-size:12px}.cep-side-description{font-size:11px}.cep-side-status{font-size:10px}}
+</style>
+<style id="cep-vertical-three-projects-v8">
+#cepFeatureStage{
+ --cep-feature-row:clamp(86px,28.5vw,158px);
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--cep-feature-row);
+ grid-auto-flow:row;align-content:start;align-items:stretch;justify-items:stretch;gap:7px;
+ height:var(--cep-feature-row);max-height:var(--cep-feature-row);overflow-y:auto;overflow-x:hidden;
+ scroll-behavior:auto!important;scroll-snap-type:none!important;overscroll-behavior-y:contain;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch;opacity:1!important;transition:none!important;
+ padding:0;box-sizing:content-box;touch-action:pan-y
+}
+#cepFeatureStage::-webkit-scrollbar{display:none}
+#cepFeatureStage .cep-project-tile{
+ display:flex!important;align-items:center;justify-content:center;min-width:0;width:100%;height:100%;max-height:100%;
+ padding:3px!important;overflow:hidden;animation:none!important;touch-action:pan-y
+}
+#cepFeatureStage .cep-project-tile>.cep-project-art,#cepFeatureStage .cep-project-tile>.cep-idea-art{
+ flex:none;width:100%;height:auto;max-height:100%;border-radius:10px
+}
+@media(max-width:650px){#cepFeatureStage{gap:6px}#cepFeatureStage .cep-project-tile{padding:2px!important}}
+</style>
+<style id="cep-fixed-project-trigger-v6">
+.cep-gallery-controls.cep-zone-heading{min-height:37px;justify-content:flex-end;padding-block:1px 5px}
+#cepProjectMenu{
+ position:fixed!important;z-index:12!important;
+ top:var(--cep-project-top,84px);left:var(--cep-project-left,12px);
+ inset-inline-end:auto;display:inline-flex!important;align-items:center;justify-content:center;
+ min-height:35px;padding:7px 12px!important;max-width:calc(100vw - 24px);
+ border:1px solid #ffffffa8!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#ffffff42,#e4f2fa1a 60%,#d3e7f42b)!important;
+ box-shadow:inset 0 1px 2px #ffffffdc,inset -1px -1px 3px #87aacc3b,0 3px 10px #29496025!important;
+ backdrop-filter:blur(17px) saturate(140%);-webkit-backdrop-filter:blur(17px) saturate(140%);
+ color:#173c55;font:750 12px/1.15 system-ui,sans-serif;white-space:nowrap;
+ touch-action:manipulation;
+}
+#cepProjectMenu::after{display:none!important}
+#cepProjectMenu:focus-visible{outline:2px solid #3868a2;outline-offset:2px}
+#cepProjectMenu:active{transform:scale(.96)}
+@media(max-width:350px){#cepProjectMenu{padding-inline:10px!important;font-size:11px}}
+</style>
+<style id="cep-smart-home-banner-v1">
+#cepSmartHomeLink{display:block;min-width:0;cursor:pointer;text-decoration:none;color:inherit}#cepSmartHomeLink:focus-visible{outline:3px solid #246c9e;outline-offset:3px;border-radius:16px}
+#cepSmartHomeBanner{display:block;box-sizing:border-box;margin:0 3px 5px;max-width:100%;min-width:0;border:1px solid #ffffffb8;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #23415b26,inset 0 1px 2px #fff;background:#d5e8f24d;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#cepSmartHomeBanner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:inherit}
+@media(max-width:650px){#cepSmartHomeBanner{border-radius:12px}}
+</style>
+<style id="cep-smart-home-cards-v1">
+#cepProjectStrip:not(.cep-smart-ready){visibility:hidden}
+#cepProjectStrip .cep-smart-tile{--tile-min:142px;--tile-fluid:38vw;--tile-max:168px;flex:0 0 clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));width:clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));padding:3px!important;border:1px solid #ffffffc7!important;box-shadow:0 4px 14px #23415e24,inset 0 1px 2px #fff,inset 0 -1px 3px #85aeb452!important;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);transition:transform .22s,box-shadow .22s}
+#cepProjectStrip .cep-smart-tile[data-variant="0"]{border-radius:17px;background:linear-gradient(140deg,#e3faffb0,#6cb9ca21)!important}
+#cepProjectStrip .cep-smart-tile[data-variant="1"]{border-radius:25px 12px 25px 12px;background:linear-gradient(140deg,#fff2d6cd,#c6a65936)!important}
+#cepProjectStrip .cep-smart-tile[data-variant="2"]{border-radius:12px 25px 12px 25px;background:linear-gradient(140deg,#edddffb8,#ac91d944)!important}
+#cepProjectStrip .cep-smart-tile[data-variant="3"]{border-radius:22px 22px 11px 11px;background:linear-gradient(140deg,#d9f7e6b6,#63a78730)!important}
+#cepProjectStrip .cep-smart-tile::before{display:none!important}
+.cep-smart-face{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;height:auto;aspect-ratio:1;overflow:hidden;border-radius:13px;background:#122b42;color:#fff;text-align:center;box-shadow:inset 0 0 0 1px #ffffff88}
+.cep-smart-face[data-variant="1"]{border-radius:21px 9px 21px 9px}
+.cep-smart-face[data-variant="2"]{border-radius:9px 21px 9px 21px}
+.cep-smart-face[data-variant="3"]{border-radius:18px 18px 8px 8px}
+.cep-smart-photo{position:absolute;z-index:-2;inset:0;background-size:500% 500%;background-repeat:no-repeat;pointer-events:none}
+.cep-smart-face:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(155deg,#ffffff18,transparent 35%,transparent 52%,#0b152977 76%,#07182ce0);pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff4d;border-radius:inherit}
+.cep-smart-brand{display:inline-block;margin:5px auto 0;padding:3px 6px;border:1px solid #fde4a4ce;border-radius:7px;background:linear-gradient(125deg,#112943d9,#72562dbd);box-shadow:0 1px 5px #0005,inset 0 1px #ffffff55;color:#ffdf9f;font:850 9px/1 system-ui,sans-serif;letter-spacing:.045em;white-space:nowrap;text-shadow:0 1px 2px #000}
+.cep-smart-label{display:grid;place-items:center;align-self:stretch;margin:0 4px 4px;min-height:35px;padding:5px 4px;border-radius:8px;border:1px solid #ffffff66;background:linear-gradient(145deg,#163857d1,#10243db8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:750 12px/1.16 system-ui,sans-serif;text-shadow:0 1px 2px #001b30;overflow-wrap:anywhere;box-shadow:inset 0 1px 1px #fff4}
+.cep-smart-face[data-variant="1"] .cep-smart-label{background:linear-gradient(135deg,#583e20dc,#2e2724c8);border-radius:4px 13px}
+.cep-smart-face[data-variant="2"] .cep-smart-label{background:linear-gradient(135deg,#352a5ee3,#1c2846c9);border-radius:13px 4px}
+.cep-smart-face[data-variant="3"] .cep-smart-label{background:linear-gradient(135deg,#17564edc,#123237ce);border-radius:10px}
+#cepProjectStrip .cep-smart-tile:active{transform:scale(.97)}
+#cepProjectArt>.cep-smart-face{width:min(100%,340px);margin:4px auto 8px;aspect-ratio:1;flex:none}
+#cepProjectArt>.cep-smart-face .cep-smart-brand{font-size:14px;margin-top:10px;padding:6px 12px}
+#cepProjectArt>.cep-smart-face .cep-smart-label{font-size:20px;min-height:52px;margin:0 9px 9px}
+@media(min-width:651px){.cep-smart-label{font-size:13px}.cep-smart-brand{font-size:10px}}
+@media(max-width:350px){#cepProjectStrip .cep-smart-tile{--tile-min:127px}.cep-smart-label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#cepProjectStrip .cep-smart-tile{transition:none}}
+</style>
+<style id="cep-smart-home-brand-v2">
+.cep-smart-brand{display:inline-flex;align-self:flex-start;align-items:center;justify-content:flex-start;gap:4px;max-width:calc(100% - 10px);box-sizing:border-box;margin:5px 0 0 5px;padding:3px 5px 3px 3px;border-radius:10px;border:1px solid #f5dfa9b3;background:linear-gradient(145deg,#1d4661d8,#132c46ba 65%,#8b6b3e91);box-shadow:0 2px 5px #0004,inset 0 1px 2px #ffefbe60;backdrop-filter:blur(10px) saturate(125%);-webkit-backdrop-filter:blur(10px) saturate(125%);text-align:left;white-space:nowrap}
+.cep-smart-emblem{display:block;flex:none;width:25px;height:23.2px;border-radius:6px;background-image:url("media/previews/altunkaynak-akilli-ev-banner.webp");background-size:1285.714% 461.538%;background-position:8.0723% 22.766%;background-repeat:no-repeat;box-shadow:0 1px 3px #0a192d5e}
+.cep-smart-brand-copy{display:flex;min-width:0;flex-direction:column;gap:2px;line-height:1.04;color:#ffe8ad;text-shadow:0 1px 2px #122331;letter-spacing:.005em}
+.cep-smart-brand-copy strong{font-size:8px;line-height:1;letter-spacing:0;font-weight:850}
+.cep-smart-brand-copy small{font-size:7.5px;line-height:1;font-weight:750;letter-spacing:.06em}
+#cepProjectArt>.cep-smart-face .cep-smart-brand{margin:9px 0 0 9px;padding:5px 10px 5px 5px;gap:7px;border-radius:13px}
+#cepProjectArt>.cep-smart-face .cep-smart-emblem{width:43px;height:39.93px;border-radius:8px}
+#cepProjectArt>.cep-smart-face .cep-smart-brand-copy strong{font-size:14px}
+#cepProjectArt>.cep-smart-face .cep-smart-brand-copy small{font-size:12px}
+.cep-idea-state #cepIdeaStateText{color:inherit}
+.cep-idea-state.cep-smart-state{border-color:#a9d6ee;background:linear-gradient(140deg,#f3fbffca,#d1e9f3b0);color:#234f69;box-shadow:inset 0 1px 2px #fff9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.cep-idea-state.cep-smart-state>span:first-child{color:#30949f}
+</style>
+<style id="cep-project-sections-v1">
+#cepProjectSide{background:radial-gradient(ellipse at 0 0,#f4fcff70,transparent 54%),linear-gradient(145deg,#d8eff47a,#adc9dc77);backdrop-filter:blur(32px) saturate(135%);-webkit-backdrop-filter:blur(32px) saturate(135%);gap:9px}
+#cepProjectSide[open]{gap:9px}
+#cepSideSections{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#cepSideSections button{white-space:normal!important;font-size:11px;line-height:1.2;min-height:46px;padding:7px 4px;border-radius:15px;background:linear-gradient(140deg,#ffffffad,#d2e8f354)!important;backdrop-filter:blur(18px);border:1px solid #ffffffcd}
+#cepSideSections button[aria-pressed=true]{background:linear-gradient(145deg,#1d668bcc,#194b71bb)!important;color:#fff;border-color:#d6edf9;box-shadow:0 2px 8px #18405a35,inset 0 1px 2px #ffffff80!important}
+#cepSideBrandWrap[hidden],#cepSideSmartLink[hidden],#cepIdeaProductLink[hidden]{display:none!important}
+#cepSideSmartLink{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid #f7fcffcc;border-radius:12px;background:#f3fbff48;color:#193f5b;text-decoration:none;font-size:11px;font-weight:750;backdrop-filter:blur(18px)}
+.cep-side-tools{gap:6px}
+#cepSideStrip .cep-project-tile.cep-side-row{background:linear-gradient(140deg,#ffffff55,#d2eaf02c 65%,#b9d8e62a)!important;border-color:#ffffff9c!important;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);min-height:78px}
+#cepSideStrip .cep-side-row>.cep-smart-face{width:100%;height:auto;aspect-ratio:1;border:1px solid #ffffffc0;box-shadow:0 2px 5px #153b552e}
+#cepSideStrip .cep-side-row .cep-smart-brand{transform:scale(.72);transform-origin:top left;margin:3px 0 0 3px;max-width:none}
+#cepSideStrip .cep-side-row .cep-smart-label{display:none}
+#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{opacity:.94}
+.cep-side-product-brand{display:block;color:#235776;font-size:9px;font-weight:750;overflow-wrap:anywhere}
+.cep-product-visual{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border:1px solid #fff9;border-radius:11px;background:radial-gradient(ellipse,#ffffffa8,#d9eaf44a);box-shadow:0 2px 6px #253e6021,inset 0 1px 2px #fff8}
+.cep-product-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;padding:4px}
+.cep-product-visual img[hidden]{display:none}
+.cep-product-visual.cep-photo-unavailable:after{content:"Fotoğraf mevcut değil";font-size:9px;color:#345770;text-align:center;padding:4px}
+#cepProjectArt>.cep-product-visual{width:min(100%,340px);margin:7px auto;aspect-ratio:1.3}
+#cepProjectArt>.cep-product-visual img{padding:12px}
+#cepProjectPreview{background:linear-gradient(145deg,#eff9ffc9,#bcd7e9ad);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%)}
+#cepIdeaProductLink{display:inline-flex;align-items:center;margin:8px 0 4px}
+@media(max-height:650px){#cepProjectSide[open]{gap:6px}.cep-side-tools{gap:4px}#cepSideSections button{min-height:40px}}
+</style>
+<style id="cep-product-guide-v1">#cepIdeaProductGuide[hidden]{display:none!important}.cep-product-guide-box{margin:10px 0;padding:11px 12px;border-radius:15px;border:1px solid #ffffffb5;background:linear-gradient(145deg,#ffffff65,#cde7f334);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.cep-product-guide-box h3{margin:0 0 5px}.cep-product-guide-box ul{margin:4px 0;padding-left:19px}.cep-product-guide-box li{margin:5px 0}.cep-idea-details{cursor:auto}#cepProjectPreview{cursor:auto}</style>
+<style id="cep-project-polish-v2">
+#cepProjectSide{width:min(calc(100vw - 12px),410px);height:100dvh;max-height:100dvh;padding:12px 12px max(8px,env(safe-area-inset-bottom));border-radius:0 23px 23px 0;box-sizing:border-box;background:linear-gradient(145deg,#effaffde,#c6e2edc9 58%,#b8d7e5c9)}
+#cepProjectSide[open]{gap:8px}.cep-side-heading{align-items:center;padding:0 2px}
+#cepSideClose,.cep-preview-head .cep-project-dismiss{position:static;float:none;flex:none;margin:0;width:38px;height:38px;min-width:38px;min-height:38px;display:grid;place-items:center;line-height:1;border:1px solid #db8196!important;border-radius:50%;color:#a51b38!important;background:linear-gradient(145deg,#fff9,#f4c2d0a8)!important;box-shadow:inset 0 1px 2px #fff,0 2px 8px #a6304826!important}
+.cep-side-tools{gap:6px;min-width:0;padding:0}
+#cepSideSections{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#cepSideSections button{display:flex;align-items:center;justify-content:flex-start;text-align:start;gap:7px;min-width:0;min-height:62px;padding:8px!important;border-radius:15px;line-height:1.25;font-size:11px;overflow:visible}
+#cepSideSections button>span:last-child{min-width:0;overflow-wrap:normal}
+.cep-section-logo{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;box-shadow:inset 0 1px 2px #ffffffb0,0 3px 8px #17385735;border:1px solid #ffffffad}
+.cep-section-logo-smart{background:#203e55 url("media/previews/altunkaynak-akilli-ev-banner.webp") 8.0723% 22.766%/1285.714% 461.538% no-repeat}
+.cep-section-logo-ai{background:linear-gradient(145deg,#263c77,#166e9d);color:#fff}
+.cep-section-logo-ai>span{border:1px solid #a8e8ff;border-radius:5px;padding:3px;font:800 12px/1 system-ui,sans-serif;box-shadow:0 0 0 3px #c1eaff38,0 0 9px #81e8ff9c}
+#cepSideSearch,#cepSideFilter,#cepSideBrand{display:block;appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:1;width:100%;height:100%;min-width:0;max-width:none;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:#17354e;font:600 13px/1.2 system-ui,sans-serif}
+#cepSideSearch{padding:0 10px 0 0;font-size:16px}#cepSideFilter,#cepSideBrand{padding-inline:13px 36px}#cepSideFilter option,#cepSideBrand option{background:#eff8fc;color:#17354e}
+.cep-side-search-wrap,.cep-side-select-wrap{height:38px;flex:none;border-radius:15px}
+#cepSideStrip{flex:1 1 0;min-height:0;contain:layout paint;gap:7px;padding:3px 1px 8px;scrollbar-width:thin;overscroll-behavior:contain}
+#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:64px minmax(0,1fr) 8px;gap:9px;min-height:80px;padding:8px!important;box-sizing:border-box;white-space:normal!important;border-radius:16px;background:linear-gradient(145deg,#ffffff89,#e1f3fa45)!important}
+#cepSideStrip .cep-product-visual{box-sizing:border-box;max-width:100%}#cepSideStrip .cep-product-visual img{box-sizing:border-box}
+.cep-side-title{font-size:13px;line-height:1.25}.cep-side-description{font-size:11.5px;line-height:1.3}
+.cep-side-more{flex:none;width:100%;min-height:42px;border:1px solid #fff;border-radius:13px;background:#f2faffb0!important;color:#175b7c;font:700 12px system-ui,sans-serif}
+.cep-side-footer{flex:none;margin-top:0;border-top:1px solid #ffffff90;padding-top:6px}
+.cep-project-contact{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;border-radius:12px;background:#e3f8eb9e;border:1px solid #fff;color:#11643c;text-decoration:none;font:700 12px system-ui,sans-serif}
+.cep-project-contact svg{width:22px;height:22px;padding:3px;box-sizing:border-box;background:#15934d;border-radius:50%}
+#cepProjectPreview{width:min(calc(100vw - 20px),510px);max-height:calc(100dvh - 22px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.cep-preview-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #fff;background:linear-gradient(145deg,#f0fafff2,#c9e2efe8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.cep-preview-brand{display:flex;align-items:center;gap:9px;min-width:0;font:750 12px/1.3 system-ui,sans-serif;color:#17354e}
+#cepProjectPreview[data-section="smart"] .cep-section-logo-ai,#cepProjectPreview[data-section="ai"] .cep-section-logo-smart{display:none}
+#cepProjectArt{border-radius:0;background:#dcecf367}#cepProjectArt>.cep-product-visual{box-sizing:border-box;max-width:calc(100% - 20px);margin:10px auto;background:#f4faff9c}
+.cep-idea-details{padding:13px 15px 20px;overflow-wrap:anywhere}
+.cep-whatsapp{border:1px solid #c5ffdf;background:linear-gradient(145deg,#30dd7a,#118c49)!important;box-shadow:inset 0 1px 2px #fff9,0 4px 14px #126f483a!important}
+@media(max-width:350px){#cepProjectSide{padding-inline:9px}#cepSideSections button{gap:5px;font-size:10px;padding:6px!important}.cep-section-logo{width:29px;height:29px;flex-basis:29px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:55px minmax(0,1fr) 8px}}
+@media(max-height:520px){#cepProjectSide[open]{overflow-y:auto;gap:5px;height:auto;max-height:100dvh}.cep-side-tools{gap:4px}#cepSideStrip{flex:1 0 180px;min-height:180px}}
+</style>
+<style id="cpf-brand-header-v1">
+body .site-header.crystal-header{background:linear-gradient(145deg,#ffffffa6,#b7d2e55c 68%,#ffffff52)!important;border:1px solid #cba76aaf!important;border-radius:20px!important;box-shadow:inset 0 1px 1px #ffffff35,0 5px 15px #14213338!important}
+body .site-header.crystal-header::before,body .site-header.crystal-header::after{opacity:.10!important;pointer-events:none!important}
+body .site-header .cpf-brand-logo{object-fit:cover!important;display:block!important;border-radius:50%!important;aspect-ratio:1!important;border:0!important;width:clamp(34px,11vw,58px)!important;height:clamp(34px,11vw,58px)!important;box-shadow:0 2px 7px #0005!important}
+body .site-header.crystal-header .brand-text{color:#17334c!important;text-shadow:none!important}
+body .site-header.crystal-header .brand-sub{color:#36516f!important;text-shadow:none!important}
+body .site-header.crystal-header .cep-top-actions{border-left-color:#ffffff25!important}
+body .site-header.crystal-header #openSiteMenu,body .site-header.crystal-header .cep-top-actions button{border:1px solid #ffffff36!important;background:linear-gradient(145deg,#ffffff16,#ffffff06)!important;box-shadow:inset 0 1px 0 #fff2!important;color:#17334c!important}
+body .site-header.crystal-header .cep-top-actions svg{stroke:#17334c!important;filter:none!important}
+body .site-header.crystal-header .menu-lines i{background:#17334c!important}
+body .site-header.crystal-header .cep-language{color:#17334c!important}
+.drawer-brand img{object-fit:contain!important;border-radius:10px!important}
+</style>
+<style id="first-paint-stability">html,body{max-width:100%;overflow-x:clip}#cepSmartHomeLink{width:100%;max-width:100%;min-width:0}#cepSmartHomeBanner{width:calc(100% - 6px);aspect-ratio:3/1;overflow:hidden}#cepSmartHomeBanner img{width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;display:block}body .site-header.crystal-header{backdrop-filter:blur(8px) saturate(115%)!important;-webkit-backdrop-filter:blur(8px) saturate(115%)!important}body .site-header .cpf-brand-logo{border-radius:50%!important;flex-shrink:0} .cep-project-strip .cep-project-tile{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style>
+<link rel="preload" as="image" href="media/previews/altunkaynak-akilli-ev-banner.webp" fetchpriority="high">
+<link rel="preload" as="image" href="Mahmut-Altunkaynak-CPF-logo.webp">
+</head>
 <body>
 
 
@@ -783,198 +1441,15 @@ const hashPanels={'#hakkinda':'aboutDrawer','#iletisim':'contactDrawer','#gizlil
 
 <script id="ios-liquid-engine">window.liquidOpen=()=>{};window.liquidClose=()=>{};</script>
 
-<style id="premium-glass-v35">
-body{
-background:
-radial-gradient(ellipse at 15% 20%,#ffffff 0%,transparent 42%),
-radial-gradient(ellipse at 85% 35%,#c4cfdf 0%,transparent 48%),
-radial-gradient(ellipse at 20% 80%,#e8dfcb 0%,transparent 45%),
-linear-gradient(145deg,#edf1f6,#bfcbd9,#faf8f3)
-!important;
-background-attachment:fixed!important;
-}
-
-.app,.glass,.mini-link,
-.filter-option,.btn,.icon-btn,
-button{
-position:relative;
-}
-
-.app::after,
-.mini-link::after,
-.filter-option::after,
-.btn::after,
-.icon-btn::after,
-.glass::after,
-.drawer-menu-list a::after,
-button::after{
-content:"";
-position:absolute;
-inset:0;
-padding:2px;
-border-radius:inherit;
-pointer-events:none;
-background:conic-gradient(
-from var(--glass-angle,45deg),
-#ffffff,
-#b8dfffaa 15%,
-#ffffff88 28%,
-#ffe9bbaa 42%,
-#ffffffee 55%,
-#f4c6e4aa 72%,
-#d5eaff99 88%,
-#ffffff
-);
--webkit-mask:
-linear-gradient(#fff 0 0) content-box,
-linear-gradient(#fff 0 0);
--webkit-mask-composite:xor;
-mask-composite:exclude;
-}
-</style>
 
 
 
-<style id="performance-v36">
-html{
-scroll-behavior:auto!important;
-}
-.app,.mini-link,.filter-option,
-.btn,.icon-btn,button,a{
-touch-action:manipulation;
--webkit-tap-highlight-color:transparent;
-}
-.app,.mini-link,.filter-option,
-.btn,.icon-btn,button{
-transition-duration:.10s!important;
-}
-.app{
-contain:layout style;
-}
-.app img{
-decoding:async;
-}
-</style>
-
-<style id="compact-glass-v41">
-dialog.drawer{
-position:fixed!important;
-inset:0!important;
-margin:auto!important;
-width:min(390px,calc(100vw - 38px))!important;
-height:fit-content!important;
-max-height:76dvh!important;
-min-height:0!important;
-border-radius:26px!important;
-overflow:hidden!important;
-}
-
-dialog.drawer[open]{
-display:flex!important;
-flex-direction:column!important;
-}
-
-.drawer-head{
-flex:none!important;
-padding:12px 16px!important;
-gap:8px!important;
-}
-
-.drawer-head h2{
-font-size:18px!important;
-line-height:1.2!important;
-}
-
-.drawer-body{
-min-height:0!important;
-overflow-y:auto!important;
-overscroll-behavior:contain;
-padding:14px 16px!important;
-font-size:13px!important;
-line-height:1.5!important;
-}
-
-.drawer-body h3{
-font-size:16px!important;
-margin:12px 0 8px!important;
-}
-
-.drawer-body p{
-margin:8px 0!important;
-}
-
-.drawer-body .btn,
-.drawer-menu-list button,
-.drawer-menu-list a{
-min-height:36px!important;
-padding:9px 13px!important;
-border-radius:18px!important;
-font-size:12px!important;
-line-height:1.3!important;
-margin-bottom:6px!important;
-}
-
-.drawer-head .close-drawer{
-width:32px!important;
-height:32px!important;
-min-height:32px!important;
-border-radius:50%!important;
-font-size:21px!important;
-}
-
-.drawer-brand img{
-width:48px!important;
-height:48px!important;
-object-fit:contain;
-}
-
-dialog.drawer::backdrop{
-background:rgba(20,30,45,.06)!important;
-}
-
-#cepAccountDrawer{
-height:min(520px,76dvh)!important;
-}
-
-#cepAccountDrawer .drawer-body{
-flex:1;
-padding:0!important;
-}
-
-#cepSupportDrawer{
-height:min(540px,76dvh)!important;
-}
-
-#cepSupportDrawer .drawer-body{
-flex:1;
-}
-</style>
-
-<style id="turbo-performance-v42">
-
-html{
-scroll-behavior:auto!important;
-}
-
-*,*::before,*::after{
-animation-duration:0s!important;
-transition-duration:0s!important;
-transition-delay:0s!important;
-}
-
-button,a,.app,.btn,.icon-btn{
-touch-action:manipulation;
--webkit-tap-highlight-color:transparent;
-}
-
-dialog.drawer[open]{
-animation:none!important;
-transform:none!important;
-}
 
 
 
-</style>
+
+
+
 
 <script id="turbo-glass-engine">
 (()=>{
@@ -1024,66 +1499,11 @@ img.decoding="async";
 
 
 
-<style id="compact-actions-v46">
-#detailActions{
-display:grid!important;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:10px!important;
-margin:12px 0!important;
-}
-#detailActions .btn{
-width:100%!important;
-min-width:0!important;
-min-height:48px!important;
-height:auto!important;
-box-sizing:border-box!important;
-margin:0!important;
-padding:10px 7px!important;
-border-radius:17px!important;
-font-size:11px!important;
-line-height:1.3!important;
-display:flex!important;
-align-items:center!important;
-justify-content:center!important;
-text-align:center!important;
-white-space:normal!important;
-}
-</style>
-<link rel="stylesheet" href="unified-shop.css?v=compact-cards1">
-<script type="module" src="store.js?v=glassfast3"></script>
-
-<style id="cep-bottom-glass-v1">
-/* The account button stays in the DOM only as the existing account drawer/auth hook. */
-.site-header #homeAccountButton{display:none!important}
-#cepBottomSearchPanel[hidden]{display:none!important}
-.cep-bottom-search{position:fixed;z-index:991;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 65px);transform:translateX(-50%);width:min(420px,calc(100vw - 24px));padding:6px;border-radius:20px;background:linear-gradient(145deg,#ffffffc9,#dcebf4bd);border:1px solid #fff;box-shadow:inset 1px 1px 3px #fff,0 6px 20px #25446535;backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);box-sizing:border-box}
-.cep-bottom-search .shop-search{width:100%;min-width:0;max-width:none;background:#fff9;border:1px solid #b4cde0;border-radius:14px;padding-inline:10px}
-.cep-bottom-search input{height:44px;font-size:16px!important;outline:0}
-.cep-bottom-search .shop-search:focus-within{outline:2px solid #7fa8cf}
-body:has(#cepBottomSearchPanel:not([hidden])){padding-bottom:145px}
-:root{--cep-edge-gap:6px;--cep-visible-bottom:0px}
-/* On iOS the safe area protects the physical home indicator. Android browser chrome
-   is already accounted for by the visual viewport, so don't add its inset twice. */
-@supports (-webkit-touch-callout:none){:root{--cep-edge-gap:max(6px,env(safe-area-inset-bottom,0px))}}
-#cepViewportProbe{position:fixed!important;left:0;bottom:0!important;top:auto!important;width:1px;height:0;visibility:hidden;pointer-events:none}
-.cep-whatsapp{position:fixed!important;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px))!important;right:12px;z-index:999}
 
 
-.cep-bottom-nav{position:fixed;z-index:990;inset-inline-start:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px));transform:translateX(-50%);display:flex;align-items:center;gap:9px;direction:ltr;padding:3px;width:max-content;max-width:calc(100vw - 18px)}
-html[dir=rtl] .cep-bottom-nav{inset-inline-start:auto;left:50%}
-.cep-bottom-nav button{position:relative;display:grid;place-items:center;width:54px;height:54px;min-width:48px;min-height:48px;padding:0;border:1px solid #ffffff96;border-radius:19px;background:linear-gradient(145deg,#ffffff42 0%,#ffffff12 48%,#d6eaff26 100%)!important;color:#203a55;backdrop-filter:blur(26px) saturate(145%);-webkit-backdrop-filter:blur(26px) saturate(145%);box-shadow:inset 0 1px 2px #ffffffcc,inset 1px 0 2px #ffffff70,inset -1px -2px 5px #6e98b92b,0 4px 12px #203e6326!important;touch-action:manipulation}
-.cep-bottom-nav button::after{padding:1px;background:linear-gradient(145deg,#ffffffdf 0%,#ffffff32 42%,#91b4d14d 77%,#ffffffa3 100%)}
-.cep-bottom-nav button svg{width:28px;height:28px;pointer-events:none}
-.cep-bottom-nav button[aria-pressed=true]{color:#16476c;background:linear-gradient(145deg,#ffffff59,#b8dbf22b 55%,#ffffff26)!important;border-color:#ffffffb3;box-shadow:inset 0 1px 3px #ffffffdc,inset -1px -2px 5px #5a91c43b,0 4px 14px #254f7d2c!important}
-#cepNavHome[aria-pressed=true] .home-shape{fill:currentColor}
-#cepNavHome[aria-pressed=true] .home-mark{stroke:#fff}
-.cep-bottom-nav button:focus-visible{outline:3px solid #3868c9;outline-offset:4px}
-.cep-bottom-nav button:active{transform:scale(.95)}
-body{padding-bottom:calc(72px + var(--cep-edge-gap,6px))}
-@media(max-width:650px){.cep-bottom-nav{gap:8px}.cep-bottom-nav button{width:50px;height:50px;border-radius:17px}.cep-bottom-nav button svg{width:26px;height:26px}}
-@media(max-width:650px){.cep-whatsapp{right:12px;width:50px;height:50px}.cep-whatsapp svg{width:28px;height:28px}}
-@media(max-width:350px){.cep-whatsapp{right:8px;width:44px;height:44px}.cep-bottom-nav{gap:6px}.cep-bottom-nav button{width:48px;height:48px}}
-</style>
+<script type="module" src="store.js?v=stable4"></script>
+
+
 <script id="cep-bottom-glass-controls">
 (()=>{
  const home=document.getElementById('cepNavHome'),search=document.getElementById('cepNavSearch'),person=document.getElementById('cepNavPerson'),account=document.getElementById('cepAccountDrawer'),field=document.getElementById('search'),browse=document.getElementById('browseView'),panel=document.getElementById('cepBottomSearchPanel');
@@ -1121,13 +1541,7 @@ body{padding-bottom:calc(72px + var(--cep-edge-gap,6px))}
 })();
 </script>
 
-<style id="cep-triple-pull-refresh-style">
-/* The site handles intentional triple pull-to-refresh instead of the browser's
-   single pull. Standard in-page scrolling and horizontal galleries remain enabled. */
-html,body{overscroll-behavior-y:none}
-#cepPullRefreshNotice{position:fixed;z-index:992;left:50%;bottom:calc(var(--cep-visible-bottom,0px) + var(--cep-edge-gap,6px) + 68px);transform:translateX(-50%);max-width:calc(100vw - 34px);padding:8px 14px;border:1px solid #ffffffdf;border-radius:14px;background:linear-gradient(145deg,#fffdf3f2,#dcebf8e8);box-shadow:inset 1px 1px 2px #fff,0 4px 16px #203e6330;backdrop-filter:blur(13px) saturate(145%);-webkit-backdrop-filter:blur(13px) saturate(145%);color:#183d5c;font:700 12px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}
-#cepPullRefreshNotice[hidden]{display:none!important}
-</style>
+
 <script id="cep-triple-pull-refresh">
 (()=>{
  // A native Android 1.2+ app owns the gesture; avoid double counting.
@@ -1173,280 +1587,24 @@ html,body{overscroll-behavior-y:none}
 })();
 </script>
 
-<style id="cep-red-glass-close-v1">
-/* Consistent ruby glass close controls in every application, menu and media window. */
-dialog.drawer button[data-close],
-#details button#closeDetail,
-#screenshotViewer button#viewerClose{
- color:#96162e!important;
- background:radial-gradient(ellipse at 28% 12%,rgba(255,255,255,.98) 0%,rgba(255,233,237,.88) 27%,transparent 60%),linear-gradient(145deg,rgba(255,224,231,.86),rgba(239,116,141,.55) 58%,rgba(255,223,229,.88))!important;
- border:1px solid rgba(255,191,204,.98)!important;
- box-shadow:inset 0 2px 3px #fff9,inset 1px 1px 3px #fff,inset -2px -3px 5px #b52d4b38,0 3px 9px #a71e3b26!important;
- -webkit-backdrop-filter:blur(13px) saturate(145%);
- backdrop-filter:blur(13px) saturate(145%);
- font-weight:750!important;
- flex:none;
-}
-dialog.drawer button[data-close]::after,
-#details button#closeDetail::after,
-#screenshotViewer button#viewerClose::after{
- display:block!important;
- content:"";
- position:absolute;
- inset:0;
- border-radius:inherit;
- padding:1.5px;
- pointer-events:none;
- background:linear-gradient(145deg,#fff,#ffc1ce 25%,#fff3 48%,#db53757c 73%,#fff);
- -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
- -webkit-mask-composite:xor;
- mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
- mask-composite:exclude;
-}
-dialog.drawer button[data-close]:focus-visible,
-#details button#closeDetail:focus-visible,
-#screenshotViewer button#viewerClose:focus-visible{outline:2px solid #c53653!important;outline-offset:2px}
-dialog.drawer button[data-close]:active,
-#details button#closeDetail:active,
-#screenshotViewer button#viewerClose:active{transform:scale(.95)}
-</style>
-
-<style id="cep-modern-single-row-v1">
-/* The original project artwork is reused as one preloaded sprite: no extra images or downloads. */
-#uygulamalar{padding-top:0}
-.cep-project-gallery{min-width:0;margin:0 0 5px}
-.cep-project-strip{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 9px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a1b8cd transparent;-webkit-overflow-scrolling:touch}
-.cep-project-tile{flex:0 0 clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));width:clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));min-width:0;padding:0!important;border:0!important;border-radius:13px;background:transparent!important;box-shadow:0 2px 7px #243b6130!important;scroll-snap-align:start;overflow:hidden;touch-action:pan-x pan-y}
-.cep-project-tile::before,.cep-project-tile::after,.cep-project-dismiss::after{display:none!important}
-.cep-project-art{display:block;width:100%;aspect-ratio:var(--tile-ratio);background-image:url("media/previews/altunkaynak-yeni-nesil-uygulamalar-v1.webp");background-size:var(--tile-size);background-position:var(--tile-pos);background-repeat:no-repeat;background-color:#081225;border-radius:inherit}
-.cep-project-tile .cep-project-art{width:100%;height:auto}
-.cep-project-tile:focus-visible{outline-offset:-3px}
-.cep-project-tile:active{transform:scale(.98)}
-#cepProjectPreview{position:fixed;inset:0;margin:auto;padding:0;width:min(92vw,620px,125dvh);max-width:none;max-height:90dvh;overflow:visible;border:1px solid #ffffffb8;border-radius:17px;background:#101927;box-shadow:0 22px 70px #08122588;cursor:zoom-out}
-#cepProjectPreview[open]{animation:cepProjectIn .18s ease-out}
-#cepProjectPreview::backdrop{background:#12233978;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#cepProjectArt{border-radius:16px}
-.cep-project-dismiss{position:absolute;z-index:1;inset-inline-end:7px;top:7px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid #ffd2da;border-radius:50%;background:#8e1e39b8!important;color:white;font-size:24px;line-height:1;box-shadow:0 2px 10px #0005!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-@keyframes cepProjectIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
-#uygulamalar:has(#browseView[hidden])>.cep-project-gallery,#uygulamalar:has(#browseView[hidden])>#categories{display:none!important}
-#browseView>#categories{display:flex!important;flex-flow:row nowrap;max-width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;gap:7px;margin:0 0 11px;padding:3px 2px 8px;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#a1b8cd transparent}
-#categories .chip{flex:0 0 auto;white-space:nowrap;border-radius:999px;min-height:36px;padding:8px 14px;font-size:12px;background:linear-gradient(145deg,#ffffffb8,#ffffff45);box-shadow:inset 0 1px 2px #fff,0 2px 5px #284d6c14!important}
-#categories .chip.active{box-shadow:0 2px 6px #194d8133!important}
-#uygulamalar .shop-grid{gap:10px}
-#uygulamalar .shop-grid .compact-card{padding:12px;gap:7px;border-radius:22px;background:linear-gradient(151deg,#ffffffd6,#e7f0f78c);border:1px solid #ffffffe0;box-shadow:inset 0 1px 2px #fff,0 4px 14px #233f6220!important}
-#uygulamalar .compact-top{min-height:78px;padding-inline-end:35px;margin-bottom:4px}
-#uygulamalar .compact-card .appicon{width:78px;height:78px;border-radius:19px;box-shadow:0 4px 12px #26466333;object-fit:cover}
-#uygulamalar .compact-card .fav{inset-block-start:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:12px}
-#uygulamalar .compact-card .app-name{font-size:15px;line-height:1.22;font-weight:800}
-#uygulamalar .compact-description{line-height:1.35}
-#uygulamalar .compact-actions .btn{border-radius:12px}
-main.shell>.hero{margin-top:18px}
-@media(max-width:650px){
- #uygulamalar .shop-grid{gap:8px}
- #uygulamalar .shop-grid .compact-card{padding:10px;gap:6px;border-radius:19px}
- #uygulamalar .compact-top{min-height:64px;padding-inline-end:30px}
- #uygulamalar .compact-card .appicon{width:64px;height:64px;border-radius:16px}
- #uygulamalar .compact-card .fav{inset-block-start:10px;inset-inline-end:10px;width:30px;height:30px;min-height:30px}
- #uygulamalar .compact-card .app-name{font-size:14px}
-}
-@media(min-width:390px) and (max-width:650px){#uygulamalar .compact-top{min-height:74px}#uygulamalar .compact-card .appicon{width:74px;height:74px;border-radius:18px}}
-@media(prefers-reduced-motion:reduce){#cepProjectPreview[open]{animation:none}}
-</style>
-
-<style id="cep-project-expansion-v2">
-.cep-gallery-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:1px 3px 4px;color:#324d67;font-size:11px;font-weight:700}
-#cepGalleryMotion{padding:5px 10px;border:1px solid #ffffffaa;border-radius:99px;background:#ffffff40;color:#264969;font:inherit;min-height:28px;box-shadow:inset 0 1px 2px #fff!important}
-#cepGalleryMotion::after{display:none!important}
-#cepProjectStrip{direction:ltr;scroll-behavior:auto!important;scroll-snap-type:none!important}
-.cep-project-strip.cep-auto-moving{scroll-snap-type:none!important}
-.cep-idea-tile{--tile-min:136px;--tile-fluid:39vw;--tile-max:180px}
-.cep-idea-art{display:flex;aspect-ratio:1.64;align-items:center;justify-content:center;flex-direction:column;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% -15%,#ffffff3f,transparent 66%),linear-gradient(145deg,var(--idea-a),var(--idea-b));border:1px solid #ffffff78;border-radius:13px;color:#fff;padding:5px 8px;gap:3px;overflow:hidden;box-sizing:border-box;text-align:center}
-.cep-idea-art:before{content:"";position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(125deg,transparent 0 17px,#ffffff09 18px 19px);pointer-events:none}
-.cep-idea-glyph{font-size:clamp(24px,8vw,37px);line-height:1.05;filter:drop-shadow(0 3px 6px #0006)}
-.cep-idea-art strong{font-size:clamp(10px,3vw,13px);line-height:1.15;font-weight:800;max-width:100%;text-wrap:balance;text-shadow:0 1px 3px #0008}
-#cepProjectPreview{width:min(92vw,510px);max-height:min(86dvh,740px);overflow-y:auto;overflow-x:hidden;background:linear-gradient(155deg,#f6fbfff2,#d4e5f3ed);border-radius:22px;box-shadow:0 22px 70px #08122566,inset 0 1px 3px #fff;cursor:pointer;color:#17354c}
-#cepProjectArt{border-radius:20px 20px 0 0;overflow:hidden;margin:0;background:#101927}
-#cepProjectArt>.cep-project-art,#cepProjectArt>.cep-idea-art{width:100%;border-radius:0}
-#cepProjectArt>.cep-idea-art{aspect-ratio:2.1;min-height:142px;padding:15px;gap:9px}
-#cepProjectArt .cep-idea-glyph{font-size:clamp(44px,15vw,76px)}
-#cepProjectArt .cep-idea-art strong{font-size:clamp(16px,5vw,25px)}
-.cep-project-dismiss{position:sticky;top:8px;float:inline-end;margin:8px 8px -44px 0;z-index:3}
-.cep-idea-details{padding:17px 18px 20px;text-align:start}
-.cep-idea-category{font-size:11px;font-weight:700;color:#53728c}
-.cep-idea-details h2{font-size:clamp(21px,5.5vw,28px);line-height:1.15;margin:5px 0 8px}
-.cep-idea-state{display:inline-flex;align-items:center;gap:6px;color:#825009;background:#fff4d3b8;border:1px solid #dfc17588;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;margin-bottom:10px}
-.cep-idea-state span{color:#cf8a1e}
-#cepIdeaDescription{font-size:14px;color:#29475f;line-height:1.55}
-.cep-idea-details h3{font-size:14px;margin:13px 0 5px}
-#cepIdeaFeatures{margin:0 0 12px;padding-inline-start:20px;font-size:13px;line-height:1.55;color:#29475f}
-#cepIdeaNote{font-size:11px;line-height:1.45;color:#566f84;border-top:1px solid #9eb6c94d;padding-top:9px}
-@media(prefers-reduced-motion:reduce){#cepProjectStrip{scroll-behavior:auto!important}}
-</style>
-
-<style id="cep-glass-project-layout-v3">
-.cep-zone-heading{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0;color:#203d55;margin:0 0 6px;padding:0 2px}
-.cep-zone-heading h2{font-size:15px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin:0}
-.cep-zone-count{font-size:11px;color:#4a657b;white-space:nowrap}
-.cep-zone-heading button,.cep-feature-controls button,.cep-side-tools button{border:1px solid #ffffffa6;border-radius:12px;min-height:30px;padding:5px 11px;background:linear-gradient(145deg,#ffffff73,#d3e7f32b)!important;color:#234862;font:700 11px/1.2 system-ui,sans-serif;box-shadow:inset 0 1px 2px #fff,0 3px 9px #2548631c!important;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);white-space:nowrap}
-.cep-zone-heading button:after,.cep-feature-controls button:after,.cep-side-tools button:after{display:none!important}
-.cep-gallery-controls #cepProjectMenu{border-radius:12px;font-size:11px}
-.cep-gallery-controls #cepIdeaCount{white-space:nowrap;font-size:11px}
-.cep-project-strip{gap:8px;padding:4px 3px 10px;max-width:100%;min-width:0}
-.cep-project-strip .cep-project-tile,.cep-project-tile{position:relative;display:block;border:1px solid #ffffffab!important;padding:3px!important;border-radius:16px;background:linear-gradient(140deg,#ffffff7d,#e6f1f52e 48%,#aabfd52b)!important;box-shadow:inset 0 1px 2px #fff,0 3px 10px #24435d24!important;backdrop-filter:blur(17px) saturate(130%);-webkit-backdrop-filter:blur(17px) saturate(130%);overflow:hidden;box-sizing:border-box}
-.cep-project-tile .cep-project-art,.cep-project-tile .cep-idea-art{border-radius:12px;opacity:.87;filter:saturate(.91);transition:opacity .15s;box-shadow:inset 0 1px 1px #ffffff94}
-.cep-project-tile:before{content:"";position:absolute;inset:3px;display:block!important;pointer-events:none;z-index:1;border-radius:12px;background:linear-gradient(145deg,#ffffff21 0%,#ffffff08 32%,transparent 55%,#ffffff09 100%);box-shadow:inset 0 1px 2px #ffffff70}
-.cep-project-tile:active .cep-project-art,.cep-project-tile:focus-visible .cep-project-art{opacity:1}
-#cepProjectStrip{align-items:center}
-#cepProjectStrip .cep-project-tile:not(.cep-photo-tile){--tile-min:150px;--tile-fluid:37vw;--tile-max:180px}
-.cep-gallery-zone{min-width:0;max-width:100%;border:1px solid #ffffffab;border-radius:21px;padding:12px;margin:14px 0;background:linear-gradient(140deg,#ffffff75,#c6d8e72b 60%,#f6faff47);box-shadow:inset 0 1px 2px #fff,0 5px 16px #24435d1b;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);box-sizing:border-box}
-#catalog>.cep-feature-zone{grid-column:1/-1;margin:3px 0}
-#cepFeatureStage{display:flex;justify-content:center;align-items:center;min-width:0}
-#cepFeatureStage .cep-project-tile{width:min(100%,310px);max-width:100%;flex:none;border-radius:19px;padding:4px!important;animation:cepFeatureFade .3s ease}
-#cepFeatureStage .cep-project-art{width:100%;height:auto;border-radius:15px}
-#cepFeatureStage .cep-idea-art{aspect-ratio:1;min-height:0}
-#cepFeatureStage .cep-idea-glyph{font-size:50px}
-#cepFeatureStage .cep-idea-art strong{font-size:17px}
-.cep-feature-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
-.cep-feature-controls button:first-child,.cep-feature-controls button:last-child{min-width:42px;font-size:22px;padding:3px 12px}
-@keyframes cepFeatureFade{from{opacity:.55;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
-#cepLowerStrip{scroll-behavior:auto!important;scroll-snap-type:none!important;direction:ltr;align-items:center;gap:7px}
-#cepLowerStrip .cep-project-tile{flex:0 0 104px;width:104px;min-width:104px;border-radius:13px;padding:2px!important}
-#cepLowerStrip .cep-project-art,#cepLowerStrip .cep-idea-art{border-radius:10px}
-.cep-fallback-brand{font:800 9px/1.1 system-ui,sans-serif;color:#ffe4a3;letter-spacing:.06em}
-#cepProjectSide{position:fixed;inset:0 auto 0 0;margin:0;width:min(78vw,350px);height:100dvh;max-height:100dvh;max-width:none;padding:14px 11px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;border:1px solid #ffffffb8;border-radius:0 25px 25px 0;background:linear-gradient(145deg,#ecf5f9e6,#c3d8e7d4);color:#17364f;overflow:hidden;box-shadow:10px 0 38px #25446360;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-#cepProjectSide[open]{display:flex;flex-direction:column;gap:8px;animation:cepSideIn .22s ease-out}
-#cepProjectSide::backdrop{background:#233b5266;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@keyframes cepSideIn{from{transform:translateX(-100%)}to{transform:translateX(0)}}
-.cep-side-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
-.cep-side-heading h2{font-size:18px;margin:0}
-#cepSideClose{position:relative;inset:auto;float:none;margin:0;flex:none;color:#ab2446;background:linear-gradient(145deg,#fff2f4e0,#ef97b3b0)!important}
-.cep-side-tools{display:flex;gap:6px;flex:none}
-#cepSideFilter{height:38px;flex:1;min-width:0;width:100%;border:1px solid #fff;background:#ffffff9c;border-radius:12px;padding:6px;color:#23465e;font-size:12px}
-#cepSideMotion{min-width:38px}
-#cepSideStrip{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;align-items:center;flex-direction:column;gap:9px;padding:4px 4px 14px;overscroll-behavior:contain;scrollbar-width:thin;scroll-behavior:auto!important}
-#cepSideStrip .cep-project-tile{width:min(100%,230px);flex:0 0 auto;min-width:0;border-radius:15px}
-#cepSideStrip .cep-project-art,#cepSideStrip .cep-idea-art{width:100%;height:auto}
-#cepSideStrip .cep-idea-art{aspect-ratio:1.25}
-#cepProjectPreview{background:linear-gradient(145deg,#f3faffed,#c7daeadb);border:1px solid #fff8;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-#cepProjectArt{display:flex;justify-content:center;background:transparent}
-#cepProjectArt>.cep-project-art{width:min(100%,340px);opacity:1;filter:none;margin:0 auto;border-radius:12px}
-#cepProjectArt>.cep-uploaded-art{aspect-ratio:var(--tile-ratio)}
-#cepProjectArt>.cep-idea-art{width:100%;aspect-ratio:2.1}
-@media(max-width:650px){.cep-gallery-zone{padding:9px;margin:10px 0;border-radius:18px}.cep-zone-heading h2{font-size:14px}#cepFeatureStage .cep-project-tile{width:min(100%,255px)}#cepLowerStrip .cep-project-tile{flex-basis:92px;width:92px;min-width:92px}}
-@media(max-width:350px){.cep-gallery-controls{gap:4px}.cep-gallery-controls button{padding:5px 7px}.cep-gallery-controls #cepIdeaCount{font-size:10px}}
-@media(prefers-reduced-motion:reduce){#cepFeatureStage .cep-project-tile,#cepProjectSide[open]{animation:none}}
-</style>
-
-<style id="cep-compact-project-side-v4">
-#cepProjectSide{width:min(86vw,365px);padding:12px 10px max(9px,env(safe-area-inset-bottom));gap:8px;background:linear-gradient(145deg,#f4f9fbdc,#bfd4e4bd);backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%)}
-.cep-side-heading{padding:0 3px}.cep-side-heading h2{font-size:17px;letter-spacing:-.02em}
-#cepSideFilter{height:38px;font-size:12px;border-radius:12px;background:linear-gradient(145deg,#ffffffb5,#e3f1fa65);box-shadow:inset 0 1px 2px #fff}
-#cepSideStrip{align-items:stretch;gap:7px;padding:3px 2px 10px;min-width:0;width:100%;box-sizing:border-box}
-#cepSideStrip .cep-project-tile.cep-side-row{display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;justify-content:start;gap:9px;text-align:start;width:100%;min-width:0;max-width:none;flex:0 0 auto;border-radius:15px;padding:8px!important;border:1px solid #ffffffae!important;background:linear-gradient(145deg,#ffffff93,#e5eff659 53%,#c2d7e652)!important;box-shadow:inset 0 1px 2px #ffffffd9,0 3px 9px #2848631c!important;backdrop-filter:blur(19px) saturate(130%);-webkit-backdrop-filter:blur(19px) saturate(130%)}
-#cepSideStrip .cep-side-row:before,#cepSideStrip .cep-side-row:after{display:none!important}
-#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{display:block;width:100%;height:auto;min-height:0;border-radius:10px;border:1px solid #ffffff9c;box-shadow:0 2px 6px #233a5d25,inset 0 1px 2px #fff;opacity:.91}
-#cepSideStrip .cep-side-row>.cep-idea-art{display:flex;justify-content:center;aspect-ratio:1;padding:4px;gap:2px}
-#cepSideStrip .cep-side-row .cep-idea-glyph{font-size:25px}
-#cepSideStrip .cep-side-row .cep-idea-art strong{display:none}
-#cepSideStrip .cep-side-row .cep-fallback-brand{font-size:7px;letter-spacing:0}
-.cep-side-copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px}
-.cep-side-title{display:block;width:100%;font-size:13px;line-height:1.2;font-weight:800;color:#17354d;overflow-wrap:anywhere}
-.cep-side-description{display:block;font-size:11.5px;line-height:1.32;font-weight:500;color:#496175;overflow-wrap:anywhere}
-.cep-side-features{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;line-height:1.3;color:#5c7487;max-width:100%}
-.cep-side-action{font-size:11px;line-height:1.15;color:#24638b;font-weight:800}
-#cepSideStrip .cep-side-row:focus-visible{outline-offset:-2px}
-@media(max-width:350px){#cepProjectSide{width:min(89vw,365px);padding:10px 8px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:60px minmax(0,1fr);gap:7px;padding:7px!important}.cep-side-title{font-size:12px}.cep-side-description{font-size:11px}}
-</style>
 
 
-<style id="cep-three-projects-below-apks-v5">
-#browseView>#categories{margin:2px 0 8px;padding:3px 2px 8px;scroll-behavior:auto!important}
-#cepFeatureZone{margin:14px 0 10px;padding:10px}
-#cepFeatureStage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;min-width:0;width:min(100%,490px);margin:0 auto;opacity:1;transition:opacity .75s ease-in-out}
-#cepFeatureStage.cep-feature-changing{opacity:.15;pointer-events:none}
-#cepFeatureStage .cep-project-tile{width:100%;max-width:100%;min-width:0;padding:3px!important;border-radius:13px;animation:none!important;box-sizing:border-box}
-#cepFeatureStage .cep-project-art,#cepFeatureStage .cep-idea-art{width:100%;height:auto;border-radius:10px}
-#cepFeatureStage .cep-idea-glyph{font-size:24px}
-#cepFeatureStage .cep-idea-art strong{font-size:11px}
-@media(max-width:650px){#cepFeatureZone{margin:9px 0;padding:8px}#cepFeatureStage{gap:6px}#cepFeatureStage .cep-project-tile{width:100%;padding:2px!important;border-radius:12px}}
-@media(prefers-reduced-motion:reduce){#cepFeatureStage{transition:none;opacity:1}}
-</style>
 
 
-<style id="cep-approved-liquid-project-menu-v7">
-#cepProjectSide{
- width:min(87vw,372px);padding:18px 12px max(12px,env(safe-area-inset-bottom));gap:12px;
- border:1px solid #ffffffb5;border-inline-start:0;border-radius:0 25px 25px 0;
- background:radial-gradient(ellipse at 3% 2%,#f7fbffce 0%,transparent 52%),radial-gradient(ellipse at 93% 95%,#a4c5dba8,transparent 65%),linear-gradient(145deg,#dcebf5dc,#b9d4e4d1);
- box-shadow:10px 0 36px #24435d38,inset -1px 1px 1px #fff8;
- backdrop-filter:blur(28px) saturate(118%);-webkit-backdrop-filter:blur(28px) saturate(118%);
- color:#0e2946;
-}
-#cepProjectSide::backdrop{background:#24415846;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
-.cep-side-heading{padding:2px 2px 1px 5px;gap:8px;align-items:flex-start}
-.cep-sidebar-heading-text{display:flex;flex-direction:column;gap:2px;min-width:0;padding-inline-start:11px;position:relative}
-.cep-sidebar-heading-text:before{content:"";position:absolute;inset-inline-start:0;top:3px;height:28px;width:3px;border-radius:3px;background:linear-gradient(#4c89b6,#153f69);box-shadow:0 1px 2px #fff}
-.cep-side-heading h2{font-size:19px;line-height:1.15;letter-spacing:-.025em;font-weight:800;color:#0b2847;margin:0}
-#cepSideTotal{color:#4c6279;font:500 11.5px/1.3 system-ui,sans-serif;margin:0}
-#cepSideClose{width:32px;height:32px;min-height:32px;min-width:32px;border-radius:50%;border:1px solid #ffffff82;color:#ae1730;font:750 24px/1 system-ui,sans-serif;padding:0;background:radial-gradient(circle at 30% 20%,#fff5,#f8cad28a 58%,#dea8b465)!important;box-shadow:inset 0 1px 2px #fff9,0 2px 10px #b7607820!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#cepSideClose:focus-visible{outline:2px solid #b95266;outline-offset:2px}
-#cepSideClose:after{display:none!important}
-.cep-side-tools{display:flex;flex-direction:column;gap:9px;padding:0 1px 1px;flex:none}
-.cep-side-search-wrap,.cep-side-select-wrap{display:flex;align-items:center;position:relative;min-width:0;height:38px;border-radius:22px;border:1px solid #ffffffbf;background:linear-gradient(130deg,#ffffff71,#ffffff22 75%);box-shadow:inset 0 1px 2px #ffffffc7,0 2px 5px #ffffff16;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden}
-.cep-side-search-icon{width:12px;height:12px;border:1.6px solid #567186;border-radius:50%;margin:0 13px 0 13px;position:relative;flex:none}
-.cep-side-search-icon:after{content:"";position:absolute;width:6px;height:1.6px;border-radius:3px;background:#567186;right:-5px;bottom:-3px;transform:rotate(45deg)}
-html[dir=rtl] .cep-side-search-icon{margin-inline:13px}
-#cepSideSearch,#cepSideFilter{font:500 13px/1.25 system-ui,sans-serif;color:#102a46;border:0!important;background:transparent!important;box-shadow:none!important;outline:0;min-width:0;height:100%;width:100%;padding:0 11px}
-#cepSideSearch{padding-inline-start:0;flex:1;font-size:16px}
-#cepSideSearch::placeholder{color:#546a7e;opacity:1;font-size:13px}
-#cepSideFilter{appearance:none;-webkit-appearance:none;padding-inline:13px 32px;font-size:13px}
-.cep-side-select-arrow{pointer-events:none;position:absolute;inset-inline-end:15px;top:calc(50% - 5px);width:8px;height:8px;border-right:1.5px solid #385872;border-bottom:1.5px solid #385872;transform:rotate(45deg)}
-.cep-side-search-wrap:focus-within,.cep-side-select-wrap:focus-within{outline:2px solid #6f9ab9;outline-offset:1px}
-#cepSideStrip{align-items:stretch;gap:8px;padding:3px 0 9px;min-width:0;scrollbar-width:thin}
-#cepSideStrip .cep-project-tile.cep-side-row{
- display:grid;grid-template-columns:72px minmax(0,1fr) 9px;align-items:center;gap:10px;
- width:100%;min-width:0;max-width:none;flex:0 0 auto;min-height:84px;
- padding:8px 10px!important;border:1px solid #ffffffb5!important;border-radius:19px;
- background:linear-gradient(145deg,#ffffff63,#e6f0f72b 62%,#c4d9e73d)!important;
- box-shadow:inset 0 1px 2px #ffffffae,0 2px 5px #365c7b12!important;
- backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%);
- text-align:start;touch-action:pan-y;
-}
-#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{width:100%;height:auto;border-radius:11px;border:1px solid #e6cb84;opacity:1;filter:none;box-shadow:0 2px 6px #253e6033,inset 0 1px 1px #fff}
-#cepSideStrip .cep-side-row>.cep-idea-art{aspect-ratio:1;min-height:0}
-.cep-side-copy{gap:3px;align-self:center;min-width:0}
-.cep-side-title{font-size:13px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:#0c2a4b}
-.cep-side-description{font-size:11.7px;line-height:1.28;font-weight:500;color:#40576e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cep-side-status{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;max-width:100%;margin-top:2px;padding:3px 7px;border:1px solid #f4fbffad;border-radius:99px;color:#264e70;background:linear-gradient(145deg,#f5fbff66,#a5c6df3b);box-shadow:inset 0 1px 1px #ffffffb5,0 1px 3px #24496c18;font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap}
-.cep-side-clock{width:11px;height:11px;border:1.1px solid #285477;border-radius:50%;display:inline-block;position:relative;flex:none}
-.cep-side-clock:after{content:"";position:absolute;left:4px;top:2px;width:3px;height:3px;border-left:1px solid #285477;border-bottom:1px solid #285477}
-.cep-side-detail-arrow{justify-self:center;width:7px;height:7px;transform:rotate(-45deg);border-right:1.5px solid #234e73;border-bottom:1.5px solid #234e73}
-html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
-.cep-side-empty{padding:15px;color:#45647c;text-align:center;font-size:13px}
-@media(max-width:350px){#cepProjectSide{width:89vw;padding:14px 10px max(10px,env(safe-area-inset-bottom));gap:10px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:65px minmax(0,1fr) 7px;gap:8px;padding:7px 9px!important;min-height:77px}.cep-side-title{font-size:12px}.cep-side-description{font-size:11px}.cep-side-status{font-size:10px}}
-</style>
 
 
-<style id="cep-vertical-three-projects-v8">
-#cepFeatureStage{
- --cep-feature-row:clamp(86px,28.5vw,158px);
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--cep-feature-row);
- grid-auto-flow:row;align-content:start;align-items:stretch;justify-items:stretch;gap:7px;
- height:var(--cep-feature-row);max-height:var(--cep-feature-row);overflow-y:auto;overflow-x:hidden;
- scroll-behavior:auto!important;scroll-snap-type:none!important;overscroll-behavior-y:contain;
- scrollbar-width:none;-webkit-overflow-scrolling:touch;opacity:1!important;transition:none!important;
- padding:0;box-sizing:content-box;touch-action:pan-y
-}
-#cepFeatureStage::-webkit-scrollbar{display:none}
-#cepFeatureStage .cep-project-tile{
- display:flex!important;align-items:center;justify-content:center;min-width:0;width:100%;height:100%;max-height:100%;
- padding:3px!important;overflow:hidden;animation:none!important;touch-action:pan-y
-}
-#cepFeatureStage .cep-project-tile>.cep-project-art,#cepFeatureStage .cep-project-tile>.cep-idea-art{
- flex:none;width:100%;height:auto;max-height:100%;border-radius:10px
-}
-@media(max-width:650px){#cepFeatureStage{gap:6px}#cepFeatureStage .cep-project-tile{padding:2px!important}}
-</style>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <script defer src="smart-home-guide.js?v=3"></script>
 <script id="cep-project-preview-controls">
@@ -1577,25 +1735,7 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
 </script>
 
 
-<style id="cep-fixed-project-trigger-v6">
-.cep-gallery-controls.cep-zone-heading{min-height:37px;justify-content:flex-end;padding-block:1px 5px}
-#cepProjectMenu{
- position:fixed!important;z-index:12!important;
- top:var(--cep-project-top,84px);left:var(--cep-project-left,12px);
- inset-inline-end:auto;display:inline-flex!important;align-items:center;justify-content:center;
- min-height:35px;padding:7px 12px!important;max-width:calc(100vw - 24px);
- border:1px solid #ffffffa8!important;border-radius:14px!important;
- background:linear-gradient(145deg,#ffffff42,#e4f2fa1a 60%,#d3e7f42b)!important;
- box-shadow:inset 0 1px 2px #ffffffdc,inset -1px -1px 3px #87aacc3b,0 3px 10px #29496025!important;
- backdrop-filter:blur(17px) saturate(140%);-webkit-backdrop-filter:blur(17px) saturate(140%);
- color:#173c55;font:750 12px/1.15 system-ui,sans-serif;white-space:nowrap;
- touch-action:manipulation;
-}
-#cepProjectMenu::after{display:none!important}
-#cepProjectMenu:focus-visible{outline:2px solid #3868a2;outline-offset:2px}
-#cepProjectMenu:active{transform:scale(.96)}
-@media(max-width:350px){#cepProjectMenu{padding-inline:10px!important;font-size:11px}}
-</style>
+
 <script id="cep-fixed-project-trigger-position">
 (()=>{
  const header=document.querySelector('.site-header'),gallery=document.querySelector('.cep-gallery-controls'),root=document.documentElement;
@@ -1609,123 +1749,11 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
 })();
 </script>
 
-<style id="cep-smart-home-banner-v1">
-#cepSmartHomeLink{display:block;min-width:0;cursor:pointer;text-decoration:none;color:inherit}#cepSmartHomeLink:focus-visible{outline:3px solid #246c9e;outline-offset:3px;border-radius:16px}
-#cepSmartHomeBanner{display:block;box-sizing:border-box;margin:0 3px 5px;max-width:100%;min-width:0;border:1px solid #ffffffb8;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #23415b26,inset 0 1px 2px #fff;background:#d5e8f24d;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-#cepSmartHomeBanner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:contain;border-radius:inherit}
-@media(max-width:650px){#cepSmartHomeBanner{border-radius:12px}}
-</style>
-<style id="cep-smart-home-cards-v1">
-#cepProjectStrip:not(.cep-smart-ready){visibility:hidden}
-#cepProjectStrip .cep-smart-tile{--tile-min:142px;--tile-fluid:38vw;--tile-max:168px;flex:0 0 clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));width:clamp(var(--tile-min),var(--tile-fluid),var(--tile-max));padding:3px!important;border:1px solid #ffffffc7!important;box-shadow:0 4px 14px #23415e24,inset 0 1px 2px #fff,inset 0 -1px 3px #85aeb452!important;backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);transition:transform .22s,box-shadow .22s}
-#cepProjectStrip .cep-smart-tile[data-variant="0"]{border-radius:17px;background:linear-gradient(140deg,#e3faffb0,#6cb9ca21)!important}
-#cepProjectStrip .cep-smart-tile[data-variant="1"]{border-radius:25px 12px 25px 12px;background:linear-gradient(140deg,#fff2d6cd,#c6a65936)!important}
-#cepProjectStrip .cep-smart-tile[data-variant="2"]{border-radius:12px 25px 12px 25px;background:linear-gradient(140deg,#edddffb8,#ac91d944)!important}
-#cepProjectStrip .cep-smart-tile[data-variant="3"]{border-radius:22px 22px 11px 11px;background:linear-gradient(140deg,#d9f7e6b6,#63a78730)!important}
-#cepProjectStrip .cep-smart-tile::before{display:none!important}
-.cep-smart-face{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;height:auto;aspect-ratio:1;overflow:hidden;border-radius:13px;background:#122b42;color:#fff;text-align:center;box-shadow:inset 0 0 0 1px #ffffff88}
-.cep-smart-face[data-variant="1"]{border-radius:21px 9px 21px 9px}
-.cep-smart-face[data-variant="2"]{border-radius:9px 21px 9px 21px}
-.cep-smart-face[data-variant="3"]{border-radius:18px 18px 8px 8px}
-.cep-smart-photo{position:absolute;z-index:-2;inset:0;background-size:500% 500%;background-repeat:no-repeat;pointer-events:none}
-.cep-smart-face:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(155deg,#ffffff18,transparent 35%,transparent 52%,#0b152977 76%,#07182ce0);pointer-events:none;box-shadow:inset 0 0 0 1px #ffffff4d;border-radius:inherit}
-.cep-smart-brand{display:inline-block;margin:5px auto 0;padding:3px 6px;border:1px solid #fde4a4ce;border-radius:7px;background:linear-gradient(125deg,#112943d9,#72562dbd);box-shadow:0 1px 5px #0005,inset 0 1px #ffffff55;color:#ffdf9f;font:850 9px/1 system-ui,sans-serif;letter-spacing:.045em;white-space:nowrap;text-shadow:0 1px 2px #000}
-.cep-smart-label{display:grid;place-items:center;align-self:stretch;margin:0 4px 4px;min-height:35px;padding:5px 4px;border-radius:8px;border:1px solid #ffffff66;background:linear-gradient(145deg,#163857d1,#10243db8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font:750 12px/1.16 system-ui,sans-serif;text-shadow:0 1px 2px #001b30;overflow-wrap:anywhere;box-shadow:inset 0 1px 1px #fff4}
-.cep-smart-face[data-variant="1"] .cep-smart-label{background:linear-gradient(135deg,#583e20dc,#2e2724c8);border-radius:4px 13px}
-.cep-smart-face[data-variant="2"] .cep-smart-label{background:linear-gradient(135deg,#352a5ee3,#1c2846c9);border-radius:13px 4px}
-.cep-smart-face[data-variant="3"] .cep-smart-label{background:linear-gradient(135deg,#17564edc,#123237ce);border-radius:10px}
-#cepProjectStrip .cep-smart-tile:active{transform:scale(.97)}
-#cepProjectArt>.cep-smart-face{width:min(100%,340px);margin:4px auto 8px;aspect-ratio:1;flex:none}
-#cepProjectArt>.cep-smart-face .cep-smart-brand{font-size:14px;margin-top:10px;padding:6px 12px}
-#cepProjectArt>.cep-smart-face .cep-smart-label{font-size:20px;min-height:52px;margin:0 9px 9px}
-@media(min-width:651px){.cep-smart-label{font-size:13px}.cep-smart-brand{font-size:10px}}
-@media(max-width:350px){#cepProjectStrip .cep-smart-tile{--tile-min:127px}.cep-smart-label{font-size:11px}}
-@media(prefers-reduced-motion:reduce){#cepProjectStrip .cep-smart-tile{transition:none}}
-</style>
-<style id="cep-smart-home-brand-v2">
-.cep-smart-brand{display:inline-flex;align-self:flex-start;align-items:center;justify-content:flex-start;gap:4px;max-width:calc(100% - 10px);box-sizing:border-box;margin:5px 0 0 5px;padding:3px 5px 3px 3px;border-radius:10px;border:1px solid #f5dfa9b3;background:linear-gradient(145deg,#1d4661d8,#132c46ba 65%,#8b6b3e91);box-shadow:0 2px 5px #0004,inset 0 1px 2px #ffefbe60;backdrop-filter:blur(10px) saturate(125%);-webkit-backdrop-filter:blur(10px) saturate(125%);text-align:left;white-space:nowrap}
-.cep-smart-emblem{display:block;flex:none;width:25px;height:23.2px;border-radius:6px;background-image:url("media/previews/altunkaynak-akilli-ev-banner.webp");background-size:1285.714% 461.538%;background-position:8.0723% 22.766%;background-repeat:no-repeat;box-shadow:0 1px 3px #0a192d5e}
-.cep-smart-brand-copy{display:flex;min-width:0;flex-direction:column;gap:2px;line-height:1.04;color:#ffe8ad;text-shadow:0 1px 2px #122331;letter-spacing:.005em}
-.cep-smart-brand-copy strong{font-size:8px;line-height:1;letter-spacing:0;font-weight:850}
-.cep-smart-brand-copy small{font-size:7.5px;line-height:1;font-weight:750;letter-spacing:.06em}
-#cepProjectArt>.cep-smart-face .cep-smart-brand{margin:9px 0 0 9px;padding:5px 10px 5px 5px;gap:7px;border-radius:13px}
-#cepProjectArt>.cep-smart-face .cep-smart-emblem{width:43px;height:39.93px;border-radius:8px}
-#cepProjectArt>.cep-smart-face .cep-smart-brand-copy strong{font-size:14px}
-#cepProjectArt>.cep-smart-face .cep-smart-brand-copy small{font-size:12px}
-.cep-idea-state #cepIdeaStateText{color:inherit}
-.cep-idea-state.cep-smart-state{border-color:#a9d6ee;background:linear-gradient(140deg,#f3fbffca,#d1e9f3b0);color:#234f69;box-shadow:inset 0 1px 2px #fff9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.cep-idea-state.cep-smart-state>span:first-child{color:#30949f}
-</style>
-<style id="cep-project-sections-v1">
-#cepProjectSide{background:radial-gradient(ellipse at 0 0,#f4fcff70,transparent 54%),linear-gradient(145deg,#d8eff47a,#adc9dc77);backdrop-filter:blur(32px) saturate(135%);-webkit-backdrop-filter:blur(32px) saturate(135%);gap:9px}
-#cepProjectSide[open]{gap:9px}
-#cepSideSections{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#cepSideSections button{white-space:normal!important;font-size:11px;line-height:1.2;min-height:46px;padding:7px 4px;border-radius:15px;background:linear-gradient(140deg,#ffffffad,#d2e8f354)!important;backdrop-filter:blur(18px);border:1px solid #ffffffcd}
-#cepSideSections button[aria-pressed=true]{background:linear-gradient(145deg,#1d668bcc,#194b71bb)!important;color:#fff;border-color:#d6edf9;box-shadow:0 2px 8px #18405a35,inset 0 1px 2px #ffffff80!important}
-#cepSideBrandWrap[hidden],#cepSideSmartLink[hidden],#cepIdeaProductLink[hidden]{display:none!important}
-#cepSideSmartLink{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid #f7fcffcc;border-radius:12px;background:#f3fbff48;color:#193f5b;text-decoration:none;font-size:11px;font-weight:750;backdrop-filter:blur(18px)}
-.cep-side-tools{gap:6px}
-#cepSideStrip .cep-project-tile.cep-side-row{background:linear-gradient(140deg,#ffffff55,#d2eaf02c 65%,#b9d8e62a)!important;border-color:#ffffff9c!important;backdrop-filter:blur(24px) saturate(130%);-webkit-backdrop-filter:blur(24px) saturate(130%);min-height:78px}
-#cepSideStrip .cep-side-row>.cep-smart-face{width:100%;height:auto;aspect-ratio:1;border:1px solid #ffffffc0;box-shadow:0 2px 5px #153b552e}
-#cepSideStrip .cep-side-row .cep-smart-brand{transform:scale(.72);transform-origin:top left;margin:3px 0 0 3px;max-width:none}
-#cepSideStrip .cep-side-row .cep-smart-label{display:none}
-#cepSideStrip .cep-side-row>.cep-project-art,#cepSideStrip .cep-side-row>.cep-idea-art{opacity:.94}
-.cep-side-product-brand{display:block;color:#235776;font-size:9px;font-weight:750;overflow-wrap:anywhere}
-.cep-product-visual{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;border:1px solid #fff9;border-radius:11px;background:radial-gradient(ellipse,#ffffffa8,#d9eaf44a);box-shadow:0 2px 6px #253e6021,inset 0 1px 2px #fff8}
-.cep-product-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;padding:4px}
-.cep-product-visual img[hidden]{display:none}
-.cep-product-visual.cep-photo-unavailable:after{content:"Fotoğraf mevcut değil";font-size:9px;color:#345770;text-align:center;padding:4px}
-#cepProjectArt>.cep-product-visual{width:min(100%,340px);margin:7px auto;aspect-ratio:1.3}
-#cepProjectArt>.cep-product-visual img{padding:12px}
-#cepProjectPreview{background:linear-gradient(145deg,#eff9ffc9,#bcd7e9ad);backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%)}
-#cepIdeaProductLink{display:inline-flex;align-items:center;margin:8px 0 4px}
-@media(max-height:650px){#cepProjectSide[open]{gap:6px}.cep-side-tools{gap:4px}#cepSideSections button{min-height:40px}}
-</style>
-<style id="cep-product-guide-v1">#cepIdeaProductGuide[hidden]{display:none!important}.cep-product-guide-box{margin:10px 0;padding:11px 12px;border-radius:15px;border:1px solid #ffffffb5;background:linear-gradient(145deg,#ffffff65,#cde7f334);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}.cep-product-guide-box h3{margin:0 0 5px}.cep-product-guide-box ul{margin:4px 0;padding-left:19px}.cep-product-guide-box li{margin:5px 0}.cep-idea-details{cursor:auto}#cepProjectPreview{cursor:auto}</style>
-<style id="cep-project-polish-v2">
-#cepProjectSide{width:min(calc(100vw - 12px),410px);height:100dvh;max-height:100dvh;padding:12px 12px max(8px,env(safe-area-inset-bottom));border-radius:0 23px 23px 0;box-sizing:border-box;background:linear-gradient(145deg,#effaffde,#c6e2edc9 58%,#b8d7e5c9)}
-#cepProjectSide[open]{gap:8px}.cep-side-heading{align-items:center;padding:0 2px}
-#cepSideClose,.cep-preview-head .cep-project-dismiss{position:static;float:none;flex:none;margin:0;width:38px;height:38px;min-width:38px;min-height:38px;display:grid;place-items:center;line-height:1;border:1px solid #db8196!important;border-radius:50%;color:#a51b38!important;background:linear-gradient(145deg,#fff9,#f4c2d0a8)!important;box-shadow:inset 0 1px 2px #fff,0 2px 8px #a6304826!important}
-.cep-side-tools{gap:6px;min-width:0;padding:0}
-#cepSideSections{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-#cepSideSections button{display:flex;align-items:center;justify-content:flex-start;text-align:start;gap:7px;min-width:0;min-height:62px;padding:8px!important;border-radius:15px;line-height:1.25;font-size:11px;overflow:visible}
-#cepSideSections button>span:last-child{min-width:0;overflow-wrap:normal}
-.cep-section-logo{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:10px;box-shadow:inset 0 1px 2px #ffffffb0,0 3px 8px #17385735;border:1px solid #ffffffad}
-.cep-section-logo-smart{background:#203e55 url("media/previews/altunkaynak-akilli-ev-banner.webp") 8.0723% 22.766%/1285.714% 461.538% no-repeat}
-.cep-section-logo-ai{background:linear-gradient(145deg,#263c77,#166e9d);color:#fff}
-.cep-section-logo-ai>span{border:1px solid #a8e8ff;border-radius:5px;padding:3px;font:800 12px/1 system-ui,sans-serif;box-shadow:0 0 0 3px #c1eaff38,0 0 9px #81e8ff9c}
-#cepSideSearch,#cepSideFilter,#cepSideBrand{display:block;appearance:none;-webkit-appearance:none;box-sizing:border-box;flex:1;width:100%;height:100%;min-width:0;max-width:none;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:#17354e;font:600 13px/1.2 system-ui,sans-serif}
-#cepSideSearch{padding:0 10px 0 0;font-size:16px}#cepSideFilter,#cepSideBrand{padding-inline:13px 36px}#cepSideFilter option,#cepSideBrand option{background:#eff8fc;color:#17354e}
-.cep-side-search-wrap,.cep-side-select-wrap{height:38px;flex:none;border-radius:15px}
-#cepSideStrip{flex:1 1 0;min-height:0;contain:layout paint;gap:7px;padding:3px 1px 8px;scrollbar-width:thin;overscroll-behavior:contain}
-#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:64px minmax(0,1fr) 8px;gap:9px;min-height:80px;padding:8px!important;box-sizing:border-box;white-space:normal!important;border-radius:16px;background:linear-gradient(145deg,#ffffff89,#e1f3fa45)!important}
-#cepSideStrip .cep-product-visual{box-sizing:border-box;max-width:100%}#cepSideStrip .cep-product-visual img{box-sizing:border-box}
-.cep-side-title{font-size:13px;line-height:1.25}.cep-side-description{font-size:11.5px;line-height:1.3}
-.cep-side-more{flex:none;width:100%;min-height:42px;border:1px solid #fff;border-radius:13px;background:#f2faffb0!important;color:#175b7c;font:700 12px system-ui,sans-serif}
-.cep-side-footer{flex:none;margin-top:0;border-top:1px solid #ffffff90;padding-top:6px}
-.cep-project-contact{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;border-radius:12px;background:#e3f8eb9e;border:1px solid #fff;color:#11643c;text-decoration:none;font:700 12px system-ui,sans-serif}
-.cep-project-contact svg{width:22px;height:22px;padding:3px;box-sizing:border-box;background:#15934d;border-radius:50%}
-#cepProjectPreview{width:min(calc(100vw - 20px),510px);max-height:calc(100dvh - 22px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
-.cep-preview-head{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #fff;background:linear-gradient(145deg,#f0fafff2,#c9e2efe8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.cep-preview-brand{display:flex;align-items:center;gap:9px;min-width:0;font:750 12px/1.3 system-ui,sans-serif;color:#17354e}
-#cepProjectPreview[data-section="smart"] .cep-section-logo-ai,#cepProjectPreview[data-section="ai"] .cep-section-logo-smart{display:none}
-#cepProjectArt{border-radius:0;background:#dcecf367}#cepProjectArt>.cep-product-visual{box-sizing:border-box;max-width:calc(100% - 20px);margin:10px auto;background:#f4faff9c}
-.cep-idea-details{padding:13px 15px 20px;overflow-wrap:anywhere}
-.cep-whatsapp{border:1px solid #c5ffdf;background:linear-gradient(145deg,#30dd7a,#118c49)!important;box-shadow:inset 0 1px 2px #fff9,0 4px 14px #126f483a!important}
-@media(max-width:350px){#cepProjectSide{padding-inline:9px}#cepSideSections button{gap:5px;font-size:10px;padding:6px!important}.cep-section-logo{width:29px;height:29px;flex-basis:29px}#cepSideStrip .cep-project-tile.cep-side-row{grid-template-columns:55px minmax(0,1fr) 8px}}
-@media(max-height:520px){#cepProjectSide[open]{overflow-y:auto;gap:5px;height:auto;max-height:100dvh}.cep-side-tools{gap:4px}#cepSideStrip{flex:1 0 180px;min-height:180px}}
-</style>
-<style id="cpf-brand-header-v1">
-body .site-header.crystal-header{background:linear-gradient(145deg,#ffffffa6,#b7d2e55c 68%,#ffffff52)!important;border:1px solid #cba76aaf!important;border-radius:20px!important;box-shadow:inset 0 1px 1px #ffffff35,0 5px 15px #14213338!important}
-body .site-header.crystal-header::before,body .site-header.crystal-header::after{opacity:.10!important;pointer-events:none!important}
-body .site-header .cpf-brand-logo{object-fit:cover!important;display:block!important;border-radius:50%!important;aspect-ratio:1!important;border:0!important;width:clamp(34px,11vw,58px)!important;height:clamp(34px,11vw,58px)!important;box-shadow:0 2px 7px #0005!important}
-body .site-header.crystal-header .brand-text{color:#17334c!important;text-shadow:none!important}
-body .site-header.crystal-header .brand-sub{color:#36516f!important;text-shadow:none!important}
-body .site-header.crystal-header .cep-top-actions{border-left-color:#ffffff25!important}
-body .site-header.crystal-header #openSiteMenu,body .site-header.crystal-header .cep-top-actions button{border:1px solid #ffffff36!important;background:linear-gradient(145deg,#ffffff16,#ffffff06)!important;box-shadow:inset 0 1px 0 #fff2!important;color:#17334c!important}
-body .site-header.crystal-header .cep-top-actions svg{stroke:#17334c!important;filter:none!important}
-body .site-header.crystal-header .menu-lines i{background:#17334c!important}
-body .site-header.crystal-header .cep-language{color:#17334c!important}
-.drawer-brand img{object-fit:contain!important;border-radius:10px!important}
-</style>
+
+
+
+
+
+
+
 </body></html>
