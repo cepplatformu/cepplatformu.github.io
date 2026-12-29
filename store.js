@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=freeapk-lang1';
+import {apps,mergeCatalog} from './store-catalog.js?v=games1';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -15,6 +15,7 @@ const icon=(a,large=false)=>{
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
 const requestedFree={"evrensel-kumanda":{"file":"Evrensel-Kumanda-1.1.apk","version":"1.1","size":"6,8 MB"},"hayalet-telefon":{"file":"Hayalet-Telefon-1.3.apk","version":"1.3","size":"20,3 MB"},"zaman-makinesi":{"file":"Altunkaynak-Zaman-Makinesi-v1.9.apk","version":"1.9","size":"1,6 MB"},"teleskop":{"file":"teleskop.apk","url":"https://github.com/cepplatformu/cepplatformu.github.io/releases/download/teleskop-v1.0-free/teleskop.apk","version":"1.0","size":"281,7 MB"}};
+for(const a of apps.filter(a=>a.category==='Oyunlar')){const l=a.links.find(l=>l[1]==='download');if(l)requestedFree[a.id]={file:l[2].split('/').pop(),url:l[2],version:a.id==='kobra-yilan'?'3.6.9':'1.27',size:''};}
 const isFree=a=>Object.hasOwn(requestedFree,a.id);
 const freeDownload=a=>{const f=requestedFree[a.id];if(!f)return disabledButton('APK hazırlanıyor');const b=link('Ücretsiz APK indir',f.url||('downloads/'+f.file),true);b.download=f.file;b.classList.add('free-apk-button');return b};
 const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram','evrensel-kumanda','teleskop']);
@@ -112,10 +113,10 @@ function buildGallery(a){
  heading.append(words,controls);
  const rail=el('div','shot-rail');rail.setAttribute('aria-label',a.name+' ekran görüntüleri; yatay kaydır');
  for(const [i,shot] of a.screenshots.entries()){
-  const tile=el('button','shot-tile');tile.type='button';tile.setAttribute('aria-label',shot.caption+' — büyük görüntü');
+  const tile=el('button','shot-tile');if(shot.wide||shot.square){tile.style.width='min(80vw,345px)';tile.style.flex='0 0 auto';}tile.type='button';tile.setAttribute('aria-label',shot.caption+' — büyük görüntü');
   const img=el('img','shot-preview');img.alt=shot.caption;img.width=shot.previewWidth||400;img.height=shot.previewHeight||890;img.decoding='async';img.loading='eager';img.fetchPriority=i<2?'high':'auto';
   img.onerror=()=>{if(img.getAttribute('src')!==shot.src)img.src=shot.src;else img.onerror=null};
-  img.src=shot.preview||shot.src;
+  img.src=shot.preview||shot.src;if(shot.wide||shot.square){img.style.aspectRatio=shot.square?'1 / 1':'16 / 9';img.style.width='100%';img.style.height='auto';img.style.objectFit='contain';}
   tile.append(img,el('span','shot-caption',shot.caption));tile.onclick=()=>showScreenshot(a,i);rail.append(tile);
  }
  const go=dir=>rail.scrollBy({left:dir*Math.max(140,rail.clientWidth*.82),behavior:'smooth'});
@@ -142,7 +143,7 @@ function buildCommerce(a){
  const box=el('div','showcase-commerce');box.append(site,play);if(extras.children.length)box.append(extras);return box;
 }
 function buildPublicTest(a){
- if(isFree(a)){const f=requestedFree[a.id],panel=el('section','purchase-panel');panel.append(el('h3','','Ücretsiz test sürümü'));if(f){panel.append(el('p','muted',f.version+' · '+f.size),el('p','muted','Kayıt veya ödeme gerekmez. Android kurulum dosyası doğrudan indirilir.'),freeDownload(a),el('p','muted','Android, kurulum sırasında izin isteyebilir.'));}else panel.append(el('p','muted','APK dosyası henüz yayınlanmadı.'),freeDownload(a));return panel;}
+ if(isFree(a)){const f=requestedFree[a.id],panel=el('section','purchase-panel');panel.append(el('h3','','Ücretsiz test sürümü'));if(f){panel.append(el('p','muted',f.version+(f.size?' · '+f.size:'')),el('p','muted','Kayıt veya ödeme gerekmez. Android kurulum dosyası doğrudan indirilir.'),freeDownload(a),el('p','muted','Android, kurulum sırasında izin isteyebilir.'));}else panel.append(el('p','muted','APK dosyası henüz yayınlanmadı.'),freeDownload(a));return panel;}
 
  const item=a.links.find(l=>l[0]==='test-apk');
  if(a.id!=='hologram'||!item||item[2]!=='downloads/Altunkaynak-Hologram-1.2.apk')return null;
