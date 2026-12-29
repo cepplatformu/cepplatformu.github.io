@@ -492,23 +492,23 @@ inset 0 -1px 2px rgba(255,255,255,.65),
 .new-generation-banner figcaption{font-size:11px;text-align:center;color:var(--muted);margin-top:6px}
 @media(max-width:650px){.new-generation-banner{margin-bottom:12px}.new-generation-banner a{border-radius:12px}}
 </style>
-<link rel="preload" as="image" href="media/previews/file_0000000015e082109133315a9b829206-fast1.webp">
-<link rel="preload" as="image" href="media/previews/evrensel-kumanda-icon-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/hologram-icon-thumb2.webp">
-<link rel="preload" as="image" href="media/previews/file_000000006dc4821291b965c37e55d63a-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000c458820aad5d0e740c1909f7-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000a5d8820ab973e0b9b65d740d-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000f288820a939b2b05ea4e6328-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000a200821094290b21e4aefd8a-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_000000008780820a8f79f54ab579030e-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_0000000093d48210ac5a796b192c9309-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000e538820a9c8fe28fede3588e-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000027882108d6bd79e9d33aa92-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/altunkaynak-ailesi-icon-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/file_00000000a5948246b3425bb1e79f3623-thumb1.webp">
-<link rel="preload" as="image" href="media/previews/supertarayici-icon-thumb1.webp">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <link rel="modulepreload" href="store-catalog.js?v=games1">
-<link rel="modulepreload" href="store.js?v=games1">
+<link rel="modulepreload" href="store.js?v=turbo2">
 <style id="cep-language-and-free-download-v1">
 .cep-language{position:relative;display:grid;place-items:center;order:4;flex:none;width:clamp(35px,10vw,58px);height:clamp(35px,10vw,58px);border-radius:50%;color:#10243d;border:1.5px solid #fff;background:radial-gradient(ellipse at 27% 10%,#fff 0%,#ffffff88 15%,transparent 40%),linear-gradient(145deg,#ffffffb0,#b8d9ed80 55%,#f8f9ffbc);box-shadow:inset 0 2px 3px #fff,inset -2px -3px 5px #9fc9eb88,0 3px 8px #6489ae44}
 .cep-language svg{width:58%;height:58%;pointer-events:none}
@@ -527,7 +527,7 @@ html[dir=rtl] .hero-copy,html[dir=rtl] .shop-heading,html[dir=rtl] .card,html[di
 }
 </style><script defer src="site-language.js?v=1"></script>
 <link rel="stylesheet" href="shared/cpf-discover.css">
-</head>
+<style id="cep-fast-glass">.compact-card,.card,.app{--liquid-lens:blur(5px) saturate(120%);}.compact-card{content-visibility:auto;contain-intrinsic-size:auto 220px;} .glass-moving .compact-card,.glass-moving .card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;} </style></head>
 <body>
 
 
@@ -781,315 +781,7 @@ const hashPanels={'#hakkinda':'aboutDrawer','#iletisim':'contactDrawer','#gizlil
 
 
 
-<script id="ios-liquid-engine">
-(()=>{
-const ns="http://www.w3.org/2000/svg";
-const svg=document.createElementNS(ns,"svg");
-const defs=document.createElementNS(ns,"defs");
-
-svg.setAttribute("width","0");
-svg.setAttribute("height","0");
-svg.setAttribute("aria-hidden","true");
-svg.style.cssText=
-"position:fixed;pointer-events:none";
-
-svg.append(defs);
-document.body.append(svg);
-
-const targets=[
-document.querySelector(".crystal-header"),
-...document.querySelectorAll(
-    "dialog.drawer,.app,.glass,.mini-link,"
-    +".filter-option,.btn,.icon-btn,"
-    +".drawer-menu-list button,"
-    +".drawer-menu-list a,button"
-    )
-].filter(Boolean);
-
-const cache=new WeakMap();
-
-function node(name,attrs){
-const n=document.createElementNS(ns,name);
-for(const [k,v] of Object.entries(attrs)){
-n.setAttribute(k,String(v));
-}
-return n;
-}
-
-function lens(el){
-const w=el.offsetWidth;
-const h=el.offsetHeight;
-if(w<10||h<10)return;
-
-const old=cache.get(el);
-if(old&&old.w===w&&old.h===h)return;
-
-const r=Math.min(
-parseFloat(getComputedStyle(el).borderRadius)||30,
-w/2,h/2
-);
-
-const rim=4;
-const scale=216;
-const mw=Math.min(480,w);
-const mh=Math.min(480,h);
-
-const c=document.createElement("canvas");
-c.width=mw;
-c.height=mh;
-
-const ctx=c.getContext("2d");
-if(!ctx)return;
-
-const img=ctx.createImageData(mw,mh);
-
-for(let y=0;y<mh;y++){
-for(let x=0;x<mw;x++){
-
-const px=(x+.5)*w/mw-w/2;
-const py=(y+.5)*h/mh-h/2;
-
-const ax=Math.abs(px)-(w/2-r);
-const ay=Math.abs(py)-(h/2-r);
-
-const ox=Math.max(ax,0);
-const oy=Math.max(ay,0);
-const len=Math.hypot(ox,oy);
-
-const depth=r-len-
-Math.min(Math.max(ax,ay),0);
-
-let nx=0,ny=0;
-
-if(len>.001){
-nx=Math.sign(px)*ox/len;
-ny=Math.sign(py)*oy/len;
-}else if(ax>ay){
-nx=Math.sign(px);
-}else{
-ny=Math.sign(py);
-}
-
-let bend=0;
-
-const sideRim=rim+8;
-if(depth>=0&&depth<sideRim){
-const t=depth/sideRim;
-bend=Math.pow(1-t,.65)*96;
-}
-
-const i=(y*mw+x)*4;
-
-img.data[i]=128-nx*bend*255/scale;
-img.data[i+1]=128-ny*bend*255/scale;
-img.data[i+2]=128;
-img.data[i+3]=255;
-}
-}
-
-ctx.putImageData(img,0,0);
-
-const mask=document.createElement("canvas");
-mask.width=mw;
-mask.height=mh;
-const mc=mask.getContext("2d");
-const mi=mc.createImageData(mw,mh);
-
-for(let y=0;y<mh;y++){
-for(let x=0;x<mw;x++){
-const px=(x+.5)*w/mw-w/2;
-const py=(y+.5)*h/mh-h/2;
-const ax=Math.abs(px)-(w/2-r);
-const ay=Math.abs(py)-(h/2-r);
-const depth=r-Math.hypot(
-Math.max(ax,0),Math.max(ay,0)
-)-Math.min(Math.max(ax,ay),0);
-const i=(y*mw+x)*4;
-mi.data[i]=255;
-mi.data[i+1]=255;
-mi.data[i+2]=255;
-const mx=Math.max(ax,0);
-const my=Math.max(ay,0);
-const ml=Math.hypot(mx,my);
-const sideWeight=ml>.001
-? mx/ml
-: (ax>ay?1:0);
-mi.data[i+3]=255*Math.max(
-0,Math.min(1,(depth-14)/3)
-);
-}
-}
-mc.putImageData(mi,0,0);
-
-const id="ios-lens-"+targets.indexOf(el);
-
-const f=node("filter",{
-id,
-x:"0%",y:"0%",
-width:"100%",height:"100%",
-primitiveUnits:"userSpaceOnUse",
-"color-interpolation-filters":"sRGB"
-});
-
-f.append(
-node("feGaussianBlur",{
-in:"SourceGraphic",
-stdDeviation:"4.5",
-result:"softGlass"
-}),
-node("feImage",{
-href:c.toDataURL("image/png"),
-x:0,y:0,width:w,height:h,
-preserveAspectRatio:"none",
-result:"lensMap"
-}),
-node("feDisplacementMap",{
-in:"SourceGraphic",
-in2:"lensMap",
-scale,
-xChannelSelector:"R",
-yChannelSelector:"G",
-result:"sharpRefraction"
-}),
-node("feComposite",{
-in:"sharpRefraction",
-in2:"softGlass",
-operator:"arithmetic",
-k1:0,k2:.75,k3:.25,k4:0,
-result:"originalGlass"
-}),
-node("feImage",{
-href:mask.toDataURL("image/png"),
-x:0,y:0,width:w,height:h,
-preserveAspectRatio:"none",
-result:"innerMask"
-}),
-node("feGaussianBlur",{
-in:"SourceGraphic",
-stdDeviation:"8",
-result:"innerFrost"
-}),
-node("feComposite",{
-in:"innerFrost",
-in2:"innerMask",
-operator:"in",
-result:"frostedCenter"
-}),
-node("feComposite",{
-in:"originalGlass",
-in2:"innerMask",
-operator:"out",
-result:"protectedEdge"
-}),
-node("feComposite",{
-in:"frostedCenter",
-in2:"protectedEdge",
-operator:"arithmetic",
-k1:0,k2:1,k3:1,k4:0
-})
-);
-
-if(old)old.f.replaceWith(f);
-else defs.append(f);
-
-cache.set(el,{w,h,f});
-
-if(CSS.supports(
-"backdrop-filter","url(#"+id+")"
-)){
-el.style.setProperty(
-"--liquid-lens",
-"url(#"+id+") saturate(135%)"
-);
-}
-}
-
-if("ResizeObserver" in window){
-const ro=new ResizeObserver(entries=>{
-entries.forEach(e=>lens(e.target));
-});
-targets.forEach(t=>ro.observe(t));
-}
-
-targets.forEach(lens);
-
-const origins=new WeakMap();
-let trigger=null;
-
-document.addEventListener("click",e=>{
-const b=e.target.closest(
-"[data-open],[data-app]"
-);
-if(b){
-trigger=b.getBoundingClientRect();
-}
-},true);
-
-window.liquidOpen=function(d){
-lens(d);
-
-const rect=d.getBoundingClientRect();
-const origin=trigger;
-trigger=null;
-
-if(!origin||reduced()||!d.animate)return;
-
-const start={
-x:origin.left-rect.left,
-y:origin.top-rect.top,
-sx:Math.max(.04,origin.width/rect.width),
-sy:Math.max(.04,origin.height/rect.height)
-};
-
-origins.set(d,start);
-
-d.animate([
-{
-transform:
-"translate("+start.x+"px,"+
-start.y+"px) scale("+
-start.sx+","+start.sy+")",
-borderRadius:"100px",
-opacity:.65
-},
-{
-transform:"translate(0,0) scale(1)",
-borderRadius:"30px",
-opacity:1
-}
-],{
-duration:120,
-easing:"cubic-bezier(.16,1,.3,1)"
-});
-};
-
-window.liquidClose=function(d){
-const o=origins.get(d);
-if(!o||reduced()||!d.animate)return;
-
-d.getAnimations().forEach(a=>a.cancel());
-
-d.animate([
-{
-transform:"translate(0,0) scale(1)",
-opacity:1
-},
-{
-transform:
-"translate("+o.x+"px,"+
-o.y+"px) scale("+o.sx+","+o.sy+")",
-borderRadius:"100px",
-opacity:0
-}
-],{
-duration:90,
-easing:"cubic-bezier(.4,0,.2,1)",
-fill:"forwards"
-});
-};
-
-})();
-</script>
+<script id="ios-liquid-engine">window.liquidOpen=()=>{};window.liquidClose=()=>{};</script>
 
 <style id="premium-glass-v35">
 body{
@@ -1358,7 +1050,7 @@ white-space:normal!important;
 }
 </style>
 <link rel="stylesheet" href="unified-shop.css?v=compact-cards1">
-<script type="module" src="store.js?v=compact-cards1"></script>
+<script type="module" src="store.js?v=turbo2"></script>
 
 <style id="cep-bottom-glass-v1">
 /* The account button stays in the DOM only as the existing account drawer/auth hook. */
@@ -1756,7 +1448,7 @@ html[dir=rtl] .cep-side-detail-arrow{transform:rotate(135deg)}
 @media(max-width:650px){#cepFeatureStage{gap:6px}#cepFeatureStage .cep-project-tile{padding:2px!important}}
 </style>
 
-<script src="smart-home-guide.js?v=3"></script>
+<script defer src="smart-home-guide.js?v=3"></script>
 <script id="cep-project-preview-controls">
 (()=>{
  const originalIdeas=[{"title":"Paralel Evren","description":"Farklı kararların hayalî sonuçlarını etkileşimli hikâyelerle keşfet.","features":["Alternatif hikâye yolları","Seçimlere göre sahneler"],"category":"Yeni nesil proje vizyonu"},{"title":"Rüya Dünyası","description":"Rüya notlarından kişisel görsel hikâyeler tasarla.","features":["Rüya günlüğü","Özgün görsel taslakları"],"category":"Yeni nesil proje vizyonu"},{"title":"Sanal Şehir","description":"Hayalî bir şehrin sokaklarını, yapılarını ve hizmetlerini tasarla.","features":["Şehir planlama","Yerleşim simülasyonu"],"category":"Yeni nesil proje vizyonu"},{"title":"Dijital İkiz","description":"Kendi izninle kişiselleştirilebilir bir sanal karakter oluştur.","features":["Karakter düzenleme","İzinli ses ve görünüm seçenekleri"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Masaüstü","description":"Telefonun için kullanışlı bir masaüstü çalışma ortamı oluştur.","features":["Pencere düzeni","Dosya kısayolları"],"category":"Yeni nesil proje vizyonu"},{"title":"Geleceğe Mektup","description":"Kişisel metin ve hatıralarını seçtiğin bir tarihe sakla.","features":["Tarihli notlar","Yerel veya izinli arşiv"],"category":"Yeni nesil proje vizyonu"},{"title":"İcat Atölyesi","description":"Makine fikirlerini kavramsal üç boyutlu taslaklara çevir.","features":["Modelleme araçları","Prototip planları"],"category":"Yeni nesil proje vizyonu"},{"title":"Sanal Ev","description":"Hayalindeki evi sanal olarak tasarla ve dekore et.","features":["Oda düzeni","Sanal dolaşım"],"category":"Yeni nesil proje vizyonu"},{"title":"Canlı Duvar","description":"Dokunmaya tepki veren özgün ekran arka planları oluştur.","features":["Hareketli efektler","Renk seçenekleri"],"category":"Yeni nesil proje vizyonu"},{"title":"Uygulama Fabrikası","description":"Mobil uygulama fikirlerinden etkileşimli prototipler üret.","features":["Ekran tasarımı","Akış taslağı"],"category":"Yeni nesil proje vizyonu"},{"title":"Sonsuz Hikâye","description":"Kendi seçimlerinle değişen özgün hikâyeler oluştur.","features":["Hikâye dalları","Karakter düzeni"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Kumanda Merkezi","description":"Uyumlu cihazların kontrolünü tek kişisel panelde topla.","features":["Cihaz grupları","Kontrol profilleri"],"category":"Yeni nesil proje vizyonu"},{"title":"Sanal Akvaryum","description":"Kendi akvaryumunu temsili ortamda tasarla.","features":["Sanal balıklar","Dekor düzeni"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Müzik Stüdyosu","description":"Özgün müzik fikirlerini dijital ses araçlarıyla düzenle.","features":["Çoklu ses parçaları","Ritim ve efektler"],"category":"Yeni nesil proje vizyonu"},{"title":"Dijital Bahçe","description":"Sanal bahçendeki bitkilerin gelişimini takip et.","features":["Mevsim simülasyonu","Bahçe planı"],"category":"Yeni nesil proje vizyonu"},{"title":"Sanal Tamirhane","description":"Makine bileşenlerini eğitim amaçlı 3B modellerde incele.","features":["Parça görselleştirme","Temel mekanik bilgileri"],"category":"Yeni nesil proje vizyonu"},{"title":"Sihirli Kum","description":"Sanal kum, su ve renk efektleriyle yaratıcı şekiller yap.","features":["Dokunmatik efektler","Kayıtlı desenler"],"category":"Yeni nesil proje vizyonu"},{"title":"Sanal Koleksiyon","description":"Kendi koleksiyon ürünlerini temsili bir sergide göster.","features":["Özel koleksiyonlar","Bilgi kartları"],"category":"Yeni nesil proje vizyonu"},{"title":"Uzay Merkezi","description":"Gezegenleri ve uzay olaylarını eğitim amaçlı keşfet.","features":["Gezegen modelleri","Gökyüzü bilgi kartları"],"category":"Yeni nesil proje vizyonu"},{"title":"Zaman Makinesi","description":"Tarihî yerleri kaynaklı görseller ve zaman çizgisiyle keşfet.","features":["Tarihî görsel arşivi","Zaman çizelgesi"],"category":"Yeni nesil proje vizyonu"},{"title":"Hayalet Telefon","description":"Uyumlu cihazlarda el hareketiyle erişilebilir kontrol seçeneklerini geliştir.","features":["İzinli hareket algılama","Eylem eşleştirme"],"category":"Yeni nesil proje vizyonu"},{"title":"Hologram","description":"Kamera üzerinde üç boyutlu sanal nesneler sergile.","features":["AR yerleştirme","Model koleksiyonu"],"category":"Yeni nesil proje vizyonu"},{"title":"Gece Görüş","description":"Uyumlu kamera donanımının düşük ışık görüntülerini iyileştir.","features":["Düşük ışık işleme","Yeşil ve gri görünüm"],"category":"Yeni nesil proje vizyonu"},{"title":"Termal Kamera","description":"Yalnızca uyumlu termal sensörle sıcaklık farklarını görselleştir.","features":["Termal renk paleti","Sensör uyumluluğu"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Teleskop","description":"Kamera yakınlaştırma deneyimini destekleyen görüntü araçlarını geliştir.","features":["Dijital yakınlaştırma","Görüntü dengeleme"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Tarayıcı","description":"Görünür nesneleri kamera ve akıllı etiketlerle tanımaya çalış.","features":["Nesne tanıma","Sesli bilgi"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Kulak","description":"İzinli mikrofon kullanımında kişisel ses dinleme seçeneklerini düzenle.","features":["Ses seviyesi kontrolü","Gürültü filtreleme"],"category":"Yeni nesil proje vizyonu"},{"title":"Metal Dedektörü","description":"Uyumlu manyetik sensörlerin ölçtüğü değişimleri görselleştir.","features":["Manyetik alan grafiği","Sensör kalibrasyonu"],"category":"Yeni nesil proje vizyonu"},{"title":"Evrensel Kumanda","description":"Uyumlu kızılötesi veya izinli ağ cihazlarına kumanda profilleri ekle.","features":["Marka ve cihaz listesi","Kumanda profilleri"],"category":"Yeni nesil proje vizyonu"},{"title":"Süper Radar","description":"Kendi çevrendeki izinli kablosuz bağlantı bilgilerini görselleştir.","features":["Bağlantı türü","Sinyal grafikleri"],"category":"Yeni nesil proje vizyonu"},{"title":"3D Tarayıcı","description":"Kendi nesnelerinden uyumlu cihazlarla 3B model taslağı oluştur.","features":["Çekim rehberi","Model önizleme"],"category":"Yeni nesil proje vizyonu"},{"title":"Akıllı Ayna","description":"Kendi görünümünde sanal renk ve stil seçenekleri dene.","features":["Stil önizleme","Kişisel ayarlar"],"category":"Yeni nesil proje vizyonu"},{"title":"Görünmezlik","description":"Kamera görüntülerinde eğlence amaçlı sanal silme efektleri dene.","features":["Arka plan ayrıştırma","Video efektleri"],"category":"Yeni nesil proje vizyonu"},{"title":"Akıllı Ölçüm","description":"Kalibre edilmiş kamera veya uyumlu sensörlerle yaklaşık ölçüm yap.","features":["Ölçek ayarı","Ölçüm notları"],"category":"Yeni nesil proje vizyonu"},{"title":"Robot Asistan","description":"Günlük görevlerin için kişiselleştirilebilir dijital asistan tasarla.","features":["Sesli etkileşim","Görev listesi"],"category":"Yeni nesil proje vizyonu"}];
