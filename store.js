@@ -1,4 +1,4 @@
-import {apps,mergeCatalog} from './store-catalog.js?v=order1';
+import {apps,mergeCatalog} from './store-catalog.js?v=k370';
 window.apps=apps; // also used by the existing support assistant
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
@@ -15,7 +15,7 @@ const icon=(a,large=false,priority=false)=>{
 let api,user=null,config={enabled:false},products={},category='Tümü',favOnly=false,favorites=new Set(),selected=null,view='browse';
 try{favorites=new Set(JSON.parse(localStorage.getItem('cep-shop-favorites')||'[]'))}catch{}
 const requestedFree={"evrensel-kumanda":{"file":"Evrensel-Kumanda-1.1.apk","version":"1.1","size":"6,8 MB"},"hayalet-telefon":{"file":"Hayalet-Telefon-1.3.apk","version":"1.3","size":"20,3 MB"},"zaman-makinesi":{"file":"Altunkaynak-Zaman-Makinesi-v1.9.apk","version":"1.9","size":"1,6 MB"},"teleskop":{"file":"teleskop.apk","url":"https://github.com/cepplatformu/cepplatformu.github.io/releases/download/teleskop-v1.0-free/teleskop.apk","version":"1.0","size":"281,7 MB"}};
-for(const a of apps.filter(a=>a.category==='Oyunlar')){const l=a.links.find(l=>l[1]==='download');if(l)requestedFree[a.id]={file:l[2].split('/').pop(),url:l[2],version:a.id==='kobra-yilan'?'3.6.9':'1.27',size:''};}
+for(const a of apps.filter(a=>a.category==='Oyunlar')){const l=a.links.find(l=>l[1]==='download');if(l)requestedFree[a.id]={file:l[2].split('/').pop(),url:l[2],version:a.id==='kobra-yilan'?'3.7.0':'1.27',size:''};}
 const isFree=a=>Object.hasOwn(requestedFree,a.id);
 const freeDownload=a=>{const f=requestedFree[a.id];if(!f)return disabledButton('APK hazırlanıyor');const b=link('Ücretsiz APK indir',f.url||('downloads/'+f.file),true);b.download=f.file;b.classList.add('free-apk-button');return b};
 const blocked=new Set(['altunkaynak-ailesi','zaman-makinesi','hayalet-telefon','hologram','evrensel-kumanda','teleskop']);
